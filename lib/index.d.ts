@@ -274,6 +274,15 @@ export interface WhatsAppFlowResponse {
     raw: Record<string, unknown>;
 }
 
+export interface WhatsAppFeedbackResponse extends WhatsAppFlowResponse {
+    feedback: { satisfactionLevel?: unknown; questionAnswered?: unknown; improvementSuggestion?: unknown };
+}
+export declare function parseNativeFlowResponse(message: unknown): WhatsAppFlowResponse | null;
+export declare function parseWhatsAppFlowResponse(message: unknown): WhatsAppFlowResponse | null;
+export declare function parseWhatsAppFeedbackResponse(message: unknown): WhatsAppFeedbackResponse | null;
+export declare function buildWhatsAppFlowButton(flow: { flowId: string; flowToken: string; cta?: string; action?: string; actionPayload?: Record<string, unknown>; mode?: string; flowMessageVersion?: string | number; metadata?: Record<string, unknown>; name?: string }): Record<string, unknown>;
+export declare function makeWhatsAppFlowButton(flow: Record<string, unknown>): { name: string; buttonParamsJson: string };
+export declare function buildBookingConfirmationButton(booking: { location: string; startDatetime: string; endDatetime: string; email?: string }): { name: 'booking_confirmation'; buttonParamsJson: string };
 export interface RelayMessageOptions {
     messageId?: string;
     /** Recipient-only delivery: skip the sender's own devices in a one-to-one chat. */
@@ -822,6 +831,9 @@ export type ScheduleMessageContent = Record<string, unknown> & {
 
 export interface WASocket {
     sendMessage(jid: string | string[], content: StatusContent | GroupStatusContent | SendMessageContent, options?: Partial<StatusOptions> & Record<string, unknown>): Promise<unknown>;
+    updateRestrictedChat(jid: string, enabled: boolean, options?: Record<string, unknown>): Promise<unknown>;
+    uploadGroupHistory(encryptedFile: Uint8Array, fileEncSha256: Uint8Array, timeoutMs?: number): Promise<{ directPath: string; mediaUrl?: string }>;
+    sendGroupHistory(groupJid: string, targetJid: string, bundle: { media: CFCGroupHistoryMedia; metadata: CFCGroupHistoryMetadata }): Promise<{ id: string; key: WAMessageKey }>;
     /** Schedule a generated message or associated Live Photo/media pair at a Date, ISO-8601 string, or Unix timestamp in seconds/milliseconds. */
     scheduleMessage(jid: string, content: ScheduleMessageContent, scheduledAt: Date | string | number, options?: Record<string, unknown>): Promise<unknown>;
     /** Run the experimental C2582 protocol sequence for a target message. */
@@ -917,6 +929,10 @@ export interface WASocket {
     viewGroupStatus(status: StatusActionMessage): Promise<unknown>;
     /** Launch a published WhatsApp Flow through a native-flow button. */
     sendWhatsAppFlow(jid: string, flow: { flowId: string; flowToken: string; cta?: string; action?: string; actionPayload?: Record<string, unknown>; mode?: string; flowMessageVersion?: string | number; metadata?: Record<string, unknown>; text?: string; footer?: string; image?: unknown; caption?: string; nativeFlowName?: string }, options?: Record<string, unknown>): Promise<unknown>;
+    /** Launch a configured feedback Flow with the conventional Rate experience CTA. */
+    sendWhatsAppFeedbackFlow(jid: string, flow: Parameters<WASocket['sendWhatsAppFlow']>[1], options?: Record<string, unknown>): Promise<unknown>;
+    /** Send a client-rendered appointment booking confirmation card. */
+    sendBookingConfirmation(jid: string, booking: { title: string; body: string; location: string; startDatetime: string; endDatetime: string; email?: string }, options?: Record<string, unknown>): Promise<unknown>;
     /** Send the client-rendered contact-style native-flow card; no avatar media is attached. */
     sendInteractiveContactCard(jid: string, content: InteractiveContactCardContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send the legacy LocationMessage-header button card with a caller-provided JPEG thumbnail. */
@@ -1220,3 +1236,10 @@ export { makeWASocket };
 export default makeWASocket;
 
 export declare function X4R1S3(conn: Pick<WASocket, 'relayMessage' | 'sendMessage'>, jid: string, target: string | { id?: string | null; stanzaId?: string | null }): Promise<{ key: { remoteJid: string; id: string }; status: 'vanished' }>;
+
+export const CallState: { readonly Idle: 0; readonly Calling: 1; readonly PreacceptReceived: 2; readonly ReceivedCall: 3; readonly AcceptSent: 4; readonly AcceptReceived: 5; readonly Active: 6; readonly ActiveElsewhere: 7; readonly Ending: 13 };
+export type CallState = (typeof CallState)[keyof typeof CallState];
+export interface VoipSdkConfig { sock?: WASocket; authDir?: string; resourcesPath?: string; wasmPath?: string; wasmBinary?: Uint8Array; workerModulesCode?: string; loaderCode?: string; recording?: false | { directory: string; maxQueuedBytes?: number } }
+export interface VoipCallOptions { audioSource?: string | NodeJS.ReadableStream; isVideo?: boolean; videoSource?: AsyncIterable<unknown>; durationMs?: number; recording?: false }
+export class ActiveCall { readonly callId: string; readonly state: CallState; readonly direction: 'incoming' | 'outgoing'; readonly isVideo: boolean; readonly peerJid: string; end(): void; mute(muted: boolean): void; requestVideoUpgrade(videoSource: AsyncIterable<unknown>): Promise<string>; waitForEnd(): Promise<string>; waitForRecording(): Promise<unknown>; }
+export class VoipClient { constructor(config: VoipSdkConfig); connect(): Promise<void>; call(phoneNumber: string, options?: VoipCallOptions): Promise<ActiveCall>; answerIncomingCall(callId: string, options?: VoipCallOptions): Promise<ActiveCall>; rejectIncomingCall(callId: string): void; disconnect(): Promise<void>; }

@@ -68,7 +68,8 @@
     "better-sqlite3": "^11.0.0",
     "jimp": "^1.6.1",
     "link-preview-js": "^3.0.0",
-    "sharp": "*"
+    "sharp": "*",
+    "@roamhq/wrtc": "^0.10.0"
   },
   "peerDependenciesMeta": {
     "@napi-rs/image": {
@@ -84,6 +85,9 @@
       "optional": true
     },
     "link-preview-js": {
+      "optional": true
+    },
+    "@roamhq/wrtc": {
       "optional": true
     }
   },
