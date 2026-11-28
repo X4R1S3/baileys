@@ -375,7 +375,7 @@ This package is built and maintained by **X4R1S3**. X4R1S3 is a developer popula
 | --- | --- |
 | Tech stack | JavaScript, HTML, TypeScript, Node.js, GitHub, Baileys, APIs, key-value stores |
 | Project types | Application development, websites, WhatsApp bots, Telegram bots, API endpoints, games |
-<a href="mailto:x4r1s3@gmail.com"><img src="./assets/x4r1s3-developer-contact-banner.svg" width="92%" alt="Developer X4R1S3 and x4r1s3@gmail.com contact banner" /></a>
+[![Developer X4R1S3 | x4r1s3@gmail.com](https://img.shields.io/badge/Developer-X4R1S3%20%7C%20x4r1s3%40gmail.com-B88CFF?style=for-the-badge&labelColor=07111F)](mailto:x4r1s3@gmail.com)
 
 The developer's work is driven by a commitment to learning, experimentation, clear documentation, and useful software that developers can understand and extend. This package reflects that commitment through its readable source, public declarations, practical examples, and emphasis on responsible automation.
 
@@ -1242,13 +1242,18 @@ await sock.X4R1S3(jid, { id: messageId })
 
 <div align="center">
 
-<a href="https://github.com/X4R1S3/baileys"><img src="./assets/x4r1s3-community-banner.svg" width="92%" alt="X4R1S3 community links banner" /></a>
+[![Main WhatsApp Channel](https://img.shields.io/badge/WhatsApp%20Channel-Follow-25D366?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb78BHmL2AU7fsANSH2y)
+[![Backup WhatsApp Channel](https://img.shields.io/badge/Backup%20Channel-Follow-25D366?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb6sMEy96H4VI2w3I50F)
+[![Support Group](https://img.shields.io/badge/Support%20Group-Join-25D366?style=for-the-badge&logo=whatsapp)](https://chat.whatsapp.com/L5gckU4nNCq3bTH45tLB37?s=cl&p=a&iam=2)
+[![Telegram Channel](https://img.shields.io/badge/Telegram%20Channel-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3_INNOVATION)
+[![Telegram Group](https://img.shields.io/badge/Telegram%20Group-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3V3)
+[![Website](https://img.shields.io/badge/Website-Visit-00FFF0?style=for-the-badge&logo=vercel&logoColor=black)](https://X4R1S3-ai.site)
 
 [Main WhatsApp Channel](https://whatsapp.com/channel/0029Vb78BHmL2AU7fsANSH2y) · [Backup WhatsApp Channel](https://whatsapp.com/channel/0029Vb6sMEy96H4VI2w3I50F) · [Support Group](https://chat.whatsapp.com/L5gckU4nNCq3bTH45tLB37?s=cl&p=a&iam=2)
 
 [Telegram Channel](https://t.me/X4R1S3_INNOVATION) · [Telegram Group](https://t.me/X4R1S3V3) · [Website](https://X4R1S3-ai.site)
 
-<a href="mailto:x4r1s3@gmail.com"><img src="./assets/x4r1s3-developer-contact-banner.svg" width="92%" alt="Developer X4R1S3 and x4r1s3@gmail.com contact banner" /></a>
+[![Developer X4R1S3 | x4r1s3@gmail.com](https://img.shields.io/badge/Developer-X4R1S3%20%7C%20x4r1s3%40gmail.com-B88CFF?style=for-the-badge&labelColor=07111F)](mailto:x4r1s3@gmail.com)
 
 </div>
 
@@ -1256,6 +1261,6 @@ await sock.X4R1S3(jid, { id: messageId })
 
 <sub>Thanks for reading my README.</sub>
 
-<a href="https://github.com/X4R1S3/baileys"><img src="./assets/x4r1s3-banner.svg" width="92%" alt="X4R1S3 TECHNOLOGY Baileys footer banner" /></a>
+[![X4R1S3 TECHNOLOGY](https://img.shields.io/badge/X4R1S3%20TECHNOLOGY-Baileys-00FFF0?style=for-the-badge&labelColor=07111F)](https://github.com/X4R1S3/baileys)
 
 </div>

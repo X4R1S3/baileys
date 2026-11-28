@@ -14,7 +14,7 @@ Security fixes are considered for the latest source on the `main` branch and the
 
 Please use the developer contact banner below to report suspected vulnerabilities privately. Include:
 
-<a href="mailto:x4r1s3@gmail.com"><img src="./assets/x4r1s3-developer-contact-banner.svg" width="92%" alt="Developer X4R1S3 and x4r1s3@gmail.com security contact banner" /></a>
+[![Developer X4R1S3 | x4r1s3@gmail.com](https://img.shields.io/badge/Developer-X4R1S3%20%7C%20x4r1s3%40gmail.com-B88CFF?style=for-the-badge&labelColor=07111F)](mailto:x4r1s3@gmail.com)
 
 
 
