@@ -60,6 +60,39 @@ export interface StatusContent {
     [key: string]: unknown;
 }
 
+export type GroupThemeScope = 'everyone' | 'me';
+export interface GroupWallpaperOptions { scope?: GroupThemeScope; dimLevel?: number; mediaUploadTimeoutMs?: number; settingTimestampMs?: number; messageId?: string; }
+export interface GroupWallpaperResetOptions { scope?: GroupThemeScope; isDoodleEnabled?: boolean; settingTimestampMs?: number; messageId?: string; }
+export interface DirectChatWallpaperOptions extends GroupWallpaperOptions {}
+export interface DirectChatWallpaperResetOptions extends GroupWallpaperResetOptions {}
+export interface ChatThemeResult { key: WAMessageKey; message: Record<string, unknown>; submissionStatus: 'written'; serverOutcome: 'unconfirmed'; }
+export interface GroupWallpaperResult extends ChatThemeResult {}
+export interface GroupColorSchemeOptions { scope: GroupThemeScope; allowUnverifiedPartialUpdate: true; settingTimestampMs?: number; messageId?: string; }
+export interface DirectChatColorSchemeOptions extends GroupColorSchemeOptions {}
+export function setGroupWallpaper(sock: WASocket, jid: string, image: Buffer | string | { url: string } | null, options?: GroupWallpaperOptions | GroupWallpaperResetOptions): Promise<GroupWallpaperResult>;
+export function resetGroupWallpaper(sock: WASocket, jid: string, options?: GroupWallpaperResetOptions): Promise<GroupWallpaperResult>;
+export function setGroupColorScheme(sock: WASocket, jid: string, colorSchemeId: string, options: GroupColorSchemeOptions): Promise<GroupWallpaperResult>;
+export function setDirectChatWallpaper(sock: WASocket, jid: string, image: Buffer | string | { url: string } | null, options?: DirectChatWallpaperOptions | DirectChatWallpaperResetOptions): Promise<ChatThemeResult>;
+export function resetDirectChatWallpaper(sock: WASocket, jid: string, options?: DirectChatWallpaperResetOptions): Promise<ChatThemeResult>;
+export function setDirectChatColorScheme(sock: WASocket, jid: string, colorSchemeId: string, options: DirectChatColorSchemeOptions): Promise<ChatThemeResult>;
+export interface DraftMessageSyncInput { chatJid: string; altChatJid?: string; action: number; editTimestampMs: number; draft?: Record<string, unknown>; clearReason?: number; }
+export interface ConversationDraftInput { content: Record<string, unknown>; editTimestampMs: number | bigint | string; editorDeviceId?: number; }
+export interface GroupMembershipFormQuestion { text: string; [key: string]: unknown; }
+export interface GroupMembershipFormInput { questions: GroupMembershipFormQuestion[]; memberTagPrompt?: string; schemaVersion?: number; }
+export interface GroupMembershipFormSubmissionInput { questionAnswers?: Array<{ question: GroupMembershipFormQuestion; answer: string; [key: string]: unknown }>; memberTagAnswer?: { prompt: string; memberTag: string; [key: string]: unknown }; schemaVersion?: number; }
+export interface StatusTemplateAttributionInput { templateId: string; templateName?: string; thumbnailUrl?: string; }
+export interface MembershipFormPublicKeysInput { mlKemPublicKey: Uint8Array; x25519PublicKey: Uint8Array; }
+export interface EncryptedJoinRequestPayloadInput { encryptedAnswers: Uint8Array; encIv: Uint8Array; signalIdentityPublicKey: Uint8Array; kemCiphertext: Uint8Array; }
+export function buildDraftMessageSync(input: DraftMessageSyncInput): Record<string, unknown>;
+export function buildConversationDraft(input: ConversationDraftInput): Record<string, unknown>;
+export function buildGroupMembershipForm(input: GroupMembershipFormInput): Record<string, unknown>;
+export function buildGroupMembershipFormSubmission(input: GroupMembershipFormSubmissionInput): Record<string, unknown>;
+export function buildMembershipFormPublicKeys(input: MembershipFormPublicKeysInput): Record<string, unknown>;
+export function buildEncryptedJoinRequestPayload(input: EncryptedJoinRequestPayloadInput): Record<string, unknown>;
+export function buildMusicLyrics(input: { lines: MusicMessageLyricLine[] }): Record<string, unknown>;
+export function buildMusicMessage(input: MusicMessageContent): Record<string, unknown>;
+export function buildStatusTemplateAttribution(input: StatusTemplateAttributionInput): Record<string, unknown>;
+export function withStatusTemplateAttribution(content: StatusContent, template: StatusTemplateAttributionInput): StatusContent;
 export interface NewsletterStatusContent {
     text?: string;
     backgroundColor?: string | number;
@@ -283,6 +316,7 @@ export declare function parseWhatsAppFeedbackResponse(message: unknown): WhatsAp
 export declare function buildWhatsAppFlowButton(flow: { flowId: string; flowToken: string; cta?: string; action?: string; actionPayload?: Record<string, unknown>; mode?: string; flowMessageVersion?: string | number; metadata?: Record<string, unknown>; name?: string }): Record<string, unknown>;
 export declare function makeWhatsAppFlowButton(flow: Record<string, unknown>): { name: string; buttonParamsJson: string };
 export declare function buildBookingConfirmationButton(booking: { location: string; startDatetime: string; endDatetime: string; email?: string }): { name: 'booking_confirmation'; buttonParamsJson: string };
+export declare function buildRequestContactInfoButton(content?: { buttonParams?: Record<string, unknown> }): { name: 'request_contact_info'; buttonParamsJson?: string };
 export interface RelayMessageOptions {
     messageId?: string;
     /** Recipient-only delivery: skip the sender's own devices in a one-to-one chat. */
@@ -765,6 +799,9 @@ export interface ScheduledMediaPair {
     associationType?: number | string;
 }
 
+export type MusicMessageTimestamp = number | bigint | string;
+export interface MusicMessageWordOffset { startIndex?: number; endIndex?: number; startOffsetMs?: MusicMessageTimestamp; endOffsetMs?: MusicMessageTimestamp; }
+export interface MusicMessageLyricLine { startTimeInMs?: MusicMessageTimestamp; endTimeInMs?: MusicMessageTimestamp; text?: string; wordOffsets?: MusicMessageWordOffset[]; }
 /** Content for the experimental native MusicMessage protobuf slot. */
 export type MusicMessageContent = ({
     embeddedMusic?: Record<string, unknown>;
@@ -772,6 +809,7 @@ export type MusicMessageContent = ({
     artworkUri?: string;
     /** Use proto.Message.MusicMessage.MusicMessageStyle values when specifying a style. */
     style?: number;
+    lyrics?: { lines?: MusicMessageLyricLine[] };
 } & ({ embeddedMusic: Record<string, unknown> } | { songUri: string } | { artworkUri: string }));
 
 /** Add one option to an existing poll using its original message key. */
@@ -831,6 +869,8 @@ export type ScheduleMessageContent = Record<string, unknown> & {
 
 export interface WASocket {
     sendMessage(jid: string | string[], content: StatusContent | GroupStatusContent | SendMessageContent, options?: Partial<StatusOptions> & Record<string, unknown>): Promise<unknown>;
+    requestRecentConversationsOnDemand(options: { conversationCount: number; messagesPerConversation: number }): Promise<unknown>;
+    sendRequestContactInfo(jid: string, content?: { text?: string; footer?: string; buttonParams?: Record<string, unknown> }, options?: Record<string, unknown>): Promise<unknown>;
     updateRestrictedChat(jid: string, enabled: boolean, options?: Record<string, unknown>): Promise<unknown>;
     uploadGroupHistory(encryptedFile: Uint8Array, fileEncSha256: Uint8Array, timeoutMs?: number): Promise<{ directPath: string; mediaUrl?: string }>;
     sendGroupHistory(groupJid: string, targetJid: string, bundle: { media: CFCGroupHistoryMedia; metadata: CFCGroupHistoryMetadata }): Promise<{ id: string; key: WAMessageKey }>;

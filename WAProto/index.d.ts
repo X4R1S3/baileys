@@ -1,9 +1,9 @@
 /**
- * @X4R1S3
+ * @crysnpvax
  *
  * File: WAProto/index.d.ts
- * About: Index.d module for the X4R1S3 WhatsApp protocol client.
- * Important exports: No public exports detected; module side effects or declarations are local.
+ * About: WAProto module for the Plogme WhatsApp protocol client.
+ * Important exports: proto
  * Directions: Import the listed exports and preserve protocol, validation, and compatibility invariants when modifying.
  *
  * Copyright and attribution notice.
@@ -3728,6 +3728,9 @@ export namespace proto {
 
         /** AIRichResponseUnifiedResponse data */
         data?: (Uint8Array|null);
+
+        /** AIRichResponseUnifiedResponse gzipData */
+        gzipData?: (Uint8Array|null);
     }
 
     /** Represents a AIRichResponseUnifiedResponse. */
@@ -3741,6 +3744,9 @@ export namespace proto {
 
         /** AIRichResponseUnifiedResponse data. */
         public data?: (Uint8Array|null);
+
+        /** AIRichResponseUnifiedResponse gzipData. */
+        public gzipData?: (Uint8Array|null);
 
         /**
          * Creates a new AIRichResponseUnifiedResponse instance using the specified properties.
@@ -4257,6 +4263,9 @@ export namespace proto {
 
         /** Account isUsernameDeleted */
         isUsernameDeleted?: (boolean|null);
+
+        /** Account pnLearnState */
+        pnLearnState?: (proto.Account.PnLearnState|null);
     }
 
     /** Represents an Account. */
@@ -4279,6 +4288,9 @@ export namespace proto {
 
         /** Account isUsernameDeleted. */
         public isUsernameDeleted?: (boolean|null);
+
+        /** Account pnLearnState. */
+        public pnLearnState?: (proto.Account.PnLearnState|null);
 
         /**
          * Creates a new Account instance using the specified properties.
@@ -4356,6 +4368,16 @@ export namespace proto {
          * @returns The default type url
          */
         public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace Account {
+
+        /** PnLearnState enum. */
+        enum PnLearnState {
+            UNSET = 0,
+            SHARED = 1,
+            HIDDEN = 2
+        }
     }
 
     /** Properties of an AccountLinkingOpaqueData. */
@@ -5235,6 +5257,9 @@ export namespace proto {
 
         /** BizAccountLinkInfo accountType */
         accountType?: (proto.BizAccountLinkInfo.AccountType|null);
+
+        /** BizAccountLinkInfo whatsappAcctEmail */
+        whatsappAcctEmail?: (string|null);
     }
 
     /** Represents a BizAccountLinkInfo. */
@@ -5260,6 +5285,9 @@ export namespace proto {
 
         /** BizAccountLinkInfo accountType. */
         public accountType?: (proto.BizAccountLinkInfo.AccountType|null);
+
+        /** BizAccountLinkInfo whatsappAcctEmail. */
+        public whatsappAcctEmail?: (string|null);
 
         /**
          * Creates a new BizAccountLinkInfo instance using the specified properties.
@@ -6117,7 +6145,22 @@ export namespace proto {
             HATCH_BROWSER_TASK_CARD_ENABLED = 78,
             HATCH_ARTIFACT_CARD_ENABLED = 79,
             AI_STUDY_CENTER_ENABLED = 80,
-            AI_MUSE_JARVIS_SCHEMA_ENABLED = 81
+            AI_MUSE_JARVIS_SCHEMA_ENABLED = 81,
+            AI_STUDY_QUIZ_ENABLED = 82,
+            HATCH_CVM_ENABLED = 83,
+            RICH_RESPONSE_SOCIAL_ENTITY_PREFETCH_SCHEDULER_ENABLED = 84,
+            AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED = 85,
+            AI_INTERJECTIONS_ENABLED = 86,
+            AI_RICH_RESPONSE_READ_ALOUD_ENABLED = 87,
+            AI_RICH_RESPONSE_ITEM_LISTS_ENABLED = 88,
+            RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89,
+            AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED = 90,
+            AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED = 91,
+            HATCH_DEVICE_NODE_HOST = 92,
+            AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93,
+            AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94,
+            AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95,
+            AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96
         }
     }
 
@@ -8606,6 +8649,9 @@ export namespace proto {
 
         /** BotMessageOrigin type */
         type?: (proto.BotMessageOrigin.BotMessageOriginType|null);
+
+        /** BotMessageOrigin proactiveMessageCampaignId */
+        proactiveMessageCampaignId?: (string|null);
     }
 
     /** Represents a BotMessageOrigin. */
@@ -8619,6 +8665,9 @@ export namespace proto {
 
         /** BotMessageOrigin type. */
         public type?: (proto.BotMessageOrigin.BotMessageOriginType|null);
+
+        /** BotMessageOrigin proactiveMessageCampaignId. */
+        public proactiveMessageCampaignId?: (string|null);
 
         /**
          * Creates a new BotMessageOrigin instance using the specified properties.
@@ -9040,6 +9089,9 @@ export namespace proto {
 
         /** BotMetadata internalMetadata */
         internalMetadata?: (Uint8Array|null);
+
+        /** BotMetadata interjectionMetadata */
+        interjectionMetadata?: (proto.IBotInterjectionMetadata|null);
     }
 
     /** Represents a BotMetadata. */
@@ -9182,6 +9234,9 @@ export namespace proto {
 
         /** BotMetadata internalMetadata. */
         public internalMetadata?: (Uint8Array|null);
+
+        /** BotMetadata interjectionMetadata. */
+        public interjectionMetadata?: (proto.IBotInterjectionMetadata|null);
 
         /**
          * Creates a new BotMetadata instance using the specified properties.
@@ -14299,6 +14354,15 @@ export namespace proto {
 
         /** ClientPairingProps isBotJidDbMigrated */
         isBotJidDbMigrated?: (boolean|null);
+
+        /** ClientPairingProps companionAddPeerPayload */
+        companionAddPeerPayload?: (Uint8Array|null);
+
+        /** ClientPairingProps isCompanionRegistrationFgsEnabled */
+        isCompanionRegistrationFgsEnabled?: (boolean|null);
+
+        /** ClientPairingProps isCompanionPairingProgressUiEnabled */
+        isCompanionPairingProgressUiEnabled?: (boolean|null);
     }
 
     /** Represents a ClientPairingProps. */
@@ -14327,6 +14391,15 @@ export namespace proto {
 
         /** ClientPairingProps isBotJidDbMigrated. */
         public isBotJidDbMigrated?: (boolean|null);
+
+        /** ClientPairingProps companionAddPeerPayload. */
+        public companionAddPeerPayload?: (Uint8Array|null);
+
+        /** ClientPairingProps isCompanionRegistrationFgsEnabled. */
+        public isCompanionRegistrationFgsEnabled?: (boolean|null);
+
+        /** ClientPairingProps isCompanionPairingProgressUiEnabled. */
+        public isCompanionPairingProgressUiEnabled?: (boolean|null);
 
         /**
          * Creates a new ClientPairingProps instance using the specified properties.
@@ -14519,6 +14592,9 @@ export namespace proto {
 
         /** ClientPayload messageSts */
         messageSts?: (number|Long|null);
+
+        /** ClientPayload integrationAttestation */
+        integrationAttestation?: (proto.ClientPayload.IIntegrationAttestation|null);
     }
 
     /** Represents a ClientPayload. */
@@ -14640,6 +14716,9 @@ export namespace proto {
 
         /** ClientPayload messageSts. */
         public messageSts?: (number|Long|null);
+
+        /** ClientPayload integrationAttestation. */
+        public integrationAttestation?: (proto.ClientPayload.IIntegrationAttestation|null);
 
         /**
          * Creates a new ClientPayload instance using the specified properties.
@@ -15827,6 +15906,109 @@ export namespace proto {
                  */
                 public static getTypeUrl(typeUrlPrefix?: string): string;
             }
+        }
+
+        /** Properties of an IntegrationAttestation. */
+        interface IIntegrationAttestation {
+
+            /** IntegrationAttestation staticUnbound */
+            staticUnbound?: (string|null);
+
+            /** IntegrationAttestation onlineSigned */
+            onlineSigned?: (string|null);
+        }
+
+        /** Represents an IntegrationAttestation. */
+        class IntegrationAttestation implements IIntegrationAttestation {
+
+            /**
+             * Constructs a new IntegrationAttestation.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.ClientPayload.IIntegrationAttestation);
+
+            /** IntegrationAttestation staticUnbound. */
+            public staticUnbound?: (string|null);
+
+            /** IntegrationAttestation onlineSigned. */
+            public onlineSigned?: (string|null);
+
+            /**
+             * Creates a new IntegrationAttestation instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns IntegrationAttestation instance
+             */
+            public static create(properties?: proto.ClientPayload.IIntegrationAttestation): proto.ClientPayload.IntegrationAttestation;
+
+            /**
+             * Encodes the specified IntegrationAttestation message. Does not implicitly {@link proto.ClientPayload.IntegrationAttestation.verify|verify} messages.
+             * @param message IntegrationAttestation message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.ClientPayload.IIntegrationAttestation, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified IntegrationAttestation message, length delimited. Does not implicitly {@link proto.ClientPayload.IntegrationAttestation.verify|verify} messages.
+             * @param message IntegrationAttestation message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.ClientPayload.IIntegrationAttestation, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes an IntegrationAttestation message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns IntegrationAttestation
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ClientPayload.IntegrationAttestation;
+
+            /**
+             * Decodes an IntegrationAttestation message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns IntegrationAttestation
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ClientPayload.IntegrationAttestation;
+
+            /**
+             * Verifies an IntegrationAttestation message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates an IntegrationAttestation message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns IntegrationAttestation
+             */
+            public static fromObject(object: { [k: string]: any }): proto.ClientPayload.IntegrationAttestation;
+
+            /**
+             * Creates a plain object from an IntegrationAttestation message. Also converts values to other types if specified.
+             * @param message IntegrationAttestation
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.ClientPayload.IntegrationAttestation, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this IntegrationAttestation to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for IntegrationAttestation
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
         }
     }
 
@@ -20603,6 +20785,18 @@ export namespace proto {
 
         /** ContextInfo partnerDeepLinkToken */
         partnerDeepLinkToken?: (string|null);
+
+        /** ContextInfo sourceExperienceId */
+        sourceExperienceId?: (number|null);
+
+        /** ContextInfo sourceExperienceIds */
+        sourceExperienceIds?: (number[]|null);
+
+        /** ContextInfo foaMutualsSignature */
+        foaMutualsSignature?: (Uint8Array|null);
+
+        /** ContextInfo forwardReachScore */
+        forwardReachScore?: (number|null);
     }
 
     /** Represents a ContextInfo. */
@@ -20811,6 +21005,18 @@ export namespace proto {
 
         /** ContextInfo partnerDeepLinkToken. */
         public partnerDeepLinkToken?: (string|null);
+
+        /** ContextInfo sourceExperienceId. */
+        public sourceExperienceId?: (number|null);
+
+        /** ContextInfo sourceExperienceIds. */
+        public sourceExperienceIds: number[];
+
+        /** ContextInfo foaMutualsSignature. */
+        public foaMutualsSignature?: (Uint8Array|null);
+
+        /** ContextInfo forwardReachScore. */
+        public forwardReachScore?: (number|null);
 
         /**
          * Creates a new ContextInfo instance using the specified properties.
@@ -22576,7 +22782,9 @@ export namespace proto {
             AV1_VIDEO_PARENT = 9,
             AV1_VIDEO_CHILD = 10,
             STREAMED_VIDEO_PARENT = 11,
-            STREAMED_VIDEO_CHILD = 12
+            STREAMED_VIDEO_CHILD = 12,
+            ORIGINAL_VIDEO_CHILD = 13,
+            ORIGINAL_IMAGE_CHILD = 14
         }
 
         /** Properties of a PartiallySelectedContent. */
@@ -22811,6 +23019,9 @@ export namespace proto {
 
             /** StatusAudienceMetadata listEmoji */
             listEmoji?: (string|null);
+
+            /** StatusAudienceMetadata orgId */
+            orgId?: (string|null);
         }
 
         /** Represents a StatusAudienceMetadata. */
@@ -22830,6 +23041,9 @@ export namespace proto {
 
             /** StatusAudienceMetadata listEmoji. */
             public listEmoji?: (string|null);
+
+            /** StatusAudienceMetadata orgId. */
+            public orgId?: (string|null);
 
             /**
              * Creates a new StatusAudienceMetadata instance using the specified properties.
@@ -23229,6 +23443,24 @@ export namespace proto {
 
         /** Conversation acp2HistoryWithheld */
         acp2HistoryWithheld?: (boolean|null);
+
+        /** Conversation groupRootKeys */
+        groupRootKeys?: (proto.IGroupRootKey[]|null);
+
+        /** Conversation isWorkGroup */
+        isWorkGroup?: (boolean|null);
+
+        /** Conversation nonE2EeType */
+        nonE2EeType?: (number|null);
+
+        /** Conversation contactAccountEncryptionAttestationType */
+        contactAccountEncryptionAttestationType?: (proto.NonE2EEAttestation.AccountType|null);
+
+        /** Conversation unreadReplyToMyMessageCount */
+        unreadReplyToMyMessageCount?: (number|null);
+
+        /** Conversation draft */
+        draft?: (proto.IConversationDraft|null);
     }
 
     /** Represents a Conversation. */
@@ -23434,6 +23666,24 @@ export namespace proto {
 
         /** Conversation acp2HistoryWithheld. */
         public acp2HistoryWithheld?: (boolean|null);
+
+        /** Conversation groupRootKeys. */
+        public groupRootKeys: proto.IGroupRootKey[];
+
+        /** Conversation isWorkGroup. */
+        public isWorkGroup?: (boolean|null);
+
+        /** Conversation nonE2EeType. */
+        public nonE2EeType?: (number|null);
+
+        /** Conversation contactAccountEncryptionAttestationType. */
+        public contactAccountEncryptionAttestationType?: (proto.NonE2EEAttestation.AccountType|null);
+
+        /** Conversation unreadReplyToMyMessageCount. */
+        public unreadReplyToMyMessageCount?: (number|null);
+
+        /** Conversation draft. */
+        public draft?: (proto.IConversationDraft|null);
 
         /**
          * Creates a new Conversation instance using the specified properties.
@@ -26898,6 +27148,24 @@ export namespace proto {
 
         /** DeviceCapabilities newsletterChatsMigration */
         newsletterChatsMigration?: (proto.DeviceCapabilities.INewsletterChatsMigration|null);
+
+        /** DeviceCapabilities hostWriteMutationSupport */
+        hostWriteMutationSupport?: (proto.DeviceCapabilities.IHostWriteMutationSupport|null);
+
+        /** DeviceCapabilities bizAiWebOnboarding */
+        bizAiWebOnboarding?: (proto.DeviceCapabilities.IBizAiWebOnboarding|null);
+
+        /** DeviceCapabilities phoneNumberSharing */
+        phoneNumberSharing?: (proto.DeviceCapabilities.IPhoneNumberSharing|null);
+
+        /** DeviceCapabilities recentConversationsOnDemand */
+        recentConversationsOnDemand?: (proto.DeviceCapabilities.IRecentConversationsOnDemand|null);
+
+        /** DeviceCapabilities aiMuseJarvisGzip */
+        aiMuseJarvisGzip?: (proto.DeviceCapabilities.IAiMuseJarvisGzip|null);
+
+        /** DeviceCapabilities draftSync */
+        draftSync?: (proto.DeviceCapabilities.IDraftSync|null);
     }
 
     /** Represents a DeviceCapabilities. */
@@ -26941,6 +27209,24 @@ export namespace proto {
 
         /** DeviceCapabilities newsletterChatsMigration. */
         public newsletterChatsMigration?: (proto.DeviceCapabilities.INewsletterChatsMigration|null);
+
+        /** DeviceCapabilities hostWriteMutationSupport. */
+        public hostWriteMutationSupport?: (proto.DeviceCapabilities.IHostWriteMutationSupport|null);
+
+        /** DeviceCapabilities bizAiWebOnboarding. */
+        public bizAiWebOnboarding?: (proto.DeviceCapabilities.IBizAiWebOnboarding|null);
+
+        /** DeviceCapabilities phoneNumberSharing. */
+        public phoneNumberSharing?: (proto.DeviceCapabilities.IPhoneNumberSharing|null);
+
+        /** DeviceCapabilities recentConversationsOnDemand. */
+        public recentConversationsOnDemand?: (proto.DeviceCapabilities.IRecentConversationsOnDemand|null);
+
+        /** DeviceCapabilities aiMuseJarvisGzip. */
+        public aiMuseJarvisGzip?: (proto.DeviceCapabilities.IAiMuseJarvisGzip|null);
+
+        /** DeviceCapabilities draftSync. */
+        public draftSync?: (proto.DeviceCapabilities.IDraftSync|null);
 
         /**
          * Creates a new DeviceCapabilities instance using the specified properties.
@@ -27975,6 +28261,588 @@ export namespace proto {
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
         }
+
+        /** Properties of an AiMuseJarvisGzip. */
+        interface IAiMuseJarvisGzip {
+
+            /** AiMuseJarvisGzip supportVersion */
+            supportVersion?: (number|null);
+        }
+
+        /** Represents an AiMuseJarvisGzip. */
+        class AiMuseJarvisGzip implements IAiMuseJarvisGzip {
+
+            /**
+             * Constructs a new AiMuseJarvisGzip.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.DeviceCapabilities.IAiMuseJarvisGzip);
+
+            /** AiMuseJarvisGzip supportVersion. */
+            public supportVersion?: (number|null);
+
+            /**
+             * Creates a new AiMuseJarvisGzip instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns AiMuseJarvisGzip instance
+             */
+            public static create(properties?: proto.DeviceCapabilities.IAiMuseJarvisGzip): proto.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message. Does not implicitly {@link proto.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @param message AiMuseJarvisGzip message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.DeviceCapabilities.IAiMuseJarvisGzip, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified AiMuseJarvisGzip message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.AiMuseJarvisGzip.verify|verify} messages.
+             * @param message AiMuseJarvisGzip message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.DeviceCapabilities.IAiMuseJarvisGzip, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Decodes an AiMuseJarvisGzip message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns AiMuseJarvisGzip
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Verifies an AiMuseJarvisGzip message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates an AiMuseJarvisGzip message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns AiMuseJarvisGzip
+             */
+            public static fromObject(object: { [k: string]: any }): proto.DeviceCapabilities.AiMuseJarvisGzip;
+
+            /**
+             * Creates a plain object from an AiMuseJarvisGzip message. Also converts values to other types if specified.
+             * @param message AiMuseJarvisGzip
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.DeviceCapabilities.AiMuseJarvisGzip, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this AiMuseJarvisGzip to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for AiMuseJarvisGzip
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a BizAiWebOnboarding. */
+        interface IBizAiWebOnboarding {
+
+            /** BizAiWebOnboarding version */
+            version?: (number|null);
+        }
+
+        /** Represents a BizAiWebOnboarding. */
+        class BizAiWebOnboarding implements IBizAiWebOnboarding {
+
+            /**
+             * Constructs a new BizAiWebOnboarding.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.DeviceCapabilities.IBizAiWebOnboarding);
+
+            /** BizAiWebOnboarding version. */
+            public version?: (number|null);
+
+            /**
+             * Creates a new BizAiWebOnboarding instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns BizAiWebOnboarding instance
+             */
+            public static create(properties?: proto.DeviceCapabilities.IBizAiWebOnboarding): proto.DeviceCapabilities.BizAiWebOnboarding;
+
+            /**
+             * Encodes the specified BizAiWebOnboarding message. Does not implicitly {@link proto.DeviceCapabilities.BizAiWebOnboarding.verify|verify} messages.
+             * @param message BizAiWebOnboarding message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.DeviceCapabilities.IBizAiWebOnboarding, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified BizAiWebOnboarding message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.BizAiWebOnboarding.verify|verify} messages.
+             * @param message BizAiWebOnboarding message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.DeviceCapabilities.IBizAiWebOnboarding, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a BizAiWebOnboarding message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns BizAiWebOnboarding
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DeviceCapabilities.BizAiWebOnboarding;
+
+            /**
+             * Decodes a BizAiWebOnboarding message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns BizAiWebOnboarding
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DeviceCapabilities.BizAiWebOnboarding;
+
+            /**
+             * Verifies a BizAiWebOnboarding message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a BizAiWebOnboarding message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns BizAiWebOnboarding
+             */
+            public static fromObject(object: { [k: string]: any }): proto.DeviceCapabilities.BizAiWebOnboarding;
+
+            /**
+             * Creates a plain object from a BizAiWebOnboarding message. Also converts values to other types if specified.
+             * @param message BizAiWebOnboarding
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.DeviceCapabilities.BizAiWebOnboarding, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this BizAiWebOnboarding to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for BizAiWebOnboarding
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a DraftSync. */
+        interface IDraftSync {
+
+            /** DraftSync version */
+            version?: (number|null);
+        }
+
+        /** Represents a DraftSync. */
+        class DraftSync implements IDraftSync {
+
+            /**
+             * Constructs a new DraftSync.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.DeviceCapabilities.IDraftSync);
+
+            /** DraftSync version. */
+            public version?: (number|null);
+
+            /**
+             * Creates a new DraftSync instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns DraftSync instance
+             */
+            public static create(properties?: proto.DeviceCapabilities.IDraftSync): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Encodes the specified DraftSync message. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @param message DraftSync message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.DeviceCapabilities.IDraftSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified DraftSync message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.DraftSync.verify|verify} messages.
+             * @param message DraftSync message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.DeviceCapabilities.IDraftSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Decodes a DraftSync message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns DraftSync
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Verifies a DraftSync message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a DraftSync message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns DraftSync
+             */
+            public static fromObject(object: { [k: string]: any }): proto.DeviceCapabilities.DraftSync;
+
+            /**
+             * Creates a plain object from a DraftSync message. Also converts values to other types if specified.
+             * @param message DraftSync
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.DeviceCapabilities.DraftSync, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this DraftSync to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for DraftSync
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a HostWriteMutationSupport. */
+        interface IHostWriteMutationSupport {
+
+            /** HostWriteMutationSupport mutationNames */
+            mutationNames?: (string[]|null);
+        }
+
+        /** Represents a HostWriteMutationSupport. */
+        class HostWriteMutationSupport implements IHostWriteMutationSupport {
+
+            /**
+             * Constructs a new HostWriteMutationSupport.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.DeviceCapabilities.IHostWriteMutationSupport);
+
+            /** HostWriteMutationSupport mutationNames. */
+            public mutationNames: string[];
+
+            /**
+             * Creates a new HostWriteMutationSupport instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns HostWriteMutationSupport instance
+             */
+            public static create(properties?: proto.DeviceCapabilities.IHostWriteMutationSupport): proto.DeviceCapabilities.HostWriteMutationSupport;
+
+            /**
+             * Encodes the specified HostWriteMutationSupport message. Does not implicitly {@link proto.DeviceCapabilities.HostWriteMutationSupport.verify|verify} messages.
+             * @param message HostWriteMutationSupport message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.DeviceCapabilities.IHostWriteMutationSupport, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified HostWriteMutationSupport message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.HostWriteMutationSupport.verify|verify} messages.
+             * @param message HostWriteMutationSupport message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.DeviceCapabilities.IHostWriteMutationSupport, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a HostWriteMutationSupport message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns HostWriteMutationSupport
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DeviceCapabilities.HostWriteMutationSupport;
+
+            /**
+             * Decodes a HostWriteMutationSupport message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns HostWriteMutationSupport
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DeviceCapabilities.HostWriteMutationSupport;
+
+            /**
+             * Verifies a HostWriteMutationSupport message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a HostWriteMutationSupport message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns HostWriteMutationSupport
+             */
+            public static fromObject(object: { [k: string]: any }): proto.DeviceCapabilities.HostWriteMutationSupport;
+
+            /**
+             * Creates a plain object from a HostWriteMutationSupport message. Also converts values to other types if specified.
+             * @param message HostWriteMutationSupport
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.DeviceCapabilities.HostWriteMutationSupport, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this HostWriteMutationSupport to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for HostWriteMutationSupport
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a PhoneNumberSharing. */
+        interface IPhoneNumberSharing {
+
+            /** PhoneNumberSharing phoneSharingSupported */
+            phoneSharingSupported?: (boolean|null);
+        }
+
+        /** Represents a PhoneNumberSharing. */
+        class PhoneNumberSharing implements IPhoneNumberSharing {
+
+            /**
+             * Constructs a new PhoneNumberSharing.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.DeviceCapabilities.IPhoneNumberSharing);
+
+            /** PhoneNumberSharing phoneSharingSupported. */
+            public phoneSharingSupported?: (boolean|null);
+
+            /**
+             * Creates a new PhoneNumberSharing instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns PhoneNumberSharing instance
+             */
+            public static create(properties?: proto.DeviceCapabilities.IPhoneNumberSharing): proto.DeviceCapabilities.PhoneNumberSharing;
+
+            /**
+             * Encodes the specified PhoneNumberSharing message. Does not implicitly {@link proto.DeviceCapabilities.PhoneNumberSharing.verify|verify} messages.
+             * @param message PhoneNumberSharing message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.DeviceCapabilities.IPhoneNumberSharing, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified PhoneNumberSharing message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.PhoneNumberSharing.verify|verify} messages.
+             * @param message PhoneNumberSharing message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.DeviceCapabilities.IPhoneNumberSharing, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a PhoneNumberSharing message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns PhoneNumberSharing
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DeviceCapabilities.PhoneNumberSharing;
+
+            /**
+             * Decodes a PhoneNumberSharing message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns PhoneNumberSharing
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DeviceCapabilities.PhoneNumberSharing;
+
+            /**
+             * Verifies a PhoneNumberSharing message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a PhoneNumberSharing message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns PhoneNumberSharing
+             */
+            public static fromObject(object: { [k: string]: any }): proto.DeviceCapabilities.PhoneNumberSharing;
+
+            /**
+             * Creates a plain object from a PhoneNumberSharing message. Also converts values to other types if specified.
+             * @param message PhoneNumberSharing
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.DeviceCapabilities.PhoneNumberSharing, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this PhoneNumberSharing to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for PhoneNumberSharing
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a RecentConversationsOnDemand. */
+        interface IRecentConversationsOnDemand {
+
+            /** RecentConversationsOnDemand supported */
+            supported?: (boolean|null);
+        }
+
+        /** Represents a RecentConversationsOnDemand. */
+        class RecentConversationsOnDemand implements IRecentConversationsOnDemand {
+
+            /**
+             * Constructs a new RecentConversationsOnDemand.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.DeviceCapabilities.IRecentConversationsOnDemand);
+
+            /** RecentConversationsOnDemand supported. */
+            public supported?: (boolean|null);
+
+            /**
+             * Creates a new RecentConversationsOnDemand instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns RecentConversationsOnDemand instance
+             */
+            public static create(properties?: proto.DeviceCapabilities.IRecentConversationsOnDemand): proto.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message. Does not implicitly {@link proto.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @param message RecentConversationsOnDemand message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.DeviceCapabilities.IRecentConversationsOnDemand, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified RecentConversationsOnDemand message, length delimited. Does not implicitly {@link proto.DeviceCapabilities.RecentConversationsOnDemand.verify|verify} messages.
+             * @param message RecentConversationsOnDemand message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.DeviceCapabilities.IRecentConversationsOnDemand, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Decodes a RecentConversationsOnDemand message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns RecentConversationsOnDemand
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Verifies a RecentConversationsOnDemand message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a RecentConversationsOnDemand message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns RecentConversationsOnDemand
+             */
+            public static fromObject(object: { [k: string]: any }): proto.DeviceCapabilities.RecentConversationsOnDemand;
+
+            /**
+             * Creates a plain object from a RecentConversationsOnDemand message. Also converts values to other types if specified.
+             * @param message RecentConversationsOnDemand
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.DeviceCapabilities.RecentConversationsOnDemand, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this RecentConversationsOnDemand to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for RecentConversationsOnDemand
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
     }
 
     /** Properties of a DeviceConsistencyCodeMessage. */
@@ -28387,6 +29255,9 @@ export namespace proto {
 
         /** DeviceProps historySyncConfig */
         historySyncConfig?: (proto.DeviceProps.IHistorySyncConfig|null);
+
+        /** DeviceProps deviceName */
+        deviceName?: (string|null);
     }
 
     /** Represents a DeviceProps. */
@@ -28412,6 +29283,9 @@ export namespace proto {
 
         /** DeviceProps historySyncConfig. */
         public historySyncConfig?: (proto.DeviceProps.IHistorySyncConfig|null);
+
+        /** DeviceProps deviceName. */
+        public deviceName?: (string|null);
 
         /**
          * Creates a new DeviceProps instance using the specified properties.
@@ -28697,6 +29571,12 @@ export namespace proto {
 
             /** HistorySyncConfig supportOmittedConversationIndex */
             supportOmittedConversationIndex?: (boolean|null);
+
+            /** HistorySyncConfig supportOmittedConversationMetadata */
+            supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync */
+            supportDraftSync?: (boolean|null);
         }
 
         /** Represents a HistorySyncConfig. */
@@ -28788,6 +29668,12 @@ export namespace proto {
 
             /** HistorySyncConfig supportOmittedConversationIndex. */
             public supportOmittedConversationIndex?: (boolean|null);
+
+            /** HistorySyncConfig supportOmittedConversationMetadata. */
+            public supportOmittedConversationMetadata?: (boolean|null);
+
+            /** HistorySyncConfig supportDraftSync. */
+            public supportDraftSync?: (boolean|null);
 
             /**
              * Creates a new HistorySyncConfig instance using the specified properties.
@@ -31323,6 +32209,18 @@ export namespace proto {
 
         /** EventInviteAdditionalMetadata isUpdated */
         isUpdated?: (boolean|null);
+
+        /** EventInviteAdditionalMetadata selfAccessStatus */
+        selfAccessStatus?: (proto.EventInviteAdditionalMetadata.AccessStatus|null);
+
+        /** EventInviteAdditionalMetadata selfRsvpStatus */
+        selfRsvpStatus?: (proto.EventInviteAdditionalMetadata.RsvpStatus|null);
+
+        /** EventInviteAdditionalMetadata selfAdditionalGuestCount */
+        selfAdditionalGuestCount?: (number|null);
+
+        /** EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec */
+        selfInviteeLastUpdatedTsUsec?: (number|Long|null);
     }
 
     /** Represents an EventInviteAdditionalMetadata. */
@@ -31336,6 +32234,18 @@ export namespace proto {
 
         /** EventInviteAdditionalMetadata isUpdated. */
         public isUpdated?: (boolean|null);
+
+        /** EventInviteAdditionalMetadata selfAccessStatus. */
+        public selfAccessStatus?: (proto.EventInviteAdditionalMetadata.AccessStatus|null);
+
+        /** EventInviteAdditionalMetadata selfRsvpStatus. */
+        public selfRsvpStatus?: (proto.EventInviteAdditionalMetadata.RsvpStatus|null);
+
+        /** EventInviteAdditionalMetadata selfAdditionalGuestCount. */
+        public selfAdditionalGuestCount?: (number|null);
+
+        /** EventInviteAdditionalMetadata selfInviteeLastUpdatedTsUsec. */
+        public selfInviteeLastUpdatedTsUsec?: (number|Long|null);
 
         /**
          * Creates a new EventInviteAdditionalMetadata instance using the specified properties.
@@ -31413,6 +32323,27 @@ export namespace proto {
          * @returns The default type url
          */
         public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace EventInviteAdditionalMetadata {
+
+        /** AccessStatus enum. */
+        enum AccessStatus {
+            ACCESS_STATUS_UNKNOWN = 0,
+            HAS_ACCESS = 1,
+            LEFT_EVENT = 2,
+            REMOVED_FROM_INVITE_LIST = 3,
+            UNAVAILABLE = 4
+        }
+
+        /** RsvpStatus enum. */
+        enum RsvpStatus {
+            RSVP_STATUS_UNKNOWN = 0,
+            GOING = 1,
+            NOT_GOING = 2,
+            MAYBE = 3,
+            NO_RESPONSE = 4
+        }
     }
 
     /** Properties of an EventResponse. */
@@ -34718,6 +35649,12 @@ export namespace proto {
 
         /** HistorySync omittedConversationsProvided */
         omittedConversationsProvided?: (boolean|null);
+
+        /** HistorySync omittedConversationMetadata */
+        omittedConversationMetadata?: (proto.IOmittedConversationMetadata|null);
+
+        /** HistorySync omittedConversationMetadataSnapshotId */
+        omittedConversationMetadataSnapshotId?: (string|null);
     }
 
     /** Represents a HistorySync. */
@@ -34797,6 +35734,12 @@ export namespace proto {
 
         /** HistorySync omittedConversationsProvided. */
         public omittedConversationsProvided?: (boolean|null);
+
+        /** HistorySync omittedConversationMetadata. */
+        public omittedConversationMetadata?: (proto.IOmittedConversationMetadata|null);
+
+        /** HistorySync omittedConversationMetadataSnapshotId. */
+        public omittedConversationMetadataSnapshotId?: (string|null);
 
         /**
          * Creates a new HistorySync instance using the specified properties.
@@ -34892,7 +35835,8 @@ export namespace proto {
             RECENT = 3,
             PUSH_NAME = 4,
             NON_BLOCKING_DATA = 5,
-            ON_DEMAND = 6
+            ON_DEMAND = 6,
+            RECENT_CONVERSATIONS_ON_DEMAND = 9
         }
     }
 
@@ -41391,6 +42335,9 @@ export namespace proto {
 
         /** MemberLabel labelTimestamp */
         labelTimestamp?: (number|Long|null);
+
+        /** MemberLabel showAdminBadge */
+        showAdminBadge?: (boolean|null);
     }
 
     /** Represents a MemberLabel. */
@@ -41407,6 +42354,9 @@ export namespace proto {
 
         /** MemberLabel labelTimestamp. */
         public labelTimestamp?: (number|Long|null);
+
+        /** MemberLabel showAdminBadge. */
+        public showAdminBadge?: (boolean|null);
 
         /**
          * Creates a new MemberLabel instance using the specified properties.
@@ -42069,6 +43019,15 @@ export namespace proto {
 
         /** Message requestLocationUpdateMessage */
         requestLocationUpdateMessage?: (proto.Message.IRequestLocationUpdateMessage|null);
+
+        /** Message instantVideoMessage */
+        instantVideoMessage?: (proto.Message.IVideoMessage|null);
+
+        /** Message vpcRequestMessage */
+        vpcRequestMessage?: (proto.Message.IVpcRequestMessage|null);
+
+        /** Message paymentDetailsMessage */
+        paymentDetailsMessage?: (proto.Message.IPaymentDetailsMessage|null);
     }
 
     /** Represents a Message. */
@@ -42430,6 +43389,15 @@ export namespace proto {
 
         /** Message requestLocationUpdateMessage. */
         public requestLocationUpdateMessage?: (proto.Message.IRequestLocationUpdateMessage|null);
+
+        /** Message instantVideoMessage. */
+        public instantVideoMessage?: (proto.Message.IVideoMessage|null);
+
+        /** Message vpcRequestMessage. */
+        public vpcRequestMessage?: (proto.Message.IVpcRequestMessage|null);
+
+        /** Message paymentDetailsMessage. */
+        public paymentDetailsMessage?: (proto.Message.IPaymentDetailsMessage|null);
 
         /**
          * Creates a new Message instance using the specified properties.
@@ -46738,6 +47706,9 @@ export namespace proto {
 
             /** DocumentMessage accessibilityLabel */
             accessibilityLabel?: (string|null);
+
+            /** DocumentMessage qrUrl */
+            qrUrl?: (string|null);
         }
 
         /** Represents a DocumentMessage. */
@@ -46811,6 +47782,9 @@ export namespace proto {
 
             /** DocumentMessage accessibilityLabel. */
             public accessibilityLabel?: (string|null);
+
+            /** DocumentMessage qrUrl. */
+            public qrUrl?: (string|null);
 
             /**
              * Creates a new DocumentMessage instance using the specified properties.
@@ -49578,7 +50552,8 @@ export namespace proto {
             NON_BLOCKING_DATA = 5,
             ON_DEMAND = 6,
             NO_HISTORY = 7,
-            MESSAGE_ACCESS_STATUS = 8
+            MESSAGE_ACCESS_STATUS = 8,
+            RECENT_CONVERSATIONS_ON_DEMAND = 9
         }
 
         /** Properties of an ImageMessage. */
@@ -49868,6 +50843,9 @@ export namespace proto {
 
             /** InitialSecurityNotificationSettingSync securityNotificationEnabled */
             securityNotificationEnabled?: (boolean|null);
+
+            /** InitialSecurityNotificationSettingSync initialAppTheme */
+            initialAppTheme?: (number|null);
         }
 
         /** Represents an InitialSecurityNotificationSettingSync. */
@@ -49881,6 +50859,9 @@ export namespace proto {
 
             /** InitialSecurityNotificationSettingSync securityNotificationEnabled. */
             public securityNotificationEnabled?: (boolean|null);
+
+            /** InitialSecurityNotificationSettingSync initialAppTheme. */
+            public initialAppTheme?: (number|null);
 
             /**
              * Creates a new InitialSecurityNotificationSettingSync instance using the specified properties.
@@ -51801,6 +52782,9 @@ export namespace proto {
 
             /** LinkPreviewMetadata videoContentCaption */
             videoContentCaption?: (string|null);
+
+            /** LinkPreviewMetadata videoId */
+            videoId?: (string|null);
         }
 
         /** Represents a LinkPreviewMetadata. */
@@ -51838,6 +52822,9 @@ export namespace proto {
 
             /** LinkPreviewMetadata videoContentCaption. */
             public videoContentCaption?: (string|null);
+
+            /** LinkPreviewMetadata videoId. */
+            public videoId?: (string|null);
 
             /**
              * Creates a new LinkPreviewMetadata instance using the specified properties.
@@ -53884,6 +54871,9 @@ export namespace proto {
 
             /** MusicMessage contextInfo */
             contextInfo?: (proto.IContextInfo|null);
+
+            /** MusicMessage lyrics */
+            lyrics?: (proto.Message.MusicMessage.ILyrics|null);
         }
 
         /** Represents a MusicMessage. */
@@ -53909,6 +54899,9 @@ export namespace proto {
 
             /** MusicMessage contextInfo. */
             public contextInfo?: (proto.IContextInfo|null);
+
+            /** MusicMessage lyrics. */
+            public lyrics?: (proto.Message.MusicMessage.ILyrics|null);
 
             /**
              * Creates a new MusicMessage instance using the specified properties.
@@ -53993,7 +54986,342 @@ export namespace proto {
             /** MusicMessageStyle enum. */
             enum MusicMessageStyle {
                 UNKNOWN = 0,
-                VINYL = 1
+                VINYL = 1,
+                MESSAGE_BUBBLE = 2,
+                LYRICS = 3
+            }
+
+            /** Properties of a Lyrics. */
+            interface ILyrics {
+
+                /** Lyrics lines */
+                lines?: (proto.Message.MusicMessage.Lyrics.ILine[]|null);
+            }
+
+            /** Represents a Lyrics. */
+            class Lyrics implements ILyrics {
+
+                /**
+                 * Constructs a new Lyrics.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: proto.Message.MusicMessage.ILyrics);
+
+                /** Lyrics lines. */
+                public lines: proto.Message.MusicMessage.Lyrics.ILine[];
+
+                /**
+                 * Creates a new Lyrics instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns Lyrics instance
+                 */
+                public static create(properties?: proto.Message.MusicMessage.ILyrics): proto.Message.MusicMessage.Lyrics;
+
+                /**
+                 * Encodes the specified Lyrics message. Does not implicitly {@link proto.Message.MusicMessage.Lyrics.verify|verify} messages.
+                 * @param message Lyrics message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: proto.Message.MusicMessage.ILyrics, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified Lyrics message, length delimited. Does not implicitly {@link proto.Message.MusicMessage.Lyrics.verify|verify} messages.
+                 * @param message Lyrics message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: proto.Message.MusicMessage.ILyrics, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a Lyrics message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns Lyrics
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.MusicMessage.Lyrics;
+
+                /**
+                 * Decodes a Lyrics message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns Lyrics
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.MusicMessage.Lyrics;
+
+                /**
+                 * Verifies a Lyrics message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a Lyrics message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns Lyrics
+                 */
+                public static fromObject(object: { [k: string]: any }): proto.Message.MusicMessage.Lyrics;
+
+                /**
+                 * Creates a plain object from a Lyrics message. Also converts values to other types if specified.
+                 * @param message Lyrics
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: proto.Message.MusicMessage.Lyrics, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this Lyrics to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for Lyrics
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            namespace Lyrics {
+
+                /** Properties of a Line. */
+                interface ILine {
+
+                    /** Line startTimeInMs */
+                    startTimeInMs?: (number|Long|null);
+
+                    /** Line endTimeInMs */
+                    endTimeInMs?: (number|Long|null);
+
+                    /** Line text */
+                    text?: (string|null);
+
+                    /** Line wordOffsets */
+                    wordOffsets?: (proto.Message.MusicMessage.Lyrics.Line.IWordOffset[]|null);
+                }
+
+                /** Represents a Line. */
+                class Line implements ILine {
+
+                    /**
+                     * Constructs a new Line.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: proto.Message.MusicMessage.Lyrics.ILine);
+
+                    /** Line startTimeInMs. */
+                    public startTimeInMs?: (number|Long|null);
+
+                    /** Line endTimeInMs. */
+                    public endTimeInMs?: (number|Long|null);
+
+                    /** Line text. */
+                    public text?: (string|null);
+
+                    /** Line wordOffsets. */
+                    public wordOffsets: proto.Message.MusicMessage.Lyrics.Line.IWordOffset[];
+
+                    /**
+                     * Creates a new Line instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns Line instance
+                     */
+                    public static create(properties?: proto.Message.MusicMessage.Lyrics.ILine): proto.Message.MusicMessage.Lyrics.Line;
+
+                    /**
+                     * Encodes the specified Line message. Does not implicitly {@link proto.Message.MusicMessage.Lyrics.Line.verify|verify} messages.
+                     * @param message Line message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: proto.Message.MusicMessage.Lyrics.ILine, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified Line message, length delimited. Does not implicitly {@link proto.Message.MusicMessage.Lyrics.Line.verify|verify} messages.
+                     * @param message Line message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: proto.Message.MusicMessage.Lyrics.ILine, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a Line message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns Line
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.MusicMessage.Lyrics.Line;
+
+                    /**
+                     * Decodes a Line message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns Line
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.MusicMessage.Lyrics.Line;
+
+                    /**
+                     * Verifies a Line message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a Line message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns Line
+                     */
+                    public static fromObject(object: { [k: string]: any }): proto.Message.MusicMessage.Lyrics.Line;
+
+                    /**
+                     * Creates a plain object from a Line message. Also converts values to other types if specified.
+                     * @param message Line
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: proto.Message.MusicMessage.Lyrics.Line, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this Line to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for Line
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+
+                namespace Line {
+
+                    /** Properties of a WordOffset. */
+                    interface IWordOffset {
+
+                        /** WordOffset startIndex */
+                        startIndex?: (number|null);
+
+                        /** WordOffset endIndex */
+                        endIndex?: (number|null);
+
+                        /** WordOffset startOffsetMs */
+                        startOffsetMs?: (number|Long|null);
+
+                        /** WordOffset endOffsetMs */
+                        endOffsetMs?: (number|Long|null);
+                    }
+
+                    /** Represents a WordOffset. */
+                    class WordOffset implements IWordOffset {
+
+                        /**
+                         * Constructs a new WordOffset.
+                         * @param [properties] Properties to set
+                         */
+                        constructor(properties?: proto.Message.MusicMessage.Lyrics.Line.IWordOffset);
+
+                        /** WordOffset startIndex. */
+                        public startIndex?: (number|null);
+
+                        /** WordOffset endIndex. */
+                        public endIndex?: (number|null);
+
+                        /** WordOffset startOffsetMs. */
+                        public startOffsetMs?: (number|Long|null);
+
+                        /** WordOffset endOffsetMs. */
+                        public endOffsetMs?: (number|Long|null);
+
+                        /**
+                         * Creates a new WordOffset instance using the specified properties.
+                         * @param [properties] Properties to set
+                         * @returns WordOffset instance
+                         */
+                        public static create(properties?: proto.Message.MusicMessage.Lyrics.Line.IWordOffset): proto.Message.MusicMessage.Lyrics.Line.WordOffset;
+
+                        /**
+                         * Encodes the specified WordOffset message. Does not implicitly {@link proto.Message.MusicMessage.Lyrics.Line.WordOffset.verify|verify} messages.
+                         * @param message WordOffset message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encode(message: proto.Message.MusicMessage.Lyrics.Line.IWordOffset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Encodes the specified WordOffset message, length delimited. Does not implicitly {@link proto.Message.MusicMessage.Lyrics.Line.WordOffset.verify|verify} messages.
+                         * @param message WordOffset message or plain object to encode
+                         * @param [writer] Writer to encode to
+                         * @returns Writer
+                         */
+                        public static encodeDelimited(message: proto.Message.MusicMessage.Lyrics.Line.IWordOffset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                        /**
+                         * Decodes a WordOffset message from the specified reader or buffer.
+                         * @param reader Reader or buffer to decode from
+                         * @param [length] Message length if known beforehand
+                         * @returns WordOffset
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.MusicMessage.Lyrics.Line.WordOffset;
+
+                        /**
+                         * Decodes a WordOffset message from the specified reader or buffer, length delimited.
+                         * @param reader Reader or buffer to decode from
+                         * @returns WordOffset
+                         * @throws {Error} If the payload is not a reader or valid buffer
+                         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                         */
+                        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.MusicMessage.Lyrics.Line.WordOffset;
+
+                        /**
+                         * Verifies a WordOffset message.
+                         * @param message Plain object to verify
+                         * @returns `null` if valid, otherwise the reason why it is not
+                         */
+                        public static verify(message: { [k: string]: any }): (string|null);
+
+                        /**
+                         * Creates a WordOffset message from a plain object. Also converts values to their respective internal types.
+                         * @param object Plain object
+                         * @returns WordOffset
+                         */
+                        public static fromObject(object: { [k: string]: any }): proto.Message.MusicMessage.Lyrics.Line.WordOffset;
+
+                        /**
+                         * Creates a plain object from a WordOffset message. Also converts values to other types if specified.
+                         * @param message WordOffset
+                         * @param [options] Conversion options
+                         * @returns Plain object
+                         */
+                        public static toObject(message: proto.Message.MusicMessage.Lyrics.Line.WordOffset, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                        /**
+                         * Converts this WordOffset to JSON.
+                         * @returns JSON object
+                         */
+                        public toJSON(): { [k: string]: any };
+
+                        /**
+                         * Gets the default type url for WordOffset
+                         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                         * @returns The default type url
+                         */
+                        public static getTypeUrl(typeUrlPrefix?: string): string;
+                    }
+                }
             }
         }
 
@@ -55306,6 +56634,9 @@ export namespace proto {
 
             /** PeerDataOperationRequestMessage bizBroadcastInsightsRefreshRequest */
             bizBroadcastInsightsRefreshRequest?: (proto.Message.PeerDataOperationRequestMessage.IBizBroadcastInsightsRefreshRequest|null);
+
+            /** PeerDataOperationRequestMessage recentConversationsOnDemandRequest */
+            recentConversationsOnDemandRequest?: (proto.Message.PeerDataOperationRequestMessage.IRecentConversationsOnDemandRequest|null);
         }
 
         /** Represents a PeerDataOperationRequestMessage. */
@@ -55352,6 +56683,9 @@ export namespace proto {
 
             /** PeerDataOperationRequestMessage bizBroadcastInsightsRefreshRequest. */
             public bizBroadcastInsightsRefreshRequest?: (proto.Message.PeerDataOperationRequestMessage.IBizBroadcastInsightsRefreshRequest|null);
+
+            /** PeerDataOperationRequestMessage recentConversationsOnDemandRequest. */
+            public recentConversationsOnDemandRequest?: (proto.Message.PeerDataOperationRequestMessage.IRecentConversationsOnDemandRequest|null);
 
             /**
              * Creates a new PeerDataOperationRequestMessage instance using the specified properties.
@@ -56101,6 +57435,9 @@ export namespace proto {
 
                 /** HistorySyncOnDemandRequest supportInlineResponse */
                 supportInlineResponse?: (boolean|null);
+
+                /** HistorySyncOnDemandRequest mode */
+                mode?: (proto.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest.Mode|null);
             }
 
             /** Represents a HistorySyncOnDemandRequest. */
@@ -56132,6 +57469,9 @@ export namespace proto {
 
                 /** HistorySyncOnDemandRequest supportInlineResponse. */
                 public supportInlineResponse?: (boolean|null);
+
+                /** HistorySyncOnDemandRequest mode. */
+                public mode?: (proto.Message.PeerDataOperationRequestMessage.HistorySyncOnDemandRequest.Mode|null);
 
                 /**
                  * Creates a new HistorySyncOnDemandRequest instance using the specified properties.
@@ -56209,6 +57549,15 @@ export namespace proto {
                  * @returns The default type url
                  */
                 public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            namespace HistorySyncOnDemandRequest {
+
+                /** Mode enum. */
+                enum Mode {
+                    MODE_UNSPECIFIED = 0,
+                    INITIAL_REVERSE_HISTORY = 1
+                }
             }
 
             /** Properties of a PlaceholderMessageResendRequest. */
@@ -56605,6 +57954,109 @@ export namespace proto {
 
                 /**
                  * Gets the default type url for SyncDCollectionFatalRecoveryRequest
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            /** Properties of a RecentConversationsOnDemandRequest. */
+            interface IRecentConversationsOnDemandRequest {
+
+                /** RecentConversationsOnDemandRequest conversationCount */
+                conversationCount?: (number|null);
+
+                /** RecentConversationsOnDemandRequest messagesPerConversation */
+                messagesPerConversation?: (number|null);
+            }
+
+            /** Represents a RecentConversationsOnDemandRequest. */
+            class RecentConversationsOnDemandRequest implements IRecentConversationsOnDemandRequest {
+
+                /**
+                 * Constructs a new RecentConversationsOnDemandRequest.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: proto.Message.PeerDataOperationRequestMessage.IRecentConversationsOnDemandRequest);
+
+                /** RecentConversationsOnDemandRequest conversationCount. */
+                public conversationCount?: (number|null);
+
+                /** RecentConversationsOnDemandRequest messagesPerConversation. */
+                public messagesPerConversation?: (number|null);
+
+                /**
+                 * Creates a new RecentConversationsOnDemandRequest instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns RecentConversationsOnDemandRequest instance
+                 */
+                public static create(properties?: proto.Message.PeerDataOperationRequestMessage.IRecentConversationsOnDemandRequest): proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest;
+
+                /**
+                 * Encodes the specified RecentConversationsOnDemandRequest message. Does not implicitly {@link proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest.verify|verify} messages.
+                 * @param message RecentConversationsOnDemandRequest message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: proto.Message.PeerDataOperationRequestMessage.IRecentConversationsOnDemandRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified RecentConversationsOnDemandRequest message, length delimited. Does not implicitly {@link proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest.verify|verify} messages.
+                 * @param message RecentConversationsOnDemandRequest message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: proto.Message.PeerDataOperationRequestMessage.IRecentConversationsOnDemandRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a RecentConversationsOnDemandRequest message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns RecentConversationsOnDemandRequest
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest;
+
+                /**
+                 * Decodes a RecentConversationsOnDemandRequest message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns RecentConversationsOnDemandRequest
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest;
+
+                /**
+                 * Verifies a RecentConversationsOnDemandRequest message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a RecentConversationsOnDemandRequest message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns RecentConversationsOnDemandRequest
+                 */
+                public static fromObject(object: { [k: string]: any }): proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest;
+
+                /**
+                 * Creates a plain object from a RecentConversationsOnDemandRequest message. Also converts values to other types if specified.
+                 * @param message RecentConversationsOnDemandRequest
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: proto.Message.PeerDataOperationRequestMessage.RecentConversationsOnDemandRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this RecentConversationsOnDemandRequest to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for RecentConversationsOnDemandRequest
                  * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
                  * @returns The default type url
                  */
@@ -58541,7 +59993,8 @@ export namespace proto {
             GALAXY_FLOW_ACTION = 11,
             BUSINESS_BROADCAST_INSIGHTS_DELIVERED_TO = 12,
             BUSINESS_BROADCAST_INSIGHTS_REFRESH = 13,
-            CONTACT_REFRESH_REQUEST = 14
+            CONTACT_REFRESH_REQUEST = 14,
+            RECENT_CONVERSATIONS_ON_DEMAND_REQUEST = 15
         }
 
         /** Properties of a PinInChatMessage. */
@@ -59051,6 +60504,9 @@ export namespace proto {
 
                 /** Option optionHash */
                 optionHash?: (string|null);
+
+                /** Option optionDatetime */
+                optionDatetime?: (number|Long|null);
             }
 
             /** Represents an Option. */
@@ -59067,6 +60523,9 @@ export namespace proto {
 
                 /** Option optionHash. */
                 public optionHash?: (string|null);
+
+                /** Option optionDatetime. */
+                public optionDatetime?: (number|Long|null);
 
                 /**
                  * Creates a new Option instance using the specified properties.
@@ -60298,6 +61757,21 @@ export namespace proto {
 
             /** ProtocolMessage additionalPromptIds */
             additionalPromptIds?: (string[]|null);
+
+            /** ProtocolMessage groupRootKeyRequest */
+            groupRootKeyRequest?: (proto.IGroupRootKeyRequest|null);
+
+            /** ProtocolMessage membershipFormKeyFingerprintVerification */
+            membershipFormKeyFingerprintVerification?: (proto.IMembershipFormKeyFingerprintVerification|null);
+
+            /** ProtocolMessage groupRootKeyShare */
+            groupRootKeyShare?: (proto.IGroupRootKeyShare|null);
+
+            /** ProtocolMessage messageEditDisplayType */
+            messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
+
+            /** ProtocolMessage draftMessageSync */
+            draftMessageSync?: (proto.IDraftMessageSync|null);
         }
 
         /** Represents a ProtocolMessage. */
@@ -60410,6 +61884,21 @@ export namespace proto {
 
             /** ProtocolMessage additionalPromptIds. */
             public additionalPromptIds: string[];
+
+            /** ProtocolMessage groupRootKeyRequest. */
+            public groupRootKeyRequest?: (proto.IGroupRootKeyRequest|null);
+
+            /** ProtocolMessage membershipFormKeyFingerprintVerification. */
+            public membershipFormKeyFingerprintVerification?: (proto.IMembershipFormKeyFingerprintVerification|null);
+
+            /** ProtocolMessage groupRootKeyShare. */
+            public groupRootKeyShare?: (proto.IGroupRootKeyShare|null);
+
+            /** ProtocolMessage messageEditDisplayType. */
+            public messageEditDisplayType?: (proto.Message.ProtocolMessage.MessageEditDisplayType|null);
+
+            /** ProtocolMessage draftMessageSync. */
+            public draftMessageSync?: (proto.IDraftMessageSync|null);
 
             /**
              * Creates a new ProtocolMessage instance using the specified properties.
@@ -60527,7 +62016,17 @@ export namespace proto {
                 COEX_STATE_SYNC = 37,
                 ACP2_SETTING = 39,
                 SHARED_DEVICE_CONTACT_HASH_KEY_SHARE = 40,
-                SHARED_DEVICE_CONTACT_HASH_KEY_REQUEST = 41
+                SHARED_DEVICE_CONTACT_HASH_KEY_REQUEST = 41,
+                GROUP_ROOT_KEY_REQUEST = 42,
+                MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43,
+                GROUP_ROOT_KEY_SHARE = 44,
+                DRAFT_MESSAGE_SYNC = 45
+            }
+
+            /** MessageEditDisplayType enum. */
+            enum MessageEditDisplayType {
+                DEFAULT = 0,
+                LINK_PREVIEW_ONLY = 1
             }
         }
 
@@ -65006,6 +66505,288 @@ export namespace proto {
                 AI_GENERATED = 1
             }
         }
+
+        /** Properties of a PaymentDetailsMessage. */
+        interface IPaymentDetailsMessage {
+
+            /** PaymentDetailsMessage serviceType */
+            serviceType?: (proto.Message.PaymentDetailsMessage.ServiceType|null);
+
+            /** PaymentDetailsMessage amount */
+            amount?: (proto.IMoney|null);
+
+            /** PaymentDetailsMessage payeeName */
+            payeeName?: (string|null);
+
+            /** PaymentDetailsMessage payerName */
+            payerName?: (string|null);
+
+            /** PaymentDetailsMessage transactionTimestampMs */
+            transactionTimestampMs?: (number|Long|null);
+
+            /** PaymentDetailsMessage transactionId */
+            transactionId?: (string|null);
+
+            /** PaymentDetailsMessage status */
+            status?: (proto.Message.PaymentDetailsMessage.Status|null);
+
+            /** PaymentDetailsMessage contextInfo */
+            contextInfo?: (proto.IContextInfo|null);
+        }
+
+        /** Represents a PaymentDetailsMessage. */
+        class PaymentDetailsMessage implements IPaymentDetailsMessage {
+
+            /**
+             * Constructs a new PaymentDetailsMessage.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.Message.IPaymentDetailsMessage);
+
+            /** PaymentDetailsMessage serviceType. */
+            public serviceType?: (proto.Message.PaymentDetailsMessage.ServiceType|null);
+
+            /** PaymentDetailsMessage amount. */
+            public amount?: (proto.IMoney|null);
+
+            /** PaymentDetailsMessage payeeName. */
+            public payeeName?: (string|null);
+
+            /** PaymentDetailsMessage payerName. */
+            public payerName?: (string|null);
+
+            /** PaymentDetailsMessage transactionTimestampMs. */
+            public transactionTimestampMs?: (number|Long|null);
+
+            /** PaymentDetailsMessage transactionId. */
+            public transactionId?: (string|null);
+
+            /** PaymentDetailsMessage status. */
+            public status?: (proto.Message.PaymentDetailsMessage.Status|null);
+
+            /** PaymentDetailsMessage contextInfo. */
+            public contextInfo?: (proto.IContextInfo|null);
+
+            /**
+             * Creates a new PaymentDetailsMessage instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns PaymentDetailsMessage instance
+             */
+            public static create(properties?: proto.Message.IPaymentDetailsMessage): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Encodes the specified PaymentDetailsMessage message. Does not implicitly {@link proto.Message.PaymentDetailsMessage.verify|verify} messages.
+             * @param message PaymentDetailsMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.Message.IPaymentDetailsMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified PaymentDetailsMessage message, length delimited. Does not implicitly {@link proto.Message.PaymentDetailsMessage.verify|verify} messages.
+             * @param message PaymentDetailsMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.Message.IPaymentDetailsMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a PaymentDetailsMessage message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns PaymentDetailsMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Decodes a PaymentDetailsMessage message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns PaymentDetailsMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Verifies a PaymentDetailsMessage message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a PaymentDetailsMessage message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns PaymentDetailsMessage
+             */
+            public static fromObject(object: { [k: string]: any }): proto.Message.PaymentDetailsMessage;
+
+            /**
+             * Creates a plain object from a PaymentDetailsMessage message. Also converts values to other types if specified.
+             * @param message PaymentDetailsMessage
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.Message.PaymentDetailsMessage, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this PaymentDetailsMessage to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for PaymentDetailsMessage
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace PaymentDetailsMessage {
+
+            /** ServiceType enum. */
+            enum ServiceType {
+                UNKNOWN = 0,
+                UPI = 1
+            }
+
+            /** Status enum. */
+            enum Status {
+                STATUS_UNKNOWN = 0,
+                SUCCESS = 1
+            }
+        }
+
+        /** Properties of a VpcRequestMessage. */
+        interface IVpcRequestMessage {
+
+            /** VpcRequestMessage payloadSchemaVersion */
+            payloadSchemaVersion?: (number|null);
+
+            /** VpcRequestMessage requestId */
+            requestId?: (string|null);
+
+            /** VpcRequestMessage scopeHint */
+            scopeHint?: (proto.Message.VpcRequestMessage.ScopeHint|null);
+
+            /** VpcRequestMessage token */
+            token?: (Uint8Array|null);
+        }
+
+        /** Represents a VpcRequestMessage. */
+        class VpcRequestMessage implements IVpcRequestMessage {
+
+            /**
+             * Constructs a new VpcRequestMessage.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.Message.IVpcRequestMessage);
+
+            /** VpcRequestMessage payloadSchemaVersion. */
+            public payloadSchemaVersion?: (number|null);
+
+            /** VpcRequestMessage requestId. */
+            public requestId?: (string|null);
+
+            /** VpcRequestMessage scopeHint. */
+            public scopeHint?: (proto.Message.VpcRequestMessage.ScopeHint|null);
+
+            /** VpcRequestMessage token. */
+            public token?: (Uint8Array|null);
+
+            /**
+             * Creates a new VpcRequestMessage instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns VpcRequestMessage instance
+             */
+            public static create(properties?: proto.Message.IVpcRequestMessage): proto.Message.VpcRequestMessage;
+
+            /**
+             * Encodes the specified VpcRequestMessage message. Does not implicitly {@link proto.Message.VpcRequestMessage.verify|verify} messages.
+             * @param message VpcRequestMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.Message.IVpcRequestMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified VpcRequestMessage message, length delimited. Does not implicitly {@link proto.Message.VpcRequestMessage.verify|verify} messages.
+             * @param message VpcRequestMessage message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.Message.IVpcRequestMessage, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a VpcRequestMessage message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns VpcRequestMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.Message.VpcRequestMessage;
+
+            /**
+             * Decodes a VpcRequestMessage message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns VpcRequestMessage
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.Message.VpcRequestMessage;
+
+            /**
+             * Verifies a VpcRequestMessage message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a VpcRequestMessage message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns VpcRequestMessage
+             */
+            public static fromObject(object: { [k: string]: any }): proto.Message.VpcRequestMessage;
+
+            /**
+             * Creates a plain object from a VpcRequestMessage message. Also converts values to other types if specified.
+             * @param message VpcRequestMessage
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.Message.VpcRequestMessage, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this VpcRequestMessage to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for VpcRequestMessage
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace VpcRequestMessage {
+
+            /** ScopeHint enum. */
+            enum ScopeHint {
+                UNKNOWN = 0,
+                WA_ONLY = 1,
+                WAFFLE = 2,
+                WA_META_AI = 3,
+                META_AI_ONLY = 4,
+                FOA_ONLY = 5
+            }
+        }
     }
 
     /** Properties of a MessageAddOn. */
@@ -65398,7 +67179,9 @@ export namespace proto {
             HEVC_VIDEO_DUAL_UPLOAD = 19,
             POLL_ADD_OPTION = 20,
             AV1_VIDEO_DUAL_UPLOAD = 21,
-            STREAMED_HD_VIDEO_DUAL_UPLOAD = 22
+            STREAMED_HD_VIDEO_DUAL_UPLOAD = 22,
+            ORIGINAL_VIDEO_DUAL_UPLOAD = 23,
+            ORIGINAL_IMAGE_DUAL_UPLOAD = 24
         }
     }
 
@@ -69212,6 +70995,24 @@ export namespace proto {
 
         /** MsgOpaqueData qrUrl */
         qrUrl?: (string|null);
+
+        /** MsgOpaqueData musicData */
+        musicData?: (proto.MsgOpaqueData.IMusicData|null);
+
+        /** MsgOpaqueData pollAddedOptionName */
+        pollAddedOptionName?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteStatus */
+        sharableEventInviteStatus?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteLocationName */
+        sharableEventInviteLocationName?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteCoverImageHandle */
+        sharableEventInviteCoverImageHandle?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteLastUpdatedTsUsec */
+        sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
     }
 
     /** Represents a MsgOpaqueData. */
@@ -69393,6 +71194,24 @@ export namespace proto {
 
         /** MsgOpaqueData qrUrl. */
         public qrUrl?: (string|null);
+
+        /** MsgOpaqueData musicData. */
+        public musicData?: (proto.MsgOpaqueData.IMusicData|null);
+
+        /** MsgOpaqueData pollAddedOptionName. */
+        public pollAddedOptionName?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteStatus. */
+        public sharableEventInviteStatus?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteLocationName. */
+        public sharableEventInviteLocationName?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteCoverImageHandle. */
+        public sharableEventInviteCoverImageHandle?: (string|null);
+
+        /** MsgOpaqueData sharableEventInviteLastUpdatedTsUsec. */
+        public sharableEventInviteLastUpdatedTsUsec?: (number|Long|null);
 
         /**
          * Creates a new MsgOpaqueData instance using the specified properties.
@@ -69619,6 +71438,12 @@ export namespace proto {
 
             /** PollOption addOptionMsgKey */
             addOptionMsgKey?: (string|null);
+
+            /** PollOption localId */
+            localId?: (number|null);
+
+            /** PollOption addOptionMsgT */
+            addOptionMsgT?: (number|null);
         }
 
         /** Represents a PollOption. */
@@ -69638,6 +71463,12 @@ export namespace proto {
 
             /** PollOption addOptionMsgKey. */
             public addOptionMsgKey?: (string|null);
+
+            /** PollOption localId. */
+            public localId?: (number|null);
+
+            /** PollOption addOptionMsgT. */
+            public addOptionMsgT?: (number|null);
 
             /**
              * Creates a new PollOption instance using the specified properties.
@@ -69921,6 +71752,453 @@ export namespace proto {
              * @returns The default type url
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a MusicData. */
+        interface IMusicData {
+
+            /** MusicData musicContentMediaId */
+            musicContentMediaId?: (string|null);
+
+            /** MusicData songId */
+            songId?: (string|null);
+
+            /** MusicData author */
+            author?: (string|null);
+
+            /** MusicData title */
+            title?: (string|null);
+
+            /** MusicData songUri */
+            songUri?: (string|null);
+
+            /** MusicData artworkUri */
+            artworkUri?: (string|null);
+
+            /** MusicData style */
+            style?: (number|null);
+
+            /** MusicData songStartTimeMs */
+            songStartTimeMs?: (number|null);
+
+            /** MusicData clipDurationMs */
+            clipDurationMs?: (number|null);
+
+            /** MusicData isExplicit */
+            isExplicit?: (boolean|null);
+
+            /** MusicData countryBlocklist */
+            countryBlocklist?: (Uint8Array|null);
+
+            /** MusicData artistAttribution */
+            artistAttribution?: (string|null);
+
+            /** MusicData artworkDirectPath */
+            artworkDirectPath?: (string|null);
+
+            /** MusicData artworkSha256 */
+            artworkSha256?: (Uint8Array|null);
+
+            /** MusicData artworkEncSha256 */
+            artworkEncSha256?: (Uint8Array|null);
+
+            /** MusicData artworkMediaKey */
+            artworkMediaKey?: (Uint8Array|null);
+
+            /** MusicData consumptionCheckedAtS */
+            consumptionCheckedAtS?: (number|Long|null);
+
+            /** MusicData isAvailableForConsumption */
+            isAvailableForConsumption?: (boolean|null);
+
+            /** MusicData lyrics */
+            lyrics?: (proto.MsgOpaqueData.MusicData.ILyricsLine[]|null);
+
+            /** MusicData lyricsConfirmedAtS */
+            lyricsConfirmedAtS?: (number|Long|null);
+        }
+
+        /** Represents a MusicData. */
+        class MusicData implements IMusicData {
+
+            /**
+             * Constructs a new MusicData.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.MsgOpaqueData.IMusicData);
+
+            /** MusicData musicContentMediaId. */
+            public musicContentMediaId?: (string|null);
+
+            /** MusicData songId. */
+            public songId?: (string|null);
+
+            /** MusicData author. */
+            public author?: (string|null);
+
+            /** MusicData title. */
+            public title?: (string|null);
+
+            /** MusicData songUri. */
+            public songUri?: (string|null);
+
+            /** MusicData artworkUri. */
+            public artworkUri?: (string|null);
+
+            /** MusicData style. */
+            public style?: (number|null);
+
+            /** MusicData songStartTimeMs. */
+            public songStartTimeMs?: (number|null);
+
+            /** MusicData clipDurationMs. */
+            public clipDurationMs?: (number|null);
+
+            /** MusicData isExplicit. */
+            public isExplicit?: (boolean|null);
+
+            /** MusicData countryBlocklist. */
+            public countryBlocklist?: (Uint8Array|null);
+
+            /** MusicData artistAttribution. */
+            public artistAttribution?: (string|null);
+
+            /** MusicData artworkDirectPath. */
+            public artworkDirectPath?: (string|null);
+
+            /** MusicData artworkSha256. */
+            public artworkSha256?: (Uint8Array|null);
+
+            /** MusicData artworkEncSha256. */
+            public artworkEncSha256?: (Uint8Array|null);
+
+            /** MusicData artworkMediaKey. */
+            public artworkMediaKey?: (Uint8Array|null);
+
+            /** MusicData consumptionCheckedAtS. */
+            public consumptionCheckedAtS?: (number|Long|null);
+
+            /** MusicData isAvailableForConsumption. */
+            public isAvailableForConsumption?: (boolean|null);
+
+            /** MusicData lyrics. */
+            public lyrics: proto.MsgOpaqueData.MusicData.ILyricsLine[];
+
+            /** MusicData lyricsConfirmedAtS. */
+            public lyricsConfirmedAtS?: (number|Long|null);
+
+            /**
+             * Creates a new MusicData instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns MusicData instance
+             */
+            public static create(properties?: proto.MsgOpaqueData.IMusicData): proto.MsgOpaqueData.MusicData;
+
+            /**
+             * Encodes the specified MusicData message. Does not implicitly {@link proto.MsgOpaqueData.MusicData.verify|verify} messages.
+             * @param message MusicData message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.MsgOpaqueData.IMusicData, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified MusicData message, length delimited. Does not implicitly {@link proto.MsgOpaqueData.MusicData.verify|verify} messages.
+             * @param message MusicData message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.MsgOpaqueData.IMusicData, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a MusicData message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns MusicData
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MsgOpaqueData.MusicData;
+
+            /**
+             * Decodes a MusicData message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns MusicData
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MsgOpaqueData.MusicData;
+
+            /**
+             * Verifies a MusicData message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a MusicData message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns MusicData
+             */
+            public static fromObject(object: { [k: string]: any }): proto.MsgOpaqueData.MusicData;
+
+            /**
+             * Creates a plain object from a MusicData message. Also converts values to other types if specified.
+             * @param message MusicData
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.MsgOpaqueData.MusicData, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this MusicData to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for MusicData
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace MusicData {
+
+            /** Properties of a LyricsLine. */
+            interface ILyricsLine {
+
+                /** LyricsLine startTimeMs */
+                startTimeMs?: (number|null);
+
+                /** LyricsLine endTimeMs */
+                endTimeMs?: (number|null);
+
+                /** LyricsLine text */
+                text?: (string|null);
+
+                /** LyricsLine wordOffsets */
+                wordOffsets?: (proto.MsgOpaqueData.MusicData.LyricsLine.IWordOffset[]|null);
+            }
+
+            /** Represents a LyricsLine. */
+            class LyricsLine implements ILyricsLine {
+
+                /**
+                 * Constructs a new LyricsLine.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: proto.MsgOpaqueData.MusicData.ILyricsLine);
+
+                /** LyricsLine startTimeMs. */
+                public startTimeMs?: (number|null);
+
+                /** LyricsLine endTimeMs. */
+                public endTimeMs?: (number|null);
+
+                /** LyricsLine text. */
+                public text?: (string|null);
+
+                /** LyricsLine wordOffsets. */
+                public wordOffsets: proto.MsgOpaqueData.MusicData.LyricsLine.IWordOffset[];
+
+                /**
+                 * Creates a new LyricsLine instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns LyricsLine instance
+                 */
+                public static create(properties?: proto.MsgOpaqueData.MusicData.ILyricsLine): proto.MsgOpaqueData.MusicData.LyricsLine;
+
+                /**
+                 * Encodes the specified LyricsLine message. Does not implicitly {@link proto.MsgOpaqueData.MusicData.LyricsLine.verify|verify} messages.
+                 * @param message LyricsLine message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: proto.MsgOpaqueData.MusicData.ILyricsLine, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified LyricsLine message, length delimited. Does not implicitly {@link proto.MsgOpaqueData.MusicData.LyricsLine.verify|verify} messages.
+                 * @param message LyricsLine message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: proto.MsgOpaqueData.MusicData.ILyricsLine, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes a LyricsLine message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns LyricsLine
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MsgOpaqueData.MusicData.LyricsLine;
+
+                /**
+                 * Decodes a LyricsLine message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns LyricsLine
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MsgOpaqueData.MusicData.LyricsLine;
+
+                /**
+                 * Verifies a LyricsLine message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates a LyricsLine message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns LyricsLine
+                 */
+                public static fromObject(object: { [k: string]: any }): proto.MsgOpaqueData.MusicData.LyricsLine;
+
+                /**
+                 * Creates a plain object from a LyricsLine message. Also converts values to other types if specified.
+                 * @param message LyricsLine
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: proto.MsgOpaqueData.MusicData.LyricsLine, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this LyricsLine to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for LyricsLine
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+
+            namespace LyricsLine {
+
+                /** Properties of a WordOffset. */
+                interface IWordOffset {
+
+                    /** WordOffset startIndex */
+                    startIndex?: (number|null);
+
+                    /** WordOffset endIndex */
+                    endIndex?: (number|null);
+
+                    /** WordOffset startOffsetMs */
+                    startOffsetMs?: (number|null);
+
+                    /** WordOffset endOffsetMs */
+                    endOffsetMs?: (number|null);
+                }
+
+                /** Represents a WordOffset. */
+                class WordOffset implements IWordOffset {
+
+                    /**
+                     * Constructs a new WordOffset.
+                     * @param [properties] Properties to set
+                     */
+                    constructor(properties?: proto.MsgOpaqueData.MusicData.LyricsLine.IWordOffset);
+
+                    /** WordOffset startIndex. */
+                    public startIndex?: (number|null);
+
+                    /** WordOffset endIndex. */
+                    public endIndex?: (number|null);
+
+                    /** WordOffset startOffsetMs. */
+                    public startOffsetMs?: (number|null);
+
+                    /** WordOffset endOffsetMs. */
+                    public endOffsetMs?: (number|null);
+
+                    /**
+                     * Creates a new WordOffset instance using the specified properties.
+                     * @param [properties] Properties to set
+                     * @returns WordOffset instance
+                     */
+                    public static create(properties?: proto.MsgOpaqueData.MusicData.LyricsLine.IWordOffset): proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset;
+
+                    /**
+                     * Encodes the specified WordOffset message. Does not implicitly {@link proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset.verify|verify} messages.
+                     * @param message WordOffset message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encode(message: proto.MsgOpaqueData.MusicData.LyricsLine.IWordOffset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Encodes the specified WordOffset message, length delimited. Does not implicitly {@link proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset.verify|verify} messages.
+                     * @param message WordOffset message or plain object to encode
+                     * @param [writer] Writer to encode to
+                     * @returns Writer
+                     */
+                    public static encodeDelimited(message: proto.MsgOpaqueData.MusicData.LyricsLine.IWordOffset, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                    /**
+                     * Decodes a WordOffset message from the specified reader or buffer.
+                     * @param reader Reader or buffer to decode from
+                     * @param [length] Message length if known beforehand
+                     * @returns WordOffset
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset;
+
+                    /**
+                     * Decodes a WordOffset message from the specified reader or buffer, length delimited.
+                     * @param reader Reader or buffer to decode from
+                     * @returns WordOffset
+                     * @throws {Error} If the payload is not a reader or valid buffer
+                     * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                     */
+                    public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset;
+
+                    /**
+                     * Verifies a WordOffset message.
+                     * @param message Plain object to verify
+                     * @returns `null` if valid, otherwise the reason why it is not
+                     */
+                    public static verify(message: { [k: string]: any }): (string|null);
+
+                    /**
+                     * Creates a WordOffset message from a plain object. Also converts values to their respective internal types.
+                     * @param object Plain object
+                     * @returns WordOffset
+                     */
+                    public static fromObject(object: { [k: string]: any }): proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset;
+
+                    /**
+                     * Creates a plain object from a WordOffset message. Also converts values to other types if specified.
+                     * @param message WordOffset
+                     * @param [options] Conversion options
+                     * @returns Plain object
+                     */
+                    public static toObject(message: proto.MsgOpaqueData.MusicData.LyricsLine.WordOffset, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                    /**
+                     * Converts this WordOffset to JSON.
+                     * @returns JSON object
+                     */
+                    public toJSON(): { [k: string]: any };
+
+                    /**
+                     * Gets the default type url for WordOffset
+                     * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                     * @returns The default type url
+                     */
+                    public static getTypeUrl(typeUrlPrefix?: string): string;
+                }
+            }
         }
     }
 
@@ -72395,6 +74673,12 @@ export namespace proto {
 
         /** PollAdditionalMetadata originalOptions */
         originalOptions?: (proto.Message.PollCreationMessage.IOption[]|null);
+
+        /** PollAdditionalMetadata pollOptionReplayEntries */
+        pollOptionReplayEntries?: (proto.PollAdditionalMetadata.IPollOptionReplayEntry[]|null);
+
+        /** PollAdditionalMetadata pollOptionReplayBase */
+        pollOptionReplayBase?: (proto.PollAdditionalMetadata.IPollOptionReplayBase|null);
     }
 
     /** Represents a PollAdditionalMetadata. */
@@ -72414,6 +74698,12 @@ export namespace proto {
 
         /** PollAdditionalMetadata originalOptions. */
         public originalOptions: proto.Message.PollCreationMessage.IOption[];
+
+        /** PollAdditionalMetadata pollOptionReplayEntries. */
+        public pollOptionReplayEntries: proto.PollAdditionalMetadata.IPollOptionReplayEntry[];
+
+        /** PollAdditionalMetadata pollOptionReplayBase. */
+        public pollOptionReplayBase?: (proto.PollAdditionalMetadata.IPollOptionReplayBase|null);
 
         /**
          * Creates a new PollAdditionalMetadata instance using the specified properties.
@@ -72596,6 +74886,365 @@ export namespace proto {
              * @returns The default type url
              */
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a PollOptionReplayBase. */
+        interface IPollOptionReplayBase {
+
+            /** PollOptionReplayBase boundaryTimestampMs */
+            boundaryTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase editTimestampMs */
+            editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase options */
+            options?: (proto.PollAdditionalMetadata.PollOptionReplayBase.IOption[]|null);
+        }
+
+        /** Represents a PollOptionReplayBase. */
+        class PollOptionReplayBase implements IPollOptionReplayBase {
+
+            /**
+             * Constructs a new PollOptionReplayBase.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.PollAdditionalMetadata.IPollOptionReplayBase);
+
+            /** PollOptionReplayBase boundaryTimestampMs. */
+            public boundaryTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase editTimestampMs. */
+            public editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayBase options. */
+            public options: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption[];
+
+            /**
+             * Creates a new PollOptionReplayBase instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns PollOptionReplayBase instance
+             */
+            public static create(properties?: proto.PollAdditionalMetadata.IPollOptionReplayBase): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Encodes the specified PollOptionReplayBase message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.verify|verify} messages.
+             * @param message PollOptionReplayBase message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.PollAdditionalMetadata.IPollOptionReplayBase, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified PollOptionReplayBase message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.verify|verify} messages.
+             * @param message PollOptionReplayBase message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.PollAdditionalMetadata.IPollOptionReplayBase, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a PollOptionReplayBase message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns PollOptionReplayBase
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Decodes a PollOptionReplayBase message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns PollOptionReplayBase
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Verifies a PollOptionReplayBase message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a PollOptionReplayBase message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns PollOptionReplayBase
+             */
+            public static fromObject(object: { [k: string]: any }): proto.PollAdditionalMetadata.PollOptionReplayBase;
+
+            /**
+             * Creates a plain object from a PollOptionReplayBase message. Also converts values to other types if specified.
+             * @param message PollOptionReplayBase
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.PollAdditionalMetadata.PollOptionReplayBase, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this PollOptionReplayBase to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for PollOptionReplayBase
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace PollOptionReplayBase {
+
+            /** Properties of an Option. */
+            interface IOption {
+
+                /** Option optionHash */
+                optionHash?: (Uint8Array|null);
+
+                /** Option enteredTimestampMs */
+                enteredTimestampMs?: (number|Long|null);
+
+                /** Option addMessageKey */
+                addMessageKey?: (proto.IMessageKey|null);
+            }
+
+            /** Represents an Option. */
+            class Option implements IOption {
+
+                /**
+                 * Constructs a new Option.
+                 * @param [properties] Properties to set
+                 */
+                constructor(properties?: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption);
+
+                /** Option optionHash. */
+                public optionHash?: (Uint8Array|null);
+
+                /** Option enteredTimestampMs. */
+                public enteredTimestampMs?: (number|Long|null);
+
+                /** Option addMessageKey. */
+                public addMessageKey?: (proto.IMessageKey|null);
+
+                /**
+                 * Creates a new Option instance using the specified properties.
+                 * @param [properties] Properties to set
+                 * @returns Option instance
+                 */
+                public static create(properties?: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Encodes the specified Option message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.Option.verify|verify} messages.
+                 * @param message Option message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encode(message: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Encodes the specified Option message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayBase.Option.verify|verify} messages.
+                 * @param message Option message or plain object to encode
+                 * @param [writer] Writer to encode to
+                 * @returns Writer
+                 */
+                public static encodeDelimited(message: proto.PollAdditionalMetadata.PollOptionReplayBase.IOption, writer?: $protobuf.Writer): $protobuf.Writer;
+
+                /**
+                 * Decodes an Option message from the specified reader or buffer.
+                 * @param reader Reader or buffer to decode from
+                 * @param [length] Message length if known beforehand
+                 * @returns Option
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Decodes an Option message from the specified reader or buffer, length delimited.
+                 * @param reader Reader or buffer to decode from
+                 * @returns Option
+                 * @throws {Error} If the payload is not a reader or valid buffer
+                 * @throws {$protobuf.util.ProtocolError} If required fields are missing
+                 */
+                public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Verifies an Option message.
+                 * @param message Plain object to verify
+                 * @returns `null` if valid, otherwise the reason why it is not
+                 */
+                public static verify(message: { [k: string]: any }): (string|null);
+
+                /**
+                 * Creates an Option message from a plain object. Also converts values to their respective internal types.
+                 * @param object Plain object
+                 * @returns Option
+                 */
+                public static fromObject(object: { [k: string]: any }): proto.PollAdditionalMetadata.PollOptionReplayBase.Option;
+
+                /**
+                 * Creates a plain object from an Option message. Also converts values to other types if specified.
+                 * @param message Option
+                 * @param [options] Conversion options
+                 * @returns Plain object
+                 */
+                public static toObject(message: proto.PollAdditionalMetadata.PollOptionReplayBase.Option, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+                /**
+                 * Converts this Option to JSON.
+                 * @returns JSON object
+                 */
+                public toJSON(): { [k: string]: any };
+
+                /**
+                 * Gets the default type url for Option
+                 * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+                 * @returns The default type url
+                 */
+                public static getTypeUrl(typeUrlPrefix?: string): string;
+            }
+        }
+
+        /** Properties of a PollOptionReplayEntry. */
+        interface IPollOptionReplayEntry {
+
+            /** PollOptionReplayEntry type */
+            type?: (proto.PollAdditionalMetadata.PollOptionReplayEntry.Type|null);
+
+            /** PollOptionReplayEntry messageKey */
+            messageKey?: (proto.IMessageKey|null);
+
+            /** PollOptionReplayEntry serverTimestampMs */
+            serverTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry editTimestampMs */
+            editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry optionHashes */
+            optionHashes?: (Uint8Array[]|null);
+
+            /** PollOptionReplayEntry revokedMessageKey */
+            revokedMessageKey?: (proto.IMessageKey|null);
+        }
+
+        /** Represents a PollOptionReplayEntry. */
+        class PollOptionReplayEntry implements IPollOptionReplayEntry {
+
+            /**
+             * Constructs a new PollOptionReplayEntry.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.PollAdditionalMetadata.IPollOptionReplayEntry);
+
+            /** PollOptionReplayEntry type. */
+            public type?: (proto.PollAdditionalMetadata.PollOptionReplayEntry.Type|null);
+
+            /** PollOptionReplayEntry messageKey. */
+            public messageKey?: (proto.IMessageKey|null);
+
+            /** PollOptionReplayEntry serverTimestampMs. */
+            public serverTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry editTimestampMs. */
+            public editTimestampMs?: (number|Long|null);
+
+            /** PollOptionReplayEntry optionHashes. */
+            public optionHashes: Uint8Array[];
+
+            /** PollOptionReplayEntry revokedMessageKey. */
+            public revokedMessageKey?: (proto.IMessageKey|null);
+
+            /**
+             * Creates a new PollOptionReplayEntry instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns PollOptionReplayEntry instance
+             */
+            public static create(properties?: proto.PollAdditionalMetadata.IPollOptionReplayEntry): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Encodes the specified PollOptionReplayEntry message. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayEntry.verify|verify} messages.
+             * @param message PollOptionReplayEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.PollAdditionalMetadata.IPollOptionReplayEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified PollOptionReplayEntry message, length delimited. Does not implicitly {@link proto.PollAdditionalMetadata.PollOptionReplayEntry.verify|verify} messages.
+             * @param message PollOptionReplayEntry message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.PollAdditionalMetadata.IPollOptionReplayEntry, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a PollOptionReplayEntry message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns PollOptionReplayEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Decodes a PollOptionReplayEntry message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns PollOptionReplayEntry
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Verifies a PollOptionReplayEntry message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a PollOptionReplayEntry message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns PollOptionReplayEntry
+             */
+            public static fromObject(object: { [k: string]: any }): proto.PollAdditionalMetadata.PollOptionReplayEntry;
+
+            /**
+             * Creates a plain object from a PollOptionReplayEntry message. Also converts values to other types if specified.
+             * @param message PollOptionReplayEntry
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.PollAdditionalMetadata.PollOptionReplayEntry, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this PollOptionReplayEntry to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for PollOptionReplayEntry
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace PollOptionReplayEntry {
+
+            /** Type enum. */
+            enum Type {
+                UNKNOWN = 0,
+                EDIT = 1,
+                ADD = 2,
+                REVOKE = 3
+            }
         }
     }
 
@@ -76299,6 +78948,9 @@ export namespace proto {
 
         /** ServerErrorReceipt stanzaId */
         stanzaId?: (string|null);
+
+        /** ServerErrorReceipt keepMediaKey */
+        keepMediaKey?: (boolean|null);
     }
 
     /** Represents a ServerErrorReceipt. */
@@ -76312,6 +78964,9 @@ export namespace proto {
 
         /** ServerErrorReceipt stanzaId. */
         public stanzaId?: (string|null);
+
+        /** ServerErrorReceipt keepMediaKey. */
+        public keepMediaKey?: (boolean|null);
 
         /**
          * Creates a new ServerErrorReceipt instance using the specified properties.
@@ -77639,6 +80294,9 @@ export namespace proto {
 
         /** StatusAttribution aiCreatedAttribution */
         aiCreatedAttribution?: (proto.StatusAttribution.IAiCreatedAttribution|null);
+
+        /** StatusAttribution statusTemplate */
+        statusTemplate?: (proto.StatusAttribution.IStatusTemplate|null);
     }
 
     /** Represents a StatusAttribution. */
@@ -77674,8 +80332,11 @@ export namespace proto {
         /** StatusAttribution aiCreatedAttribution. */
         public aiCreatedAttribution?: (proto.StatusAttribution.IAiCreatedAttribution|null);
 
+        /** StatusAttribution statusTemplate. */
+        public statusTemplate?: (proto.StatusAttribution.IStatusTemplate|null);
+
         /** StatusAttribution attributionData. */
-        public attributionData?: ("statusReshare"|"externalShare"|"music"|"groupStatus"|"rlAttribution"|"aiCreatedAttribution");
+        public attributionData?: ("statusReshare"|"externalShare"|"music"|"groupStatus"|"rlAttribution"|"aiCreatedAttribution"|"statusTemplate");
 
         /**
          * Creates a new StatusAttribution instance using the specified properties.
@@ -78575,7 +81236,117 @@ export namespace proto {
             NEWSLETTER_STATUS = 9,
             STATUS_CLOSE_SHARING = 10,
             PAID_PARTNERSHIP = 11,
-            USERNAME_STATUS = 12
+            USERNAME_STATUS = 12,
+            STATUS_TEMPLATES = 13
+        }
+
+        /** Properties of a StatusTemplate. */
+        interface IStatusTemplate {
+
+            /** StatusTemplate templateId */
+            templateId?: (string|null);
+
+            /** StatusTemplate templateName */
+            templateName?: (string|null);
+
+            /** StatusTemplate thumbnailUrl */
+            thumbnailUrl?: (string|null);
+        }
+
+        /** Represents a StatusTemplate. */
+        class StatusTemplate implements IStatusTemplate {
+
+            /**
+             * Constructs a new StatusTemplate.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.StatusAttribution.IStatusTemplate);
+
+            /** StatusTemplate templateId. */
+            public templateId?: (string|null);
+
+            /** StatusTemplate templateName. */
+            public templateName?: (string|null);
+
+            /** StatusTemplate thumbnailUrl. */
+            public thumbnailUrl?: (string|null);
+
+            /**
+             * Creates a new StatusTemplate instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns StatusTemplate instance
+             */
+            public static create(properties?: proto.StatusAttribution.IStatusTemplate): proto.StatusAttribution.StatusTemplate;
+
+            /**
+             * Encodes the specified StatusTemplate message. Does not implicitly {@link proto.StatusAttribution.StatusTemplate.verify|verify} messages.
+             * @param message StatusTemplate message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.StatusAttribution.IStatusTemplate, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified StatusTemplate message, length delimited. Does not implicitly {@link proto.StatusAttribution.StatusTemplate.verify|verify} messages.
+             * @param message StatusTemplate message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.StatusAttribution.IStatusTemplate, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a StatusTemplate message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns StatusTemplate
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.StatusAttribution.StatusTemplate;
+
+            /**
+             * Decodes a StatusTemplate message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns StatusTemplate
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.StatusAttribution.StatusTemplate;
+
+            /**
+             * Verifies a StatusTemplate message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a StatusTemplate message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns StatusTemplate
+             */
+            public static fromObject(object: { [k: string]: any }): proto.StatusAttribution.StatusTemplate;
+
+            /**
+             * Creates a plain object from a StatusTemplate message. Also converts values to other types if specified.
+             * @param message StatusTemplate
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.StatusAttribution.StatusTemplate, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this StatusTemplate to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for StatusTemplate
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
         }
     }
 
@@ -79444,6 +82215,15 @@ export namespace proto {
 
         /** SyncActionValue communityNestingStateAction */
         communityNestingStateAction?: (proto.SyncActionValue.ICommunityNestingStateAction|null);
+
+        /** SyncActionValue sharedDeviceSecretAction */
+        sharedDeviceSecretAction?: (proto.SyncActionValue.ISharedDeviceSecretAction|null);
+
+        /** SyncActionValue hatchCvmSecretAction */
+        hatchCvmSecretAction?: (proto.SyncActionValue.IHatchCVMSecretAction|null);
+
+        /** SyncActionValue businessFolderChatPreferenceAction */
+        businessFolderChatPreferenceAction?: (proto.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
     }
 
     /** Represents a SyncActionValue. */
@@ -79724,6 +82504,15 @@ export namespace proto {
 
         /** SyncActionValue communityNestingStateAction. */
         public communityNestingStateAction?: (proto.SyncActionValue.ICommunityNestingStateAction|null);
+
+        /** SyncActionValue sharedDeviceSecretAction. */
+        public sharedDeviceSecretAction?: (proto.SyncActionValue.ISharedDeviceSecretAction|null);
+
+        /** SyncActionValue hatchCvmSecretAction. */
+        public hatchCvmSecretAction?: (proto.SyncActionValue.IHatchCVMSecretAction|null);
+
+        /** SyncActionValue businessFolderChatPreferenceAction. */
+        public businessFolderChatPreferenceAction?: (proto.SyncActionValue.IBusinessFolderChatPreferenceAction|null);
 
         /**
          * Creates a new SyncActionValue instance using the specified properties.
@@ -82175,6 +84964,9 @@ export namespace proto {
 
             /** ContactAction birthday */
             birthday?: (string|null);
+
+            /** ContactAction nonE2EeType */
+            nonE2EeType?: (number|null);
         }
 
         /** Represents a ContactAction. */
@@ -82206,6 +84998,9 @@ export namespace proto {
 
             /** ContactAction birthday. */
             public birthday?: (string|null);
+
+            /** ContactAction nonE2EeType. */
+            public nonE2EeType?: (number|null);
 
             /**
              * Creates a new ContactAction instance using the specified properties.
@@ -84541,6 +87336,9 @@ export namespace proto {
 
             /** LidContactAction birthday */
             birthday?: (string|null);
+
+            /** LidContactAction nonE2EeType */
+            nonE2EeType?: (number|null);
         }
 
         /** Represents a LidContactAction. */
@@ -84563,6 +87361,9 @@ export namespace proto {
 
             /** LidContactAction birthday. */
             public birthday?: (string|null);
+
+            /** LidContactAction nonE2EeType. */
+            public nonE2EeType?: (number|null);
 
             /**
              * Creates a new LidContactAction instance using the specified properties.
@@ -87787,6 +90588,9 @@ export namespace proto {
 
             /** SettingsSyncAction stockWallpaperImageId */
             stockWallpaperImageId?: (string|null);
+
+            /** SettingsSyncAction mediaAutoDownloadQuality */
+            mediaAutoDownloadQuality?: (proto.SyncActionValue.SettingsSyncAction.MediaAutoDownloadQualitySetting|null);
         }
 
         /** Represents a SettingsSyncAction. */
@@ -87899,6 +90703,9 @@ export namespace proto {
 
             /** SettingsSyncAction stockWallpaperImageId. */
             public stockWallpaperImageId?: (string|null);
+
+            /** SettingsSyncAction mediaAutoDownloadQuality. */
+            public mediaAutoDownloadQuality?: (proto.SyncActionValue.SettingsSyncAction.MediaAutoDownloadQualitySetting|null);
 
             /**
              * Creates a new SettingsSyncAction instance using the specified properties.
@@ -88041,6 +90848,14 @@ export namespace proto {
                 HYBRID = 2,
                 WINDOWS = 3,
                 MAC = 4
+            }
+
+            /** MediaAutoDownloadQualitySetting enum. */
+            enum MediaAutoDownloadQualitySetting {
+                MEDIA_AUTO_DOWNLOAD_QUALITY_UNKNOWN = 0,
+                MEDIA_AUTO_DOWNLOAD_QUALITY_STANDARD = 1,
+                MEDIA_AUTO_DOWNLOAD_QUALITY_HD = 2,
+                MEDIA_AUTO_DOWNLOAD_QUALITY_AUTO = 3
             }
         }
 
@@ -90458,6 +93273,320 @@ export namespace proto {
 
             /**
              * Gets the default type url for WamoUserIdentifierAction
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a BusinessFolderChatPreferenceAction. */
+        interface IBusinessFolderChatPreferenceAction {
+
+            /** BusinessFolderChatPreferenceAction preference */
+            preference?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference|null);
+        }
+
+        /** Represents a BusinessFolderChatPreferenceAction. */
+        class BusinessFolderChatPreferenceAction implements IBusinessFolderChatPreferenceAction {
+
+            /**
+             * Constructs a new BusinessFolderChatPreferenceAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.SyncActionValue.IBusinessFolderChatPreferenceAction);
+
+            /** BusinessFolderChatPreferenceAction preference. */
+            public preference?: (proto.SyncActionValue.BusinessFolderChatPreferenceAction.BusinessFolderChatPreference|null);
+
+            /**
+             * Creates a new BusinessFolderChatPreferenceAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns BusinessFolderChatPreferenceAction instance
+             */
+            public static create(properties?: proto.SyncActionValue.IBusinessFolderChatPreferenceAction): proto.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message. Does not implicitly {@link proto.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @param message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.SyncActionValue.IBusinessFolderChatPreferenceAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified BusinessFolderChatPreferenceAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.BusinessFolderChatPreferenceAction.verify|verify} messages.
+             * @param message BusinessFolderChatPreferenceAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.SyncActionValue.IBusinessFolderChatPreferenceAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Decodes a BusinessFolderChatPreferenceAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns BusinessFolderChatPreferenceAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Verifies a BusinessFolderChatPreferenceAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a BusinessFolderChatPreferenceAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns BusinessFolderChatPreferenceAction
+             */
+            public static fromObject(object: { [k: string]: any }): proto.SyncActionValue.BusinessFolderChatPreferenceAction;
+
+            /**
+             * Creates a plain object from a BusinessFolderChatPreferenceAction message. Also converts values to other types if specified.
+             * @param message BusinessFolderChatPreferenceAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.SyncActionValue.BusinessFolderChatPreferenceAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this BusinessFolderChatPreferenceAction to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for BusinessFolderChatPreferenceAction
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace BusinessFolderChatPreferenceAction {
+
+            /** BusinessFolderChatPreference enum. */
+            enum BusinessFolderChatPreference {
+                BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2,
+                BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3
+            }
+        }
+
+        /** Properties of a HatchCVMSecretAction. */
+        interface IHatchCVMSecretAction {
+
+            /** HatchCVMSecretAction secret */
+            secret?: (Uint8Array|null);
+
+            /** HatchCVMSecretAction generation */
+            generation?: (number|Long|null);
+        }
+
+        /** Represents a HatchCVMSecretAction. */
+        class HatchCVMSecretAction implements IHatchCVMSecretAction {
+
+            /**
+             * Constructs a new HatchCVMSecretAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.SyncActionValue.IHatchCVMSecretAction);
+
+            /** HatchCVMSecretAction secret. */
+            public secret?: (Uint8Array|null);
+
+            /** HatchCVMSecretAction generation. */
+            public generation?: (number|Long|null);
+
+            /**
+             * Creates a new HatchCVMSecretAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns HatchCVMSecretAction instance
+             */
+            public static create(properties?: proto.SyncActionValue.IHatchCVMSecretAction): proto.SyncActionValue.HatchCVMSecretAction;
+
+            /**
+             * Encodes the specified HatchCVMSecretAction message. Does not implicitly {@link proto.SyncActionValue.HatchCVMSecretAction.verify|verify} messages.
+             * @param message HatchCVMSecretAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.SyncActionValue.IHatchCVMSecretAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified HatchCVMSecretAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.HatchCVMSecretAction.verify|verify} messages.
+             * @param message HatchCVMSecretAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.SyncActionValue.IHatchCVMSecretAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a HatchCVMSecretAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns HatchCVMSecretAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SyncActionValue.HatchCVMSecretAction;
+
+            /**
+             * Decodes a HatchCVMSecretAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns HatchCVMSecretAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SyncActionValue.HatchCVMSecretAction;
+
+            /**
+             * Verifies a HatchCVMSecretAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a HatchCVMSecretAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns HatchCVMSecretAction
+             */
+            public static fromObject(object: { [k: string]: any }): proto.SyncActionValue.HatchCVMSecretAction;
+
+            /**
+             * Creates a plain object from a HatchCVMSecretAction message. Also converts values to other types if specified.
+             * @param message HatchCVMSecretAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.SyncActionValue.HatchCVMSecretAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this HatchCVMSecretAction to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for HatchCVMSecretAction
+             * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+             * @returns The default type url
+             */
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        /** Properties of a SharedDeviceSecretAction. */
+        interface ISharedDeviceSecretAction {
+
+            /** SharedDeviceSecretAction secret */
+            secret?: (Uint8Array|null);
+
+            /** SharedDeviceSecretAction ttlMs */
+            ttlMs?: (number|Long|null);
+        }
+
+        /** Represents a SharedDeviceSecretAction. */
+        class SharedDeviceSecretAction implements ISharedDeviceSecretAction {
+
+            /**
+             * Constructs a new SharedDeviceSecretAction.
+             * @param [properties] Properties to set
+             */
+            constructor(properties?: proto.SyncActionValue.ISharedDeviceSecretAction);
+
+            /** SharedDeviceSecretAction secret. */
+            public secret?: (Uint8Array|null);
+
+            /** SharedDeviceSecretAction ttlMs. */
+            public ttlMs?: (number|Long|null);
+
+            /**
+             * Creates a new SharedDeviceSecretAction instance using the specified properties.
+             * @param [properties] Properties to set
+             * @returns SharedDeviceSecretAction instance
+             */
+            public static create(properties?: proto.SyncActionValue.ISharedDeviceSecretAction): proto.SyncActionValue.SharedDeviceSecretAction;
+
+            /**
+             * Encodes the specified SharedDeviceSecretAction message. Does not implicitly {@link proto.SyncActionValue.SharedDeviceSecretAction.verify|verify} messages.
+             * @param message SharedDeviceSecretAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encode(message: proto.SyncActionValue.ISharedDeviceSecretAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Encodes the specified SharedDeviceSecretAction message, length delimited. Does not implicitly {@link proto.SyncActionValue.SharedDeviceSecretAction.verify|verify} messages.
+             * @param message SharedDeviceSecretAction message or plain object to encode
+             * @param [writer] Writer to encode to
+             * @returns Writer
+             */
+            public static encodeDelimited(message: proto.SyncActionValue.ISharedDeviceSecretAction, writer?: $protobuf.Writer): $protobuf.Writer;
+
+            /**
+             * Decodes a SharedDeviceSecretAction message from the specified reader or buffer.
+             * @param reader Reader or buffer to decode from
+             * @param [length] Message length if known beforehand
+             * @returns SharedDeviceSecretAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.SyncActionValue.SharedDeviceSecretAction;
+
+            /**
+             * Decodes a SharedDeviceSecretAction message from the specified reader or buffer, length delimited.
+             * @param reader Reader or buffer to decode from
+             * @returns SharedDeviceSecretAction
+             * @throws {Error} If the payload is not a reader or valid buffer
+             * @throws {$protobuf.util.ProtocolError} If required fields are missing
+             */
+            public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.SyncActionValue.SharedDeviceSecretAction;
+
+            /**
+             * Verifies a SharedDeviceSecretAction message.
+             * @param message Plain object to verify
+             * @returns `null` if valid, otherwise the reason why it is not
+             */
+            public static verify(message: { [k: string]: any }): (string|null);
+
+            /**
+             * Creates a SharedDeviceSecretAction message from a plain object. Also converts values to their respective internal types.
+             * @param object Plain object
+             * @returns SharedDeviceSecretAction
+             */
+            public static fromObject(object: { [k: string]: any }): proto.SyncActionValue.SharedDeviceSecretAction;
+
+            /**
+             * Creates a plain object from a SharedDeviceSecretAction message. Also converts values to other types if specified.
+             * @param message SharedDeviceSecretAction
+             * @param [options] Conversion options
+             * @returns Plain object
+             */
+            public static toObject(message: proto.SyncActionValue.SharedDeviceSecretAction, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+            /**
+             * Converts this SharedDeviceSecretAction to JSON.
+             * @returns JSON object
+             */
+            public toJSON(): { [k: string]: any };
+
+            /**
+             * Gets the default type url for SharedDeviceSecretAction
              * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
              * @returns The default type url
              */
@@ -94175,6 +97304,9 @@ export namespace proto {
 
         /** WebMessageInfo eventInviteAdditionalMetadata */
         eventInviteAdditionalMetadata?: (proto.IEventInviteAdditionalMetadata|null);
+
+        /** WebMessageInfo groupHistoryLastCountedMessageTimestamp */
+        groupHistoryLastCountedMessageTimestamp?: (number|Long|null);
     }
 
     /** Represents a WebMessageInfo. */
@@ -94404,6 +97536,9 @@ export namespace proto {
 
         /** WebMessageInfo eventInviteAdditionalMetadata. */
         public eventInviteAdditionalMetadata?: (proto.IEventInviteAdditionalMetadata|null);
+
+        /** WebMessageInfo groupHistoryLastCountedMessageTimestamp. */
+        public groupHistoryLastCountedMessageTimestamp?: (number|Long|null);
 
         /**
          * Creates a new WebMessageInfo instance using the specified properties.
@@ -99324,6 +102459,1667 @@ export namespace proto {
 
         /**
          * Gets the default type url for VideoSenderStats
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a BotInterjectionMetadata. */
+    interface IBotInterjectionMetadata {
+
+        /** BotInterjectionMetadata targetPromptMessageId */
+        targetPromptMessageId?: (string|null);
+
+        /** BotInterjectionMetadata foldedPromptMessageIds */
+        foldedPromptMessageIds?: (string[]|null);
+    }
+
+    /** Represents a BotInterjectionMetadata. */
+    class BotInterjectionMetadata implements IBotInterjectionMetadata {
+
+        /**
+         * Constructs a new BotInterjectionMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IBotInterjectionMetadata);
+
+        /** BotInterjectionMetadata targetPromptMessageId. */
+        public targetPromptMessageId?: (string|null);
+
+        /** BotInterjectionMetadata foldedPromptMessageIds. */
+        public foldedPromptMessageIds: string[];
+
+        /**
+         * Creates a new BotInterjectionMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns BotInterjectionMetadata instance
+         */
+        public static create(properties?: proto.IBotInterjectionMetadata): proto.BotInterjectionMetadata;
+
+        /**
+         * Encodes the specified BotInterjectionMetadata message. Does not implicitly {@link proto.BotInterjectionMetadata.verify|verify} messages.
+         * @param message BotInterjectionMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IBotInterjectionMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified BotInterjectionMetadata message, length delimited. Does not implicitly {@link proto.BotInterjectionMetadata.verify|verify} messages.
+         * @param message BotInterjectionMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IBotInterjectionMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a BotInterjectionMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns BotInterjectionMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.BotInterjectionMetadata;
+
+        /**
+         * Decodes a BotInterjectionMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns BotInterjectionMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.BotInterjectionMetadata;
+
+        /**
+         * Verifies a BotInterjectionMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a BotInterjectionMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns BotInterjectionMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): proto.BotInterjectionMetadata;
+
+        /**
+         * Creates a plain object from a BotInterjectionMetadata message. Also converts values to other types if specified.
+         * @param message BotInterjectionMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.BotInterjectionMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this BotInterjectionMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for BotInterjectionMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GroupRootKey. */
+    interface IGroupRootKey {
+
+        /** GroupRootKey keyId */
+        keyId?: (string|null);
+
+        /** GroupRootKey rootKey */
+        rootKey?: (Uint8Array|null);
+
+        /** GroupRootKey isCurrent */
+        isCurrent?: (boolean|null);
+    }
+
+    /** Represents a GroupRootKey. */
+    class GroupRootKey implements IGroupRootKey {
+
+        /**
+         * Constructs a new GroupRootKey.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGroupRootKey);
+
+        /** GroupRootKey keyId. */
+        public keyId?: (string|null);
+
+        /** GroupRootKey rootKey. */
+        public rootKey?: (Uint8Array|null);
+
+        /** GroupRootKey isCurrent. */
+        public isCurrent?: (boolean|null);
+
+        /**
+         * Creates a new GroupRootKey instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupRootKey instance
+         */
+        public static create(properties?: proto.IGroupRootKey): proto.GroupRootKey;
+
+        /**
+         * Encodes the specified GroupRootKey message. Does not implicitly {@link proto.GroupRootKey.verify|verify} messages.
+         * @param message GroupRootKey message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGroupRootKey, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupRootKey message, length delimited. Does not implicitly {@link proto.GroupRootKey.verify|verify} messages.
+         * @param message GroupRootKey message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGroupRootKey, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupRootKey message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GroupRootKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupRootKey;
+
+        /**
+         * Decodes a GroupRootKey message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GroupRootKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupRootKey;
+
+        /**
+         * Verifies a GroupRootKey message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupRootKey message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupRootKey
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GroupRootKey;
+
+        /**
+         * Creates a plain object from a GroupRootKey message. Also converts values to other types if specified.
+         * @param message GroupRootKey
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GroupRootKey, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupRootKey to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GroupRootKey
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GroupRootKeyRequest. */
+    interface IGroupRootKeyRequest {
+
+        /** GroupRootKeyRequest keyId */
+        keyId?: (string|null);
+    }
+
+    /** Represents a GroupRootKeyRequest. */
+    class GroupRootKeyRequest implements IGroupRootKeyRequest {
+
+        /**
+         * Constructs a new GroupRootKeyRequest.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGroupRootKeyRequest);
+
+        /** GroupRootKeyRequest keyId. */
+        public keyId?: (string|null);
+
+        /**
+         * Creates a new GroupRootKeyRequest instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupRootKeyRequest instance
+         */
+        public static create(properties?: proto.IGroupRootKeyRequest): proto.GroupRootKeyRequest;
+
+        /**
+         * Encodes the specified GroupRootKeyRequest message. Does not implicitly {@link proto.GroupRootKeyRequest.verify|verify} messages.
+         * @param message GroupRootKeyRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGroupRootKeyRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupRootKeyRequest message, length delimited. Does not implicitly {@link proto.GroupRootKeyRequest.verify|verify} messages.
+         * @param message GroupRootKeyRequest message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGroupRootKeyRequest, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupRootKeyRequest message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GroupRootKeyRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupRootKeyRequest;
+
+        /**
+         * Decodes a GroupRootKeyRequest message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GroupRootKeyRequest
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupRootKeyRequest;
+
+        /**
+         * Verifies a GroupRootKeyRequest message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupRootKeyRequest message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupRootKeyRequest
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GroupRootKeyRequest;
+
+        /**
+         * Creates a plain object from a GroupRootKeyRequest message. Also converts values to other types if specified.
+         * @param message GroupRootKeyRequest
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GroupRootKeyRequest, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupRootKeyRequest to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GroupRootKeyRequest
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a MembershipFormKeyFingerprintVerification. */
+    interface IMembershipFormKeyFingerprintVerification {
+
+        /** MembershipFormKeyFingerprintVerification requestId */
+        requestId?: (string|null);
+
+        /** MembershipFormKeyFingerprintVerification keyId */
+        keyId?: (string|null);
+
+        /** MembershipFormKeyFingerprintVerification keyFingerprint */
+        keyFingerprint?: (Uint8Array|null);
+    }
+
+    /** Represents a MembershipFormKeyFingerprintVerification. */
+    class MembershipFormKeyFingerprintVerification implements IMembershipFormKeyFingerprintVerification {
+
+        /**
+         * Constructs a new MembershipFormKeyFingerprintVerification.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IMembershipFormKeyFingerprintVerification);
+
+        /** MembershipFormKeyFingerprintVerification requestId. */
+        public requestId?: (string|null);
+
+        /** MembershipFormKeyFingerprintVerification keyId. */
+        public keyId?: (string|null);
+
+        /** MembershipFormKeyFingerprintVerification keyFingerprint. */
+        public keyFingerprint?: (Uint8Array|null);
+
+        /**
+         * Creates a new MembershipFormKeyFingerprintVerification instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MembershipFormKeyFingerprintVerification instance
+         */
+        public static create(properties?: proto.IMembershipFormKeyFingerprintVerification): proto.MembershipFormKeyFingerprintVerification;
+
+        /**
+         * Encodes the specified MembershipFormKeyFingerprintVerification message. Does not implicitly {@link proto.MembershipFormKeyFingerprintVerification.verify|verify} messages.
+         * @param message MembershipFormKeyFingerprintVerification message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IMembershipFormKeyFingerprintVerification, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MembershipFormKeyFingerprintVerification message, length delimited. Does not implicitly {@link proto.MembershipFormKeyFingerprintVerification.verify|verify} messages.
+         * @param message MembershipFormKeyFingerprintVerification message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IMembershipFormKeyFingerprintVerification, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MembershipFormKeyFingerprintVerification message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns MembershipFormKeyFingerprintVerification
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MembershipFormKeyFingerprintVerification;
+
+        /**
+         * Decodes a MembershipFormKeyFingerprintVerification message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns MembershipFormKeyFingerprintVerification
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MembershipFormKeyFingerprintVerification;
+
+        /**
+         * Verifies a MembershipFormKeyFingerprintVerification message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MembershipFormKeyFingerprintVerification message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MembershipFormKeyFingerprintVerification
+         */
+        public static fromObject(object: { [k: string]: any }): proto.MembershipFormKeyFingerprintVerification;
+
+        /**
+         * Creates a plain object from a MembershipFormKeyFingerprintVerification message. Also converts values to other types if specified.
+         * @param message MembershipFormKeyFingerprintVerification
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.MembershipFormKeyFingerprintVerification, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MembershipFormKeyFingerprintVerification to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for MembershipFormKeyFingerprintVerification
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of an OmittedConversationMetadata. */
+    interface IOmittedConversationMetadata {
+
+        /** OmittedConversationMetadata snapshotId */
+        snapshotId?: (string|null);
+
+        /** OmittedConversationMetadata snapshotTimestampMs */
+        snapshotTimestampMs?: (number|Long|null);
+
+        /** OmittedConversationMetadata batchIndex */
+        batchIndex?: (number|null);
+
+        /** OmittedConversationMetadata batchCount */
+        batchCount?: (number|null);
+
+        /** OmittedConversationMetadata complete */
+        complete?: (boolean|null);
+
+        /** OmittedConversationMetadata conversations */
+        conversations?: (proto.IConversation[]|null);
+    }
+
+    /** Represents an OmittedConversationMetadata. */
+    class OmittedConversationMetadata implements IOmittedConversationMetadata {
+
+        /**
+         * Constructs a new OmittedConversationMetadata.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IOmittedConversationMetadata);
+
+        /** OmittedConversationMetadata snapshotId. */
+        public snapshotId?: (string|null);
+
+        /** OmittedConversationMetadata snapshotTimestampMs. */
+        public snapshotTimestampMs?: (number|Long|null);
+
+        /** OmittedConversationMetadata batchIndex. */
+        public batchIndex?: (number|null);
+
+        /** OmittedConversationMetadata batchCount. */
+        public batchCount?: (number|null);
+
+        /** OmittedConversationMetadata complete. */
+        public complete?: (boolean|null);
+
+        /** OmittedConversationMetadata conversations. */
+        public conversations: proto.IConversation[];
+
+        /**
+         * Creates a new OmittedConversationMetadata instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns OmittedConversationMetadata instance
+         */
+        public static create(properties?: proto.IOmittedConversationMetadata): proto.OmittedConversationMetadata;
+
+        /**
+         * Encodes the specified OmittedConversationMetadata message. Does not implicitly {@link proto.OmittedConversationMetadata.verify|verify} messages.
+         * @param message OmittedConversationMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IOmittedConversationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified OmittedConversationMetadata message, length delimited. Does not implicitly {@link proto.OmittedConversationMetadata.verify|verify} messages.
+         * @param message OmittedConversationMetadata message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IOmittedConversationMetadata, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an OmittedConversationMetadata message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns OmittedConversationMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.OmittedConversationMetadata;
+
+        /**
+         * Decodes an OmittedConversationMetadata message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns OmittedConversationMetadata
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.OmittedConversationMetadata;
+
+        /**
+         * Verifies an OmittedConversationMetadata message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an OmittedConversationMetadata message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns OmittedConversationMetadata
+         */
+        public static fromObject(object: { [k: string]: any }): proto.OmittedConversationMetadata;
+
+        /**
+         * Creates a plain object from an OmittedConversationMetadata message. Also converts values to other types if specified.
+         * @param message OmittedConversationMetadata
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.OmittedConversationMetadata, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this OmittedConversationMetadata to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for OmittedConversationMetadata
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a StatusPixKey. */
+    interface IStatusPixKey {
+
+        /** StatusPixKey key */
+        key?: (string|null);
+
+        /** StatusPixKey keyType */
+        keyType?: (proto.StatusPixKey.KeyType|null);
+
+        /** StatusPixKey displayName */
+        displayName?: (string|null);
+    }
+
+    /** Represents a StatusPixKey. */
+    class StatusPixKey implements IStatusPixKey {
+
+        /**
+         * Constructs a new StatusPixKey.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IStatusPixKey);
+
+        /** StatusPixKey key. */
+        public key?: (string|null);
+
+        /** StatusPixKey keyType. */
+        public keyType?: (proto.StatusPixKey.KeyType|null);
+
+        /** StatusPixKey displayName. */
+        public displayName?: (string|null);
+
+        /**
+         * Creates a new StatusPixKey instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns StatusPixKey instance
+         */
+        public static create(properties?: proto.IStatusPixKey): proto.StatusPixKey;
+
+        /**
+         * Encodes the specified StatusPixKey message. Does not implicitly {@link proto.StatusPixKey.verify|verify} messages.
+         * @param message StatusPixKey message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IStatusPixKey, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified StatusPixKey message, length delimited. Does not implicitly {@link proto.StatusPixKey.verify|verify} messages.
+         * @param message StatusPixKey message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IStatusPixKey, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.StatusPixKey;
+
+        /**
+         * Decodes a StatusPixKey message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns StatusPixKey
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.StatusPixKey;
+
+        /**
+         * Verifies a StatusPixKey message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a StatusPixKey message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns StatusPixKey
+         */
+        public static fromObject(object: { [k: string]: any }): proto.StatusPixKey;
+
+        /**
+         * Creates a plain object from a StatusPixKey message. Also converts values to other types if specified.
+         * @param message StatusPixKey
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.StatusPixKey, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this StatusPixKey to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for StatusPixKey
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace StatusPixKey {
+
+        /** KeyType enum. */
+        enum KeyType {
+            UNKNOWN = 0,
+            CPF = 1,
+            CNPJ = 2,
+            PHONE = 3,
+            EMAIL = 4,
+            EVP = 5
+        }
+    }
+
+    /** Properties of a ConversationDraft. */
+    interface IConversationDraft {
+
+        /** ConversationDraft content */
+        content?: (proto.IMessage|null);
+
+        /** ConversationDraft editTimestampMs */
+        editTimestampMs?: (number|Long|null);
+
+        /** ConversationDraft editorDeviceId */
+        editorDeviceId?: (number|null);
+    }
+
+    /** Represents a ConversationDraft. */
+    class ConversationDraft implements IConversationDraft {
+
+        /**
+         * Constructs a new ConversationDraft.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IConversationDraft);
+
+        /** ConversationDraft content. */
+        public content?: (proto.IMessage|null);
+
+        /** ConversationDraft editTimestampMs. */
+        public editTimestampMs?: (number|Long|null);
+
+        /** ConversationDraft editorDeviceId. */
+        public editorDeviceId?: (number|null);
+
+        /**
+         * Creates a new ConversationDraft instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns ConversationDraft instance
+         */
+        public static create(properties?: proto.IConversationDraft): proto.ConversationDraft;
+
+        /**
+         * Encodes the specified ConversationDraft message. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @param message ConversationDraft message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IConversationDraft, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified ConversationDraft message, length delimited. Does not implicitly {@link proto.ConversationDraft.verify|verify} messages.
+         * @param message ConversationDraft message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IConversationDraft, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.ConversationDraft;
+
+        /**
+         * Decodes a ConversationDraft message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns ConversationDraft
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.ConversationDraft;
+
+        /**
+         * Verifies a ConversationDraft message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a ConversationDraft message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns ConversationDraft
+         */
+        public static fromObject(object: { [k: string]: any }): proto.ConversationDraft;
+
+        /**
+         * Creates a plain object from a ConversationDraft message. Also converts values to other types if specified.
+         * @param message ConversationDraft
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.ConversationDraft, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this ConversationDraft to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for ConversationDraft
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a DraftMessageSync. */
+    interface IDraftMessageSync {
+
+        /** DraftMessageSync chatJid */
+        chatJid?: (string|null);
+
+        /** DraftMessageSync altChatJid */
+        altChatJid?: (string|null);
+
+        /** DraftMessageSync action */
+        action?: (proto.DraftMessageSync.Action|null);
+
+        /** DraftMessageSync editTimestampMs */
+        editTimestampMs?: (number|Long|null);
+
+        /** DraftMessageSync draft */
+        draft?: (proto.IMessage|null);
+
+        /** DraftMessageSync clearReason */
+        clearReason?: (proto.DraftMessageSync.ClearReason|null);
+    }
+
+    /** Represents a DraftMessageSync. */
+    class DraftMessageSync implements IDraftMessageSync {
+
+        /**
+         * Constructs a new DraftMessageSync.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IDraftMessageSync);
+
+        /** DraftMessageSync chatJid. */
+        public chatJid?: (string|null);
+
+        /** DraftMessageSync altChatJid. */
+        public altChatJid?: (string|null);
+
+        /** DraftMessageSync action. */
+        public action?: (proto.DraftMessageSync.Action|null);
+
+        /** DraftMessageSync editTimestampMs. */
+        public editTimestampMs?: (number|Long|null);
+
+        /** DraftMessageSync draft. */
+        public draft?: (proto.IMessage|null);
+
+        /** DraftMessageSync clearReason. */
+        public clearReason?: (proto.DraftMessageSync.ClearReason|null);
+
+        /**
+         * Creates a new DraftMessageSync instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns DraftMessageSync instance
+         */
+        public static create(properties?: proto.IDraftMessageSync): proto.DraftMessageSync;
+
+        /**
+         * Encodes the specified DraftMessageSync message. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @param message DraftMessageSync message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IDraftMessageSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified DraftMessageSync message, length delimited. Does not implicitly {@link proto.DraftMessageSync.verify|verify} messages.
+         * @param message DraftMessageSync message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IDraftMessageSync, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.DraftMessageSync;
+
+        /**
+         * Decodes a DraftMessageSync message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns DraftMessageSync
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.DraftMessageSync;
+
+        /**
+         * Verifies a DraftMessageSync message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a DraftMessageSync message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns DraftMessageSync
+         */
+        public static fromObject(object: { [k: string]: any }): proto.DraftMessageSync;
+
+        /**
+         * Creates a plain object from a DraftMessageSync message. Also converts values to other types if specified.
+         * @param message DraftMessageSync
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.DraftMessageSync, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this DraftMessageSync to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for DraftMessageSync
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    namespace DraftMessageSync {
+
+        /** Action enum. */
+        enum Action {
+            ACTION_UNKNOWN = 0,
+            SET = 1,
+            CLEAR = 2
+        }
+
+        /** ClearReason enum. */
+        enum ClearReason {
+            CLEAR_REASON_UNKNOWN = 0,
+            USER_CLEARED = 1,
+            SENT = 2,
+            CHAT_LOCKED = 3,
+            REPLACED_BY_NON_TEXT = 4
+        }
+    }
+
+    /** Properties of an EncryptedJoinRequestPayload. */
+    interface IEncryptedJoinRequestPayload {
+
+        /** EncryptedJoinRequestPayload encryptedAnswers */
+        encryptedAnswers?: (Uint8Array|null);
+
+        /** EncryptedJoinRequestPayload encIv */
+        encIv?: (Uint8Array|null);
+
+        /** EncryptedJoinRequestPayload signalIdentityPublicKey */
+        signalIdentityPublicKey?: (Uint8Array|null);
+
+        /** EncryptedJoinRequestPayload kemCiphertext */
+        kemCiphertext?: (Uint8Array|null);
+    }
+
+    /** Represents an EncryptedJoinRequestPayload. */
+    class EncryptedJoinRequestPayload implements IEncryptedJoinRequestPayload {
+
+        /**
+         * Constructs a new EncryptedJoinRequestPayload.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IEncryptedJoinRequestPayload);
+
+        /** EncryptedJoinRequestPayload encryptedAnswers. */
+        public encryptedAnswers?: (Uint8Array|null);
+
+        /** EncryptedJoinRequestPayload encIv. */
+        public encIv?: (Uint8Array|null);
+
+        /** EncryptedJoinRequestPayload signalIdentityPublicKey. */
+        public signalIdentityPublicKey?: (Uint8Array|null);
+
+        /** EncryptedJoinRequestPayload kemCiphertext. */
+        public kemCiphertext?: (Uint8Array|null);
+
+        /**
+         * Creates a new EncryptedJoinRequestPayload instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns EncryptedJoinRequestPayload instance
+         */
+        public static create(properties?: proto.IEncryptedJoinRequestPayload): proto.EncryptedJoinRequestPayload;
+
+        /**
+         * Encodes the specified EncryptedJoinRequestPayload message. Does not implicitly {@link proto.EncryptedJoinRequestPayload.verify|verify} messages.
+         * @param message EncryptedJoinRequestPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IEncryptedJoinRequestPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified EncryptedJoinRequestPayload message, length delimited. Does not implicitly {@link proto.EncryptedJoinRequestPayload.verify|verify} messages.
+         * @param message EncryptedJoinRequestPayload message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IEncryptedJoinRequestPayload, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes an EncryptedJoinRequestPayload message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns EncryptedJoinRequestPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.EncryptedJoinRequestPayload;
+
+        /**
+         * Decodes an EncryptedJoinRequestPayload message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns EncryptedJoinRequestPayload
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.EncryptedJoinRequestPayload;
+
+        /**
+         * Verifies an EncryptedJoinRequestPayload message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates an EncryptedJoinRequestPayload message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns EncryptedJoinRequestPayload
+         */
+        public static fromObject(object: { [k: string]: any }): proto.EncryptedJoinRequestPayload;
+
+        /**
+         * Creates a plain object from an EncryptedJoinRequestPayload message. Also converts values to other types if specified.
+         * @param message EncryptedJoinRequestPayload
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.EncryptedJoinRequestPayload, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this EncryptedJoinRequestPayload to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for EncryptedJoinRequestPayload
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GroupMembershipForm. */
+    interface IGroupMembershipForm {
+
+        /** GroupMembershipForm questions */
+        questions?: (proto.IGroupMembershipFormQuestion[]|null);
+
+        /** GroupMembershipForm memberTagPrompt */
+        memberTagPrompt?: (string|null);
+
+        /** GroupMembershipForm schemaVersion */
+        schemaVersion?: (number|null);
+    }
+
+    /** Represents a GroupMembershipForm. */
+    class GroupMembershipForm implements IGroupMembershipForm {
+
+        /**
+         * Constructs a new GroupMembershipForm.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGroupMembershipForm);
+
+        /** GroupMembershipForm questions. */
+        public questions: proto.IGroupMembershipFormQuestion[];
+
+        /** GroupMembershipForm memberTagPrompt. */
+        public memberTagPrompt?: (string|null);
+
+        /** GroupMembershipForm schemaVersion. */
+        public schemaVersion?: (number|null);
+
+        /**
+         * Creates a new GroupMembershipForm instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupMembershipForm instance
+         */
+        public static create(properties?: proto.IGroupMembershipForm): proto.GroupMembershipForm;
+
+        /**
+         * Encodes the specified GroupMembershipForm message. Does not implicitly {@link proto.GroupMembershipForm.verify|verify} messages.
+         * @param message GroupMembershipForm message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGroupMembershipForm, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupMembershipForm message, length delimited. Does not implicitly {@link proto.GroupMembershipForm.verify|verify} messages.
+         * @param message GroupMembershipForm message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGroupMembershipForm, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupMembershipForm message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GroupMembershipForm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupMembershipForm;
+
+        /**
+         * Decodes a GroupMembershipForm message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GroupMembershipForm
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupMembershipForm;
+
+        /**
+         * Verifies a GroupMembershipForm message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupMembershipForm message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupMembershipForm
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GroupMembershipForm;
+
+        /**
+         * Creates a plain object from a GroupMembershipForm message. Also converts values to other types if specified.
+         * @param message GroupMembershipForm
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GroupMembershipForm, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupMembershipForm to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GroupMembershipForm
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GroupMembershipFormMemberTagAnswer. */
+    interface IGroupMembershipFormMemberTagAnswer {
+
+        /** GroupMembershipFormMemberTagAnswer prompt */
+        prompt?: (string|null);
+
+        /** GroupMembershipFormMemberTagAnswer memberTag */
+        memberTag?: (string|null);
+    }
+
+    /** Represents a GroupMembershipFormMemberTagAnswer. */
+    class GroupMembershipFormMemberTagAnswer implements IGroupMembershipFormMemberTagAnswer {
+
+        /**
+         * Constructs a new GroupMembershipFormMemberTagAnswer.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGroupMembershipFormMemberTagAnswer);
+
+        /** GroupMembershipFormMemberTagAnswer prompt. */
+        public prompt?: (string|null);
+
+        /** GroupMembershipFormMemberTagAnswer memberTag. */
+        public memberTag?: (string|null);
+
+        /**
+         * Creates a new GroupMembershipFormMemberTagAnswer instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupMembershipFormMemberTagAnswer instance
+         */
+        public static create(properties?: proto.IGroupMembershipFormMemberTagAnswer): proto.GroupMembershipFormMemberTagAnswer;
+
+        /**
+         * Encodes the specified GroupMembershipFormMemberTagAnswer message. Does not implicitly {@link proto.GroupMembershipFormMemberTagAnswer.verify|verify} messages.
+         * @param message GroupMembershipFormMemberTagAnswer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGroupMembershipFormMemberTagAnswer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupMembershipFormMemberTagAnswer message, length delimited. Does not implicitly {@link proto.GroupMembershipFormMemberTagAnswer.verify|verify} messages.
+         * @param message GroupMembershipFormMemberTagAnswer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGroupMembershipFormMemberTagAnswer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupMembershipFormMemberTagAnswer message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GroupMembershipFormMemberTagAnswer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupMembershipFormMemberTagAnswer;
+
+        /**
+         * Decodes a GroupMembershipFormMemberTagAnswer message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GroupMembershipFormMemberTagAnswer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupMembershipFormMemberTagAnswer;
+
+        /**
+         * Verifies a GroupMembershipFormMemberTagAnswer message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupMembershipFormMemberTagAnswer message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupMembershipFormMemberTagAnswer
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GroupMembershipFormMemberTagAnswer;
+
+        /**
+         * Creates a plain object from a GroupMembershipFormMemberTagAnswer message. Also converts values to other types if specified.
+         * @param message GroupMembershipFormMemberTagAnswer
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GroupMembershipFormMemberTagAnswer, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupMembershipFormMemberTagAnswer to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GroupMembershipFormMemberTagAnswer
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GroupMembershipFormQuestion. */
+    interface IGroupMembershipFormQuestion {
+
+        /** GroupMembershipFormQuestion text */
+        text?: (string|null);
+    }
+
+    /** Represents a GroupMembershipFormQuestion. */
+    class GroupMembershipFormQuestion implements IGroupMembershipFormQuestion {
+
+        /**
+         * Constructs a new GroupMembershipFormQuestion.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGroupMembershipFormQuestion);
+
+        /** GroupMembershipFormQuestion text. */
+        public text?: (string|null);
+
+        /**
+         * Creates a new GroupMembershipFormQuestion instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupMembershipFormQuestion instance
+         */
+        public static create(properties?: proto.IGroupMembershipFormQuestion): proto.GroupMembershipFormQuestion;
+
+        /**
+         * Encodes the specified GroupMembershipFormQuestion message. Does not implicitly {@link proto.GroupMembershipFormQuestion.verify|verify} messages.
+         * @param message GroupMembershipFormQuestion message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGroupMembershipFormQuestion, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupMembershipFormQuestion message, length delimited. Does not implicitly {@link proto.GroupMembershipFormQuestion.verify|verify} messages.
+         * @param message GroupMembershipFormQuestion message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGroupMembershipFormQuestion, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupMembershipFormQuestion message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GroupMembershipFormQuestion
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupMembershipFormQuestion;
+
+        /**
+         * Decodes a GroupMembershipFormQuestion message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GroupMembershipFormQuestion
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupMembershipFormQuestion;
+
+        /**
+         * Verifies a GroupMembershipFormQuestion message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupMembershipFormQuestion message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupMembershipFormQuestion
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GroupMembershipFormQuestion;
+
+        /**
+         * Creates a plain object from a GroupMembershipFormQuestion message. Also converts values to other types if specified.
+         * @param message GroupMembershipFormQuestion
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GroupMembershipFormQuestion, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupMembershipFormQuestion to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GroupMembershipFormQuestion
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GroupMembershipFormQuestionAnswer. */
+    interface IGroupMembershipFormQuestionAnswer {
+
+        /** GroupMembershipFormQuestionAnswer question */
+        question?: (proto.IGroupMembershipFormQuestion|null);
+
+        /** GroupMembershipFormQuestionAnswer answer */
+        answer?: (string|null);
+    }
+
+    /** Represents a GroupMembershipFormQuestionAnswer. */
+    class GroupMembershipFormQuestionAnswer implements IGroupMembershipFormQuestionAnswer {
+
+        /**
+         * Constructs a new GroupMembershipFormQuestionAnswer.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGroupMembershipFormQuestionAnswer);
+
+        /** GroupMembershipFormQuestionAnswer question. */
+        public question?: (proto.IGroupMembershipFormQuestion|null);
+
+        /** GroupMembershipFormQuestionAnswer answer. */
+        public answer?: (string|null);
+
+        /**
+         * Creates a new GroupMembershipFormQuestionAnswer instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupMembershipFormQuestionAnswer instance
+         */
+        public static create(properties?: proto.IGroupMembershipFormQuestionAnswer): proto.GroupMembershipFormQuestionAnswer;
+
+        /**
+         * Encodes the specified GroupMembershipFormQuestionAnswer message. Does not implicitly {@link proto.GroupMembershipFormQuestionAnswer.verify|verify} messages.
+         * @param message GroupMembershipFormQuestionAnswer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGroupMembershipFormQuestionAnswer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupMembershipFormQuestionAnswer message, length delimited. Does not implicitly {@link proto.GroupMembershipFormQuestionAnswer.verify|verify} messages.
+         * @param message GroupMembershipFormQuestionAnswer message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGroupMembershipFormQuestionAnswer, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupMembershipFormQuestionAnswer message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GroupMembershipFormQuestionAnswer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupMembershipFormQuestionAnswer;
+
+        /**
+         * Decodes a GroupMembershipFormQuestionAnswer message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GroupMembershipFormQuestionAnswer
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupMembershipFormQuestionAnswer;
+
+        /**
+         * Verifies a GroupMembershipFormQuestionAnswer message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupMembershipFormQuestionAnswer message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupMembershipFormQuestionAnswer
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GroupMembershipFormQuestionAnswer;
+
+        /**
+         * Creates a plain object from a GroupMembershipFormQuestionAnswer message. Also converts values to other types if specified.
+         * @param message GroupMembershipFormQuestionAnswer
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GroupMembershipFormQuestionAnswer, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupMembershipFormQuestionAnswer to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GroupMembershipFormQuestionAnswer
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a GroupMembershipFormSubmission. */
+    interface IGroupMembershipFormSubmission {
+
+        /** GroupMembershipFormSubmission questionAnswers */
+        questionAnswers?: (proto.IGroupMembershipFormQuestionAnswer[]|null);
+
+        /** GroupMembershipFormSubmission memberTagAnswer */
+        memberTagAnswer?: (proto.IGroupMembershipFormMemberTagAnswer|null);
+
+        /** GroupMembershipFormSubmission schemaVersion */
+        schemaVersion?: (number|null);
+    }
+
+    /** Represents a GroupMembershipFormSubmission. */
+    class GroupMembershipFormSubmission implements IGroupMembershipFormSubmission {
+
+        /**
+         * Constructs a new GroupMembershipFormSubmission.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IGroupMembershipFormSubmission);
+
+        /** GroupMembershipFormSubmission questionAnswers. */
+        public questionAnswers: proto.IGroupMembershipFormQuestionAnswer[];
+
+        /** GroupMembershipFormSubmission memberTagAnswer. */
+        public memberTagAnswer?: (proto.IGroupMembershipFormMemberTagAnswer|null);
+
+        /** GroupMembershipFormSubmission schemaVersion. */
+        public schemaVersion?: (number|null);
+
+        /**
+         * Creates a new GroupMembershipFormSubmission instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns GroupMembershipFormSubmission instance
+         */
+        public static create(properties?: proto.IGroupMembershipFormSubmission): proto.GroupMembershipFormSubmission;
+
+        /**
+         * Encodes the specified GroupMembershipFormSubmission message. Does not implicitly {@link proto.GroupMembershipFormSubmission.verify|verify} messages.
+         * @param message GroupMembershipFormSubmission message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IGroupMembershipFormSubmission, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified GroupMembershipFormSubmission message, length delimited. Does not implicitly {@link proto.GroupMembershipFormSubmission.verify|verify} messages.
+         * @param message GroupMembershipFormSubmission message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IGroupMembershipFormSubmission, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a GroupMembershipFormSubmission message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns GroupMembershipFormSubmission
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.GroupMembershipFormSubmission;
+
+        /**
+         * Decodes a GroupMembershipFormSubmission message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns GroupMembershipFormSubmission
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.GroupMembershipFormSubmission;
+
+        /**
+         * Verifies a GroupMembershipFormSubmission message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a GroupMembershipFormSubmission message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns GroupMembershipFormSubmission
+         */
+        public static fromObject(object: { [k: string]: any }): proto.GroupMembershipFormSubmission;
+
+        /**
+         * Creates a plain object from a GroupMembershipFormSubmission message. Also converts values to other types if specified.
+         * @param message GroupMembershipFormSubmission
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.GroupMembershipFormSubmission, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this GroupMembershipFormSubmission to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for GroupMembershipFormSubmission
+         * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
+         * @returns The default type url
+         */
+        public static getTypeUrl(typeUrlPrefix?: string): string;
+    }
+
+    /** Properties of a MembershipFormPublicKeys. */
+    interface IMembershipFormPublicKeys {
+
+        /** MembershipFormPublicKeys mlKemPublicKey */
+        mlKemPublicKey?: (Uint8Array|null);
+
+        /** MembershipFormPublicKeys x25519PublicKey */
+        x25519PublicKey?: (Uint8Array|null);
+    }
+
+    /** Represents a MembershipFormPublicKeys. */
+    class MembershipFormPublicKeys implements IMembershipFormPublicKeys {
+
+        /**
+         * Constructs a new MembershipFormPublicKeys.
+         * @param [properties] Properties to set
+         */
+        constructor(properties?: proto.IMembershipFormPublicKeys);
+
+        /** MembershipFormPublicKeys mlKemPublicKey. */
+        public mlKemPublicKey?: (Uint8Array|null);
+
+        /** MembershipFormPublicKeys x25519PublicKey. */
+        public x25519PublicKey?: (Uint8Array|null);
+
+        /**
+         * Creates a new MembershipFormPublicKeys instance using the specified properties.
+         * @param [properties] Properties to set
+         * @returns MembershipFormPublicKeys instance
+         */
+        public static create(properties?: proto.IMembershipFormPublicKeys): proto.MembershipFormPublicKeys;
+
+        /**
+         * Encodes the specified MembershipFormPublicKeys message. Does not implicitly {@link proto.MembershipFormPublicKeys.verify|verify} messages.
+         * @param message MembershipFormPublicKeys message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encode(message: proto.IMembershipFormPublicKeys, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Encodes the specified MembershipFormPublicKeys message, length delimited. Does not implicitly {@link proto.MembershipFormPublicKeys.verify|verify} messages.
+         * @param message MembershipFormPublicKeys message or plain object to encode
+         * @param [writer] Writer to encode to
+         * @returns Writer
+         */
+        public static encodeDelimited(message: proto.IMembershipFormPublicKeys, writer?: $protobuf.Writer): $protobuf.Writer;
+
+        /**
+         * Decodes a MembershipFormPublicKeys message from the specified reader or buffer.
+         * @param reader Reader or buffer to decode from
+         * @param [length] Message length if known beforehand
+         * @returns MembershipFormPublicKeys
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decode(reader: ($protobuf.Reader|Uint8Array), length?: number): proto.MembershipFormPublicKeys;
+
+        /**
+         * Decodes a MembershipFormPublicKeys message from the specified reader or buffer, length delimited.
+         * @param reader Reader or buffer to decode from
+         * @returns MembershipFormPublicKeys
+         * @throws {Error} If the payload is not a reader or valid buffer
+         * @throws {$protobuf.util.ProtocolError} If required fields are missing
+         */
+        public static decodeDelimited(reader: ($protobuf.Reader|Uint8Array)): proto.MembershipFormPublicKeys;
+
+        /**
+         * Verifies a MembershipFormPublicKeys message.
+         * @param message Plain object to verify
+         * @returns `null` if valid, otherwise the reason why it is not
+         */
+        public static verify(message: { [k: string]: any }): (string|null);
+
+        /**
+         * Creates a MembershipFormPublicKeys message from a plain object. Also converts values to their respective internal types.
+         * @param object Plain object
+         * @returns MembershipFormPublicKeys
+         */
+        public static fromObject(object: { [k: string]: any }): proto.MembershipFormPublicKeys;
+
+        /**
+         * Creates a plain object from a MembershipFormPublicKeys message. Also converts values to other types if specified.
+         * @param message MembershipFormPublicKeys
+         * @param [options] Conversion options
+         * @returns Plain object
+         */
+        public static toObject(message: proto.MembershipFormPublicKeys, options?: $protobuf.IConversionOptions): { [k: string]: any };
+
+        /**
+         * Converts this MembershipFormPublicKeys to JSON.
+         * @returns JSON object
+         */
+        public toJSON(): { [k: string]: any };
+
+        /**
+         * Gets the default type url for MembershipFormPublicKeys
          * @param [typeUrlPrefix] your custom typeUrlPrefix(default "type.googleapis.com")
          * @returns The default type url
          */
