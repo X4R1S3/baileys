@@ -1248,10 +1248,7 @@ await sock.X4R1S3(jid, { id: messageId })
 [![Telegram Channel](https://img.shields.io/badge/Telegram%20Channel-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3_INNOVATION)
 [![Telegram Group](https://img.shields.io/badge/Telegram%20Group-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3V3)
 [![Website](https://img.shields.io/badge/Website-Visit-00FFF0?style=for-the-badge&logo=vercel&logoColor=black)](https://X4R1S3-ai.site)
-
-[Main WhatsApp Channel](https://whatsapp.com/channel/0029Vb78BHmL2AU7fsANSH2y) · [Backup WhatsApp Channel](https://whatsapp.com/channel/0029Vb6sMEy96H4VI2w3I50F) · [Support Group](https://chat.whatsapp.com/L5gckU4nNCq3bTH45tLB37?s=cl&p=a&iam=2)
-
-[Telegram Channel](https://t.me/X4R1S3_INNOVATION) · [Telegram Group](https://t.me/X4R1S3V3) · [Website](https://X4R1S3-ai.site)
+[![Telegram @X4R1S3](https://img.shields.io/badge/Telegram-@X4R1S3-B88CFF?style=for-the-badge&logo=telegram&labelColor=07111F)](https://t.me/X4R1S3)
 
 [![Developer X4R1S3 | x4r1s3@gmail.com](https://img.shields.io/badge/Developer-X4R1S3%20%7C%20x4r1s3%40gmail.com-B88CFF?style=for-the-badge&labelColor=07111F)](mailto:x4r1s3@gmail.com)
 
