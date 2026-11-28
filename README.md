@@ -12,7 +12,7 @@ The intelligent interactive and productivity layer for WhatsApp protocols.
 
 [![Version](https://img.shields.io/badge/version-1.0.0-00FFF0?style=for-the-badge&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-7CFFB2?style=for-the-badge&logo=node.js&logoColor=white&labelColor=07111F)](https://nodejs.org/)
-[![Powered by X4R1S3 INNOVATIONS](https://img.shields.io/badge/powered%20by-X4R1S3%2Fbaileys-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
+[![Powered by X4R1S3 INNOVATIONS](https://img.shields.io/badge/powered%20by-X4R1S3%20INNOVATIONS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![License](https://img.shields.io/badge/license-MIT-B88CFF?style=for-the-badge&labelColor=07111F)](#license-and-maintenance)
 
 </div>
