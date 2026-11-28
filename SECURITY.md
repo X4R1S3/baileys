@@ -12,7 +12,11 @@ Security fixes are considered for the latest source on the `main` branch and the
 
 ## Reporting a vulnerability
 
-Please report suspected vulnerabilities privately to **x4r1s3@gmail.com**. Include:
+Please use the developer contact banner below to report suspected vulnerabilities privately. Include:
+
+<a href="mailto:x4r1s3@gmail.com"><img src="./assets/x4r1s3-developer-contact-banner.svg" width="92%" alt="Developer X4R1S3 and x4r1s3@gmail.com security contact banner" /></a>
+
+
 
 - the affected version or commit;
 - a concise description of the security impact;

@@ -11,21 +11,9 @@
 <a href="https://github.com/X4R1S3/ASTRALENA/blob/main/assets/rolling-circle.svg"><img src="./assets/rolling-circle.svg" width="110" alt="ASTRALENA rolling circle by X4R1S3" /></a>
 
 [![Version](https://img.shields.io/badge/version-1.0.0-00FFF0?style=for-the-badge&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
-[![Developer X4R1S3](https://img.shields.io/badge/Developer-X4R1S3-B88CFF?style=for-the-badge&logo=telegram&labelColor=07111F)](https://t.me/X4R1S3)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-7CFFB2?style=for-the-badge&logo=node.js&logoColor=white&labelColor=07111F)](https://nodejs.org/)
 [![Powered by X4R1S3/baileys](https://img.shields.io/badge/powered%20by-X4R1S3%2Fbaileys-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![License](https://img.shields.io/badge/license-MIT-B88CFF?style=for-the-badge&labelColor=07111F)](#license-and-maintenance)
-
-</div>
-
-<div align="center">
-
-[![Main WhatsApp Channel](https://img.shields.io/badge/WhatsApp%20Channel-Follow-25D366?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb78BHmL2AU7fsANSH2y)
-[![Backup WhatsApp Channel](https://img.shields.io/badge/Backup%20Channel-Follow-25D366?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb6sMEy96H4VI2w3I50F)
-[![Support Group](https://img.shields.io/badge/Support%20Group-Join-25D366?style=for-the-badge&logo=whatsapp)](https://chat.whatsapp.com/L5gckU4nNCq3bTH45tLB37?s=cl&p=a&iam=2)
-[![Telegram Channel](https://img.shields.io/badge/Telegram%20Channel-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3_INNOVATION)
-[![Telegram Group](https://img.shields.io/badge/Telegram%20Group-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3V3)
-[![Website](https://img.shields.io/badge/Website-Visit-00FFF0?style=for-the-badge&logo=vercel&logoColor=black)](https://X4R1S3-ai.site)
 
 </div>
 
@@ -49,6 +37,7 @@ The package is maintained by **X4R1S3** under the **X4R1S3 TECHNOLOGY** organiza
 - [Development workflow](#development-workflow)
 - [Recent compatibility updates](#recent-compatibility-updates)
 - [About X4R1S3](#about-X4R1S3)
+- [Community and contact](#community-and-contact)
 - [Package layout](#package-layout)
 - [Security and responsible use](#security-and-responsible-use)
 - [Disclaimer](#disclaimer)
@@ -386,8 +375,7 @@ This package is built and maintained by **X4R1S3**. X4R1S3 is a developer popula
 | --- | --- |
 | Tech stack | JavaScript, HTML, TypeScript, Node.js, GitHub, Baileys, APIs, key-value stores |
 | Project types | Application development, websites, WhatsApp bots, Telegram bots, API endpoints, games |
-| Telegram | [@X4R1S3](https://t.me/X4R1S3) |
-| Email | x4r1s3@gmail.com |
+<a href="mailto:x4r1s3@gmail.com"><img src="./assets/x4r1s3-developer-contact-banner.svg" width="92%" alt="Developer X4R1S3 and x4r1s3@gmail.com contact banner" /></a>
 
 The developer's work is driven by a commitment to learning, experimentation, clear documentation, and useful software that developers can understand and extend. This package reflects that commitment through its readable source, public declarations, practical examples, and emphasis on responsible automation.
 
@@ -419,7 +407,7 @@ Do not use this package to send spam, harass or threaten people, scrape or enume
 
 ### Security disclosure
 
-Please do not publish credentials, session files, personal data, exploit details, or a working attack path in a public issue. Report suspected security vulnerabilities privately to **x4r1s3@gmail.com** with the affected version, a concise impact description, reproducible steps, and a safe way to follow up. Remove secrets and personal data from all reports. Security reports are reviewed in good faith, but no response time, fix, or continued support is guaranteed.
+Please do not publish credentials, session files, personal data, exploit details, or a working attack path in a public issue. Report suspected security vulnerabilities privately using the developer contact banner in the [Community and contact](#community-and-contact) section, with the affected version, a concise impact description, reproducible steps, and a safe way to follow up. Remove secrets and personal data from all reports. Security reports are reviewed in good faith, but no response time, fix, or continued support is guaranteed.
 
 ## Disclaimer
 
@@ -452,7 +440,7 @@ This section describes what the package itself does and does not do with data. I
 
 **Your responsibilities as a developer.** If you build an application on top of this package that collects personal data (e.g. contacts, message content, phone numbers), you are the data controller for that application and are responsible for complying with applicable privacy laws (such as GDPR, CCPA, or Nigeria's NDPA) and with WhatsApp's own terms and business policies. This package is a communication toolkit, not a compliance framework.
 
-**Contact.** Questions about this policy or the project can be sent to x4r1s3@gmail.com or via [@X4R1S3](https://t.me/X4R1S3) on Telegram.
+**Contact.** Questions about this policy or the project should use the developer contact banner in the [Community and contact](#community-and-contact) section.
 
 ## License and maintenance
 
@@ -1249,6 +1237,20 @@ const jid = '15551234567@s.whatsapp.net'
 const messageId = 'MESSAGE_ID_FROM_WHATSAPP'
 await sock.X4R1S3(jid, { id: messageId })
 ```
+
+## Community and contact
+
+<div align="center">
+
+<a href="https://github.com/X4R1S3/baileys"><img src="./assets/x4r1s3-community-banner.svg" width="92%" alt="X4R1S3 community links banner" /></a>
+
+[Main WhatsApp Channel](https://whatsapp.com/channel/0029Vb78BHmL2AU7fsANSH2y) · [Backup WhatsApp Channel](https://whatsapp.com/channel/0029Vb6sMEy96H4VI2w3I50F) · [Support Group](https://chat.whatsapp.com/L5gckU4nNCq3bTH45tLB37?s=cl&p=a&iam=2)
+
+[Telegram Channel](https://t.me/X4R1S3_INNOVATION) · [Telegram Group](https://t.me/X4R1S3V3) · [Website](https://X4R1S3-ai.site)
+
+<a href="mailto:x4r1s3@gmail.com"><img src="./assets/x4r1s3-developer-contact-banner.svg" width="92%" alt="Developer X4R1S3 and x4r1s3@gmail.com contact banner" /></a>
+
+</div>
 
 <div align="center">
 
