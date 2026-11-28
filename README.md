@@ -6,9 +6,9 @@
 
 <img src="https://readme-typing-svg.demolab.com?font=Space+Mono&size=22&pause=1200&color=00FFF0&center=true&vCenter=true&width=900&height=70&repeat=true&lines=BAILEYS+PROTOCOL.;NODE.JS+%2B+TYPESCRIPT.;RICH+MESSAGES+%2B+MEDIA.;BUILD+RELIABLE+INTEGRATIONS." alt="X4R1S3 TECHNOLOGY Baileys animated keywords" />
 
-<img src="https://i.imgur.com/dBaSKWF.gif" height="16" width="88%" alt="animated coloured divider" />
+<a href="https://github.com/X4R1S3/baileys"><img src="./assets/x4r1s3-banner.svg" width="92%" alt="X4R1S3 TECHNOLOGY Baileys banner" /></a>
 
-<img src="https://raw.githubusercontent.com/X4R1S3/baileys/main/assets/rolling-circle.svg" width="90" alt="X4R1S3 TECHNOLOGY rolling circle" />
+<a href="https://github.com/X4R1S3/ASTRALENA/blob/main/assets/rolling-circle.svg"><img src="./assets/rolling-circle.svg" width="110" alt="ASTRALENA rolling circle by X4R1S3" /></a>
 
 [![Version](https://img.shields.io/badge/version-1.0.0-00FFF0?style=for-the-badge&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![Developer X4R1S3](https://img.shields.io/badge/Developer-X4R1S3-B88CFF?style=for-the-badge&logo=telegram&labelColor=07111F)](https://t.me/X4R1S3)
@@ -23,8 +23,8 @@
 [![Main WhatsApp Channel](https://img.shields.io/badge/WhatsApp%20Channel-Follow-25D366?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb78BHmL2AU7fsANSH2y)
 [![Backup WhatsApp Channel](https://img.shields.io/badge/Backup%20Channel-Follow-25D366?style=for-the-badge&logo=whatsapp)](https://whatsapp.com/channel/0029Vb6sMEy96H4VI2w3I50F)
 [![Support Group](https://img.shields.io/badge/Support%20Group-Join-25D366?style=for-the-badge&logo=whatsapp)](https://chat.whatsapp.com/L5gckU4nNCq3bTH45tLB37?s=cl&p=a&iam=2)
-[![Telegram Channel](https://img.shields.io/badge/Telegram%20Channel-Join-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3_INNOVATION)
-[![Telegram Group](https://img.shields.io/badge/Telegram%20Group-Join-26A5E4?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3V3)
+[![Telegram Channel](https://img.shields.io/badge/Telegram%20Channel-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3_INNOVATION)
+[![Telegram Group](https://img.shields.io/badge/Telegram%20Group-Join-B88CFF?style=for-the-badge&logo=telegram)](https://t.me/X4R1S3V3)
 [![Website](https://img.shields.io/badge/Website-Visit-00FFF0?style=for-the-badge&logo=vercel&logoColor=black)](https://X4R1S3-ai.site)
 
 </div>
@@ -403,49 +403,35 @@ The developer's work is driven by a commitment to learning, experimentation, cle
 
 ## Security and responsible use
 
-This library interacts with WhatsApp accounts and user communications.
+This library can access WhatsApp accounts, authentication state, contacts, messages, media, groups, communities, newsletters, and business features. Treat every socket, credential store, message body, phone number, media file, and generated protocol payload as sensitive information.
 
-| Guideline | Detail |
+| Control | Required practice |
 | --- | --- |
-| Authorization | Use only with accounts and data you are authorized to control |
-| Compliance | Respect WhatsApp's terms, applicable law, and message participants' privacy expectations |
-| Messaging conduct | Avoid unsolicited messaging |
-| Credential safety | Protect authentication state and never commit session files, tokens, private keys, or personal data to a public repository |
-| Media access | Limit access to stored media |
-| Transparency | Provide clear notice when an application performs automated actions |
-| Dependency review | Review installation scripts and optional dependencies before deploying to production; use pinned versions for repeatable builds |
+| Authorization | Use the package only with accounts, devices, data, and recipients you are authorized to control. Obtain meaningful consent before sending automated messages or processing personal data. |
+| Credential protection | Keep authentication/session directories, private keys, tokens, cookies, phone numbers, and exported databases out of source control and public logs. Use least-privilege filesystem and hosting permissions. |
+| Data minimization | Collect, retain, and expose only the data your application genuinely needs. Encrypt sensitive data at rest and in transit, and establish a deletion and incident-response process. |
+| Rate and recipient safety | Use conservative rate limits, opt-in recipient lists, quiet hours, unsubscribe handling, duplicate suppression, and human review for high-impact workflows. |
+| Input and output safety | Validate untrusted webhooks, media, URLs, native-flow fields, and user-supplied commands. Do not execute downloaded content or treat message text as trusted code. |
+| Deployment review | Pin and review dependencies, audit install scripts, restrict outbound network access where practical, and test with a non-production account before release. |
+| Transparency | Tell users when automation is being used, identify the responsible operator, and provide a clear support or opt-out path. |
+
+Do not use this package to send spam, harass or threaten people, scrape or enumerate accounts without authorization, impersonate WhatsApp or Meta, phish, harvest credentials, distribute malware, exfiltrate private data, evade platform enforcement, or bypass rate limits and access controls. Do not build tools intended to facilitate violence, fraud, stalking, discrimination, or other unlawful or harmful activity.
+
+### Security disclosure
+
+Please do not publish credentials, session files, personal data, exploit details, or a working attack path in a public issue. Report suspected security vulnerabilities privately to **x4r1s3@gmail.com** with the affected version, a concise impact description, reproducible steps, and a safe way to follow up. Remove secrets and personal data from all reports. Security reports are reviewed in good faith, but no response time, fix, or continued support is guaranteed.
 
 ## Disclaimer
 
-`@x4r1s3/baileys` is an independent, source-available Node.js library that communicates with WhatsApp using the Baileys protocol. It is not affiliated with, endorsed by, or officially connected to WhatsApp LLC or Meta Platforms, Inc. "WhatsApp" is a trademark of its respective owner, referenced here only for interoperability description.
+`@x4r1s3/baileys` is an independent, source-available Node.js and TypeScript library. It is not affiliated with, sponsored by, endorsed by, or officially connected to WhatsApp LLC, Meta Platforms, Inc., or any of their subsidiaries. “WhatsApp” and “Meta” are trademarks of their respective owners and are used only to describe interoperability and protocol targets.
 
-**No malware, no phishing, no hidden network calls.** As a matter of project policy and design:
+This project provides general-purpose developer tooling. A feature being available in the library does not mean that every possible use of that feature is lawful, safe, authorized, or permitted by WhatsApp. Developers must review WhatsApp’s current terms, business policies, developer requirements, applicable privacy and communications laws, and the rules of every service they connect to before deploying an application.
 
-| Statement | Detail |
-| --- | --- |
-| No malicious payloads | The package does not contain, download, execute, or otherwise support malware, spyware, ransomware, keyloggers, or similar malicious code. |
-| No phishing or credential harvesting | The library does not construct, send, or facilitate phishing messages, fake login prompts, or credential-harvesting flows. It provides generic messaging primitives; how an application built on top of them is used is the responsibility of that application's developer. |
-| No covert data exfiltration | The package does not silently transmit your messages, contacts, media, or authentication state to X4R1S3, X4R1S3 TECHNOLOGY, or any third party. The only network calls it makes are the ones necessary to connect to WhatsApp's own servers, plus explicitly caller-invoked helpers (such as `checkStatusWA`) that are never triggered automatically. |
-| No obfuscated code | The source is distributed as readable JavaScript/TypeScript with public type declarations, so it can be inspected line by line. Installs can be run with `--ignore-scripts` for an audit-first review, as noted in the [Installation](#installation) table. |
-| Not a guarantee, an invitation to verify | This statement describes the project's design intent and current source code. It is not a substitute for your own review, a third-party security audit, or a legal warranty. You are encouraged to read the source, pin dependency versions, and review any application built on top of this package before deploying it. |
+X4R1S3, X4R1S3 TECHNOLOGY, its contributors, and maintainers do not operate or control third-party applications, accounts, deployments, recipient lists, message content, credentials, or infrastructure built with this package. Each developer and operator is solely responsible for authorization, consent, security, content, compliance, rate limiting, user notices, data protection, and all consequences of their deployment. This includes account restrictions, suspensions, bans, message delivery failures, data loss, privacy incidents, legal claims, financial loss, and harm caused by misuse or by changes to WhatsApp’s systems.
 
-### Developer responsibility and acceptable use
+To the fullest extent permitted by applicable law, the project and its maintainers are not liable for any direct, indirect, incidental, special, consequential, exemplary, or punitive loss arising from use of, inability to use, or reliance on this package or on an application built with it. The software is provided **“as is” and “as available,” without warranties**, including warranties of merchantability, fitness for a particular purpose, non-infringement, security, availability, compatibility, or uninterrupted operation. No statement in this README guarantees account standing, access to WhatsApp, message delivery, protocol stability, or compliance for a particular deployment.
 
-This package gives developers general-purpose building blocks for WhatsApp automation (messaging, groups, newsletters/channels, rich responses, and similar features). Like any general-purpose toolkit, those same building blocks can be pointed at abusive uses by a developer who chooses to. The table below names the patterns this project explicitly does **not** endorse, alongside why they're harmful:
-
-| Prohibited / discouraged use | Why it's a problem |
-| --- | --- |
-| Auto-following WhatsApp channels/newsletters on behalf of users without their explicit, informed consent | Misrepresents the user's intent, inflates follower counts artificially, and can violate WhatsApp's platform policies |
-| Sending unsolicited "channel pill" style promotional messages, forwarded rich-response spam, or bulk broadcast content to people who did not opt in | Standard spam/harassment; damages recipients' experience and violates most anti-spam and consumer-protection laws |
-| Using the bundled diagnostic helpers (e.g. `checkStatusWA`) for bulk number enumeration or unsolicited scanning of phone numbers | Enables targeting and abuse of people who never opted into any check; the helper's own documentation already flags this |
-| Impersonating WhatsApp, Meta, or another party; phishing; credential harvesting | Deceives end users and is illegal in most jurisdictions |
-| Evading WhatsApp's account-integrity enforcement, terms of service, or rate limits | Undermines platform trust and the safety of the messaging ecosystem for everyone |
-
-**Where responsibility sits.** X4R1S3 TECHNOLOGY builds and documents the library itself, not the applications developers build with it. If a developer chooses to use this package to do any of the above, **that developer — not X4R1S3 TECHNOLOGY or the `@x4r1s3/baileys` project — is solely responsible for that conduct**, including any legal, financial, or platform consequences that follow from it. The maintainers do not operate, monitor, or have visibility into third-party deployments of this code, and inclusion of a feature in this library is not an endorsement of every way it could be used.
-
-This project's own position is the opposite of the misuse above: X4R1S3 TECHNOLOGY is built around respecting user privacy and giving developers transparent, inspectable tools — not around helping anyone spam, deceive, or manipulate WhatsApp users. Developers who build on this package are expected to hold themselves to that same standard.
-
-**No warranty.** This software is provided "as is," without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement, to the fullest extent permitted by the license declared in `package.json`. Use of this package to interact with WhatsApp may be subject to WhatsApp's own terms of service, which are outside the maintainers' control.
+This disclaimer does not authorize harmful use. The project supports useful, consent-based, transparent automation and interoperable tooling only. Anyone who violates WhatsApp’s rules or applicable law does so independently and may not represent that X4R1S3 or X4R1S3 TECHNOLOGY directed, approved, or accepted that conduct.
 
 ## Privacy policy
 
@@ -1268,10 +1254,6 @@ await sock.X4R1S3(jid, { id: messageId })
 
 <sub>Thanks for reading my README.</sub>
 
-<img src="https://i.imgur.com/dBaSKWF.gif" height="16" width="88%" alt="animated coloured footer line" />
-
-<br><br>
-
-<img src="https://capsule-render.vercel.app/api?type=waving&color=00FFF0&height=100&section=footer" alt="@x4r1s3/baileys footer" />
+<a href="https://github.com/X4R1S3/baileys"><img src="./assets/x4r1s3-banner.svg" width="92%" alt="X4R1S3 TECHNOLOGY Baileys footer banner" /></a>
 
 </div>

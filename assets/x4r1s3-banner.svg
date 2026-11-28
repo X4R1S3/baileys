@@ -1,0 +1,32 @@
+<svg width="1200" height="220" viewBox="0 0 1200 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
+  <title id="title">X4R1S3 TECHNOLOGY Baileys banner</title>
+  <desc id="desc">A branded banner for the X4R1S3 Baileys protocol toolkit.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1200" y2="220" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#07111F"/>
+      <stop offset="0.5" stop-color="#101B3D"/>
+      <stop offset="1" stop-color="#07111F"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="140" y1="24" x2="1060" y2="196" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00FFF0"/>
+      <stop offset="0.5" stop-color="#B88CFF"/>
+      <stop offset="1" stop-color="#7CFFB2"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="translate(600 110) rotate(90) scale(170 560)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#00FFF0" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#00FFF0" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="softGlow" x="-20%" y="-80%" width="140%" height="260%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+  <rect x="2" y="2" width="1196" height="216" rx="30" fill="url(#background)" stroke="url(#accent)" stroke-width="3"/>
+  <rect x="18" y="18" width="1164" height="184" rx="22" fill="url(#glow)"/>
+  <path d="M70 166C250 42 410 206 600 110C790 14 950 178 1130 54" stroke="#00FFF0" stroke-opacity="0.18" stroke-width="3"/>
+  <path d="M70 176C250 52 410 216 600 120C790 24 950 188 1130 64" stroke="url(#accent)" stroke-opacity="0.78" stroke-width="2"/>
+  <circle cx="1070" cy="64" r="7" fill="#00FFF0" filter="url(#softGlow)"/>
+  <circle cx="1070" cy="64" r="3" fill="#D9FFFF"/>
+  <text x="70" y="88" fill="#F4FFFF" font-family="Space Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" font-weight="700" letter-spacing="4">X4R1S3 TECHNOLOGY</text>
+  <text x="72" y="132" fill="url(#accent)" font-family="Space Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" letter-spacing="2">@x4r1s3/baileys</text>
+  <text x="74" y="166" fill="#C7D4F4" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" letter-spacing="1">RESPONSIBLE • INSPECTABLE • RELIABLE WHATSAPP PROTOCOL TOOLING</text>
+</svg>

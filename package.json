@@ -18,6 +18,8 @@
   "files": [
     "lib/**/*",
     "WAProto/**/*",
+    "assets/**/*",
+    "SECURITY.md",
     "engine-requirements.js"
   ],
   "keywords": [
