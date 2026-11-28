@@ -387,7 +387,7 @@ This package is built and maintained by **X4R1S3**. X4R1S3 is a developer popula
 | Tech stack | JavaScript, HTML, TypeScript, Node.js, GitHub, Baileys, APIs, key-value stores |
 | Project types | Application development, websites, WhatsApp bots, Telegram bots, API endpoints, games |
 | Telegram | [@X4R1S3](https://t.me/X4R1S3) |
-| Email | X4R1S3authorized@gmail.com |
+| Email | x4r1s3@gmail.com |
 
 The developer's work is driven by a commitment to learning, experimentation, clear documentation, and useful software that developers can understand and extend. This package reflects that commitment through its readable source, public declarations, practical examples, and emphasis on responsible automation.
 
@@ -466,7 +466,7 @@ This section describes what the package itself does and does not do with data. I
 
 **Your responsibilities as a developer.** If you build an application on top of this package that collects personal data (e.g. contacts, message content, phone numbers), you are the data controller for that application and are responsible for complying with applicable privacy laws (such as GDPR, CCPA, or Nigeria's NDPA) and with WhatsApp's own terms and business policies. This package is a communication toolkit, not a compliance framework.
 
-**Contact.** Questions about this policy or the project can be sent to X4R1S3authorized@gmail.com or via [@X4R1S3](https://t.me/X4R1S3) on Telegram.
+**Contact.** Questions about this policy or the project can be sent to x4r1s3@gmail.com or via [@X4R1S3](https://t.me/X4R1S3) on Telegram.
 
 ## License and maintenance
 
