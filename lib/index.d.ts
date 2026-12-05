@@ -1870,15 +1870,15 @@ export declare function makeCacheManagerAuthState(store: CacheManagerStore, sess
     state: unknown;
     saveCreds: () => Promise<void>;
 }>;
-export interface CodyV2VoipConfig {
+export interface AstralenaV3VoipConfig {
     sock: WASocket;
     client?: VoipClient;
     autoAnswer?: boolean;
     answerVideo?: boolean;
     answerOptions?: VoipCallOptions;
 }
-export declare class CodyV2VoipClient {
-    constructor(config: CodyV2VoipConfig);
+export declare class AstralenaV3VoipClient {
+    constructor(config: AstralenaV3VoipConfig);
     readonly client: VoipClient;
     readonly activeCalls: ActiveCall[];
     connect(): Promise<this>;
@@ -1889,7 +1889,7 @@ export declare class CodyV2VoipClient {
     once(event: string, listener: (...args: any[]) => void): this;
     off(event: string, listener: (...args: any[]) => void): this;
 }
-export declare function createCodyV2VoipClient(config: CodyV2VoipConfig): CodyV2VoipClient;
+export declare function createAstralenaV3VoipClient(config: AstralenaV3VoipConfig): AstralenaV3VoipClient;
 declare function makeWASocket(config: SocketConfig): WASocket;
 export { makeWASocket };
 export default makeWASocket;
