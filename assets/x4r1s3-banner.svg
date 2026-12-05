@@ -1,5 +1,5 @@
 <svg width="1200" height="220" viewBox="0 0 1200 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title desc">
-  <title id="title">X4R1S3 TECHNOLOGY Baileys banner</title>
+  <title id="title">X4R1S3 INNOVATIONS Baileys banner</title>
   <desc id="desc">A branded banner for the X4R1S3 Baileys protocol toolkit.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1200" y2="220" gradientUnits="userSpaceOnUse">
@@ -26,7 +26,7 @@
   <path d="M70 176C250 52 410 216 600 120C790 24 950 188 1130 64" stroke="url(#accent)" stroke-opacity="0.78" stroke-width="2"/>
   <circle cx="1070" cy="64" r="7" fill="#00FFF0" filter="url(#softGlow)"/>
   <circle cx="1070" cy="64" r="3" fill="#D9FFFF"/>
-  <text x="70" y="88" fill="#F4FFFF" font-family="Space Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" font-weight="700" letter-spacing="4">X4R1S3 TECHNOLOGY</text>
+  <text x="70" y="88" fill="#F4FFFF" font-family="Space Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="34" font-weight="700" letter-spacing="4">X4R1S3 INNOVATIONS</text>
   <text x="72" y="132" fill="url(#accent)" font-family="Space Mono, ui-monospace, SFMono-Regular, Menlo, monospace" font-size="24" font-weight="700" letter-spacing="2">@x4r1s3/baileys</text>
   <text x="74" y="166" fill="#C7D4F4" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="16" letter-spacing="1">RESPONSIBLE • INSPECTABLE • RELIABLE WHATSAPP PROTOCOL TOOLING</text>
 </svg>

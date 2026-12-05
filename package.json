@@ -1,7 +1,7 @@
 {
   "name": "@x4r1s3/baileys",
-  "version": "1.0.0",
-  "description": "X4R1S3 TECHNOLOGY premium Baileys distribution by X4R1S3 and for X4R1S3 TECHNOLOGY INNOVATIONS, X4R1S3, X4R1S3 TECHNOLOGY, and X4R1S3, with rich messages, security utilities, and tested protocol extensions.",
+  "version": "1.0.1",
+  "description": "X4R1S3 INNOVATIONS premium Baileys distribution by X4R1S3 and for X4R1S3 INNOVATIONS, X4R1S3, X4R1S3 INNOVATIONS, and X4R1S3, with rich messages, security utilities, and tested protocol extensions.",
   "main": "lib/index.js",
   "type": "module",
   "scripts": {
@@ -27,7 +27,7 @@
     "baileys",
     "baileys-fork",
     "baileys-mod",
-    "X4R1S3 TECHNOLOGY",
+    "X4R1S3 INNOVATIONS",
     "X4R1S3",
     "bot-planning-replay",
     "X4R1S3",
@@ -45,7 +45,7 @@
     "whatsapp-web"
   ],
   "homepage": "https://github.com/X4R1S3/baileys",
-  "author": "X4R1S3 TECHNOLOGY",
+  "author": "X4R1S3 INNOVATIONS",
   "license": "MIT",
   "dependencies": {
     "@adiwajshing/keyed-db": "^0.2.4",

@@ -4,13 +4,13 @@
 
 The intelligent interactive and productivity layer for WhatsApp protocols.
 
-<img src="https://readme-typing-svg.demolab.com?font=Space+Mono&size=22&pause=1200&color=00FFF0&center=true&vCenter=true&width=900&height=70&repeat=true&lines=BAILEYS+PROTOCOL.;NODE.JS+%2B+TYPESCRIPT.;RICH+MESSAGES+%2B+MEDIA.;BUILD+RELIABLE+INTEGRATIONS." alt="X4R1S3 TECHNOLOGY Baileys animated keywords" />
+<img src="https://readme-typing-svg.demolab.com?font=Space+Mono&size=22&pause=1200&color=00FFF0&center=true&vCenter=true&width=900&height=70&repeat=true&lines=BAILEYS+PROTOCOL.;NODE.JS+%2B+TYPESCRIPT.;RICH+MESSAGES+%2B+MEDIA.;BUILD+RELIABLE+INTEGRATIONS." alt="X4R1S3 INNOVATIONS Baileys animated keywords" />
 
-<a href="https://github.com/X4R1S3/baileys"><img src="./assets/x4r1s3-banner.svg" width="92%" alt="X4R1S3 TECHNOLOGY Baileys banner" /></a>
+<a href="https://github.com/X4R1S3/baileys"><img src="./assets/x4r1s3-banner.svg" width="92%" alt="X4R1S3 INNOVATIONS Baileys banner" /></a>
 
 <a href="https://github.com/X4R1S3/ASTRALENA/blob/main/assets/rolling-circle.svg"><img src="./assets/rolling-circle.svg" width="110" alt="ASTRALENA rolling circle by X4R1S3" /></a>
 
-[![Version](https://img.shields.io/badge/version-1.0.0-00FFF0?style=for-the-badge&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
+[![Version](https://img.shields.io/badge/version-1.0.1-00FFF0?style=for-the-badge&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-7CFFB2?style=for-the-badge&logo=node.js&logoColor=white&labelColor=07111F)](https://nodejs.org/)
 [![Powered by X4R1S3 INNOVATIONS](https://img.shields.io/badge/powered%20by-X4R1S3%20INNOVATIONS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![License](https://img.shields.io/badge/license-MIT-B88CFF?style=for-the-badge&labelColor=07111F)](#license-and-maintenance)
@@ -21,7 +21,7 @@ The intelligent interactive and productivity layer for WhatsApp protocols.
 
 `@x4r1s3/baileys` is a Node.js and TypeScript library for creating WhatsApp automations over the Baileys protocol. It provides a socket-oriented API for authentication, messaging, media, interactive content, rich responses, newsletters, groups, communities, business features, account utilities, and carefully documented extensions.
 
-The package is maintained by **X4R1S3** under the **X4R1S3 TECHNOLOGY** organization. It is intended for developers who want a practical Baileys foundation with familiar interfaces, public TypeScript declarations, readable source code, explicit behavior, and room for carefully tested improvements.
+The package is maintained by **X4R1S3** under the **X4R1S3 INNOVATIONS** organization. It is intended for developers who want a practical Baileys foundation with familiar interfaces, public TypeScript declarations, readable source code, explicit behavior, and room for carefully tested improvements.
 
 ## Table of contents
 
@@ -54,7 +54,7 @@ The package is maintained by **X4R1S3** under the **X4R1S3 TECHNOLOGY** organiza
 | Property | Value |
 | --- | --- |
 | Package | `@x4r1s3/baileys` |
-| Version | `1.0.0` |
+| Version | `1.0.1` |
 | Runtime | Node.js 20 or newer |
 | Module format | ESM, with CommonJS compatibility where supported |
 | Type declarations | Included at `lib/index.d.ts` |
@@ -69,7 +69,7 @@ The package is maintained by **X4R1S3** under the **X4R1S3 TECHNOLOGY** organiza
 | Method | Command | Notes |
 | --- | --- | --- |
 | From npm | `npm install @x4r1s3/baileys` | Standard install when published under your organization |
-| From local archive | `npm install ./X4R1S3-baileys-1.0.0.tgz` | Place the `.tgz` beside your application |
+| From local archive | `npm install ./X4R1S3-baileys-1.0.1.tgz` | Place the `.tgz` beside your application |
 | Source audit (no scripts) | `npm install --ignore-scripts` | Skips install hooks for local review |
 
 Both npm and archive installs use the same import name:
@@ -281,7 +281,7 @@ await sock.richMenu(jid, {
     ]
   },
   footer: {
-    text: 'X4R1S3 TECHNOLOGY',
+    text: 'X4R1S3 INNOVATIONS',
     url: 'https://example.com'
   }
 })
@@ -415,11 +415,11 @@ Please do not publish credentials, session files, personal data, exploit details
 
 This project provides general-purpose developer tooling. A feature being available in the library does not mean that every possible use of that feature is lawful, safe, authorized, or permitted by WhatsApp. Developers must review WhatsApp’s current terms, business policies, developer requirements, applicable privacy and communications laws, and the rules of every service they connect to before deploying an application.
 
-X4R1S3, X4R1S3 TECHNOLOGY, its contributors, and maintainers do not operate or control third-party applications, accounts, deployments, recipient lists, message content, credentials, or infrastructure built with this package. Each developer and operator is solely responsible for authorization, consent, security, content, compliance, rate limiting, user notices, data protection, and all consequences of their deployment. This includes account restrictions, suspensions, bans, message delivery failures, data loss, privacy incidents, legal claims, financial loss, and harm caused by misuse or by changes to WhatsApp’s systems.
+X4R1S3, X4R1S3 INNOVATIONS, its contributors, and maintainers do not operate or control third-party applications, accounts, deployments, recipient lists, message content, credentials, or infrastructure built with this package. Each developer and operator is solely responsible for authorization, consent, security, content, compliance, rate limiting, user notices, data protection, and all consequences of their deployment. This includes account restrictions, suspensions, bans, message delivery failures, data loss, privacy incidents, legal claims, financial loss, and harm caused by misuse or by changes to WhatsApp’s systems.
 
 To the fullest extent permitted by applicable law, the project and its maintainers are not liable for any direct, indirect, incidental, special, consequential, exemplary, or punitive loss arising from use of, inability to use, or reliance on this package or on an application built with it. The software is provided **“as is” and “as available,” without warranties**, including warranties of merchantability, fitness for a particular purpose, non-infringement, security, availability, compatibility, or uninterrupted operation. No statement in this README guarantees account standing, access to WhatsApp, message delivery, protocol stability, or compliance for a particular deployment.
 
-This disclaimer does not authorize harmful use. The project supports useful, consent-based, transparent automation and interoperable tooling only. Anyone who violates WhatsApp’s rules or applicable law does so independently and may not represent that X4R1S3 or X4R1S3 TECHNOLOGY directed, approved, or accepted that conduct.
+This disclaimer does not authorize harmful use. The project supports useful, consent-based, transparent automation and interoperable tooling only. Anyone who violates WhatsApp’s rules or applicable law does so independently and may not represent that X4R1S3 or X4R1S3 INNOVATIONS directed, approved, or accepted that conduct.
 
 ## Privacy policy
 
@@ -430,11 +430,11 @@ This section describes what the package itself does and does not do with data. I
 | Data type | How it's handled |
 | --- | --- |
 | Authentication/session state | Generated and stored wherever your application configures it (e.g. `useMultiFileAuthState('./session')`). The package does not upload this elsewhere. Keep it private, as noted in [Security and responsible use](#security-and-responsible-use). |
-| Messages and media | Sent to and received from WhatsApp's own servers as part of normal protocol operation. The package does not copy, log, or relay this content to X4R1S3, X4R1S3 TECHNOLOGY, or any other third party. |
+| Messages and media | Sent to and received from WhatsApp's own servers as part of normal protocol operation. The package does not copy, log, or relay this content to X4R1S3, X4R1S3 INNOVATIONS, or any other third party. |
 | Phone numbers passed to optional helpers | `checkStatusWA` sends a phone number to whatever endpoint you configure for that call. This only happens if your code explicitly calls it; the destination and its own privacy practices are your responsibility to review before use. |
 
 **What the package does not do:**
-- It does not phone home, run analytics/telemetry, or transmit usage data to X4R1S3, X4R1S3 TECHNOLOGY, or any other party.
+- It does not phone home, run analytics/telemetry, or transmit usage data to X4R1S3, X4R1S3 INNOVATIONS, or any other party.
 - It does not embed hidden credentials, tracking identifiers, or remote "kill switches."
 - It does not access data outside of what your application explicitly wires it up to.
 
@@ -446,7 +446,7 @@ This section describes what the package itself does and does not do with data. I
 
 This distribution is provided under the license declared in `package.json` and the accompanying license file. Review those terms before redistributing or combining this package with third-party code.
 
-**@x4r1s3/baileys is built and maintained by X4R1S3 under the X4R1S3 TECHNOLOGY organization.** Contributions, bug reports, and carefully documented improvements are welcome through the project repository.
+**@x4r1s3/baileys is built and maintained by X4R1S3 under the X4R1S3 INNOVATIONS organization.** Contributions, bug reports, and carefully documented improvements are welcome through the project repository.
 
 ## Compatibility additions
 
@@ -778,7 +778,7 @@ await sock.sendAIRichCommandMenu(jid, {
   buttons: [
     { id: 'docs', text: 'Documentation', url: 'https://example.com/docs' }
   ],
-  footer: 'Developed by - X4R1S3 TECHNOLOGY'
+  footer: 'Developed by - X4R1S3 INNOVATIONS'
 })
 ```
 
@@ -864,7 +864,7 @@ The compatibility update also exposes `sendRichHtmlMessage`, which uses the inte
 ```ts
 const jid = '15551234567@s.whatsapp.net'
 await sock.sendRichHtmlMessage(jid, {
-  title: 'X4R1S3 TECHNOLOGY',
+  title: 'X4R1S3 INNOVATIONS',
   html: '<h1>Hello</hi>',
   url: 'https://X4R1S3-ai.site',
   trustedSources: ['X4R1S3-ai.site']
@@ -1220,7 +1220,7 @@ const commandOutput = 'X4R1S3 command completed'
 await sock.sendInteractiveContactCard(jid, {
   title: 'X4R1S3',
   body: commandOutput,
-  footer: 'X4R1S3 TECHNOLOGY',
+  footer: 'X4R1S3 INNOVATIONS',
   buttonParams: {
     command: commandName,
     status: 'completed'
@@ -1258,6 +1258,6 @@ await sock.X4R1S3(jid, { id: messageId })
 
 <sub>Thanks for reading my README.</sub>
 
-[![X4R1S3 TECHNOLOGY](https://img.shields.io/badge/X4R1S3%20TECHNOLOGY-Baileys-00FFF0?style=for-the-badge&labelColor=07111F)](https://github.com/X4R1S3/baileys)
+[![X4R1S3 INNOVATIONS](https://img.shields.io/badge/X4R1S3%20INNOVATIONS-Baileys-00FFF0?style=for-the-badge&labelColor=07111F)](https://github.com/X4R1S3/baileys)
 
 </div>
