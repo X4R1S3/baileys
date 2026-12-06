@@ -432,7 +432,7 @@ This section describes what the package itself does and does not do with data. I
 | --- | --- |
 | Authentication/session state | Generated and stored wherever your application configures it (e.g. `useMultiFileAuthState('./session')`). The package does not upload this elsewhere. Keep it private, as noted in [Security and responsible use](#security-and-responsible-use). |
 | Messages and media | Sent to and received from WhatsApp's own servers as part of normal protocol operation. The package does not copy, log, or relay this content to X4R1S3, X4R1S3 INNOVATIONS, or any other third party. |
-| Phone numbers passed to optional helpers | `checkStatusWA` sends a phone number to whatever endpoint you configure for that call. This only happens if your code explicitly calls it; the destination and its own privacy practices are your responsibility to review before use. |
+| Phone numbers passed to optional network helpers | Any phone number is sent only to the endpoint configured by your application when you explicitly call the relevant helper; review that destination and its own privacy practices before use. |
 
 **What the package does not do:**
 - It does not phone home, run analytics/telemetry, or transmit usage data to X4R1S3, X4R1S3 INNOVATIONS, or any other party.
@@ -451,7 +451,11 @@ This distribution is provided under the license declared in `package.json` and t
 
 ### Acknowledgement
 
-This fork is built within the [plogme](https://www.npmjs.com/package/plogme) source, whose author is **crysnovax**. We acknowledge the plogme source and crysnovax's authorship; development, maintenance, branding, and distribution of this fork remain the responsibility of X4R1S3 and X4R1S3 INNOVATIONS.
+This X4R1S3 distribution is a downstream fork and enhancement built within the [plogme](https://www.npmjs.com/package/plogme) source, authored by **crysnovax**. The plogme/CODY lineage supplies the underlying Baileys protocol structure and foundational APIs used here. Related additions include rich-message composition, immediate AIRich rendering relay, A2UI and Gen4 menu helpers, albums, video grids, and supporting documentation.
+
+This README also incorporates compatible API examples associated with `crysnovax/baileys2`. Package-specific ban-checker APIs are intentionally not documented here. X4R1S3 remains the developer and maintainer of this fork, with its own branding, documentation, and distribution under X4R1S3 INNOVATIONS.
+
+**Reference keywords:** X4R1S3, X4R1S3 INNOVATIONS, X4R1S3 TECHNOLOGY, plogme, CODY, crysnovax, Baileys, WhatsApp, WhatsApp Web, WhatsApp chat, WhatsApp API, WhatsApp automation, WhatsApp protocol, rich messages, AIRich, A2UI, Gen4 menus, albums, video grids, Node.js, and TypeScript.
 
 ## Compatibility additions
 
@@ -497,30 +501,6 @@ const html = generateSlotMachineHtml({
 ```
 
 The generator does not by itself send HTML through WhatsApp. Applications should only use an HTML-capable message primitive when that primitive is available and authorized for their deployment.
-
-### Optional ban-status checker
-
-`checkStatusWA` is an explicit, caller-invoked diagnostic helper. It is never called during installation, socket creation, reconnection, or message sending. The endpoint is configurable, credentials are not embedded, and callers should review the endpoint's terms and privacy implications before sending a phone number.
-
-```javascript
-import { checkStatusWA } from '@x4r1s3/baileys'
-
-const result = await checkStatusWA('+447700900123', {
-  diagnostic: true
-})
-console.log(result.status) // active, banned, blocked, not_registered, rate_limited, or unknown
-```
-
-| Status value | Meaning |
-| --- | --- |
-| `active` | Number appears active on WhatsApp |
-| `banned` | Number appears banned |
-| `blocked` | Number appears blocked |
-| `not_registered` | Number is not registered on WhatsApp |
-| `rate_limited` | Check was rate limited |
-| `unknown` | Status could not be determined |
-
-This helper is not an anti-ban guarantee, does not bypass enforcement, and should not be used for bulk enumeration or unsolicited checking.
 
 ## Comparison references
 
