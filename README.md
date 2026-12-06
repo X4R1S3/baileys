@@ -446,7 +446,11 @@ This section describes what the package itself does and does not do with data. I
 
 This distribution is provided under the license declared in `package.json` and the accompanying license file. Review those terms before redistributing or combining this package with third-party code.
 
-**@x4r1s3/baileys is built and maintained by X4R1S3 under the X4R1S3 INNOVATIONS organization.** Contributions, bug reports, and carefully documented improvements are welcome through the project repository.
+**@x4r1s3/baileys is developed and maintained by X4R1S3 under the X4R1S3 INNOVATIONS organization.** Contributions, bug reports, and carefully documented improvements are welcome through the project repository.
+
+### Acknowledgement
+
+This fork is built within the [plogme](https://www.npmjs.com/package/plogme) source, whose author is **crysnovax**. We acknowledge the plogme source and crysnovax's authorship; development, maintenance, branding, and distribution of this fork remain the responsibility of X4R1S3 and X4R1S3 INNOVATIONS.
 
 ## Compatibility additions
 
