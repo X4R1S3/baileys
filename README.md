@@ -451,11 +451,9 @@ This distribution is provided under the license declared in `package.json` and t
 
 ### Acknowledgement
 
-This X4R1S3 distribution is a downstream fork and enhancement built within the [plogme](https://www.npmjs.com/package/plogme) source, authored by **crysnovax**. The plogme/CODY lineage supplies the underlying Baileys protocol structure and foundational APIs used here. Related additions include rich-message composition, immediate AIRich rendering relay, A2UI and Gen4 menu helpers, albums, video grids, and supporting documentation.
+This X4R1S3 distribution is a downstream fork and enhancement built within the [plogme](https://www.npmjs.com/package/plogme) source, authored by **crysnovax**. The plogme/CODY lineage supplies the underlying Baileys protocol structure and foundational APIs used here. X4R1S3 remains the developer and maintainer of this fork, with its own branding, documentation, and distribution under X4R1S3 INNOVATIONS.
 
-This README also incorporates compatible API examples associated with `crysnovax/baileys2`. Package-specific ban-checker APIs are intentionally not documented here. X4R1S3 remains the developer and maintainer of this fork, with its own branding, documentation, and distribution under X4R1S3 INNOVATIONS.
-
-**Reference keywords:** X4R1S3, X4R1S3 INNOVATIONS, X4R1S3 TECHNOLOGY, plogme, CODY, crysnovax, Baileys, WhatsApp, WhatsApp Web, WhatsApp chat, WhatsApp API, WhatsApp automation, WhatsApp protocol, rich messages, AIRich, A2UI, Gen4 menus, albums, video grids, Node.js, and TypeScript.
+**Reference keywords:** X4R1S3, X4R1S3 INNOVATIONS, X4R1S3 TECHNOLOGY, Baileys, WhatsApp, WhatsApp Web, WhatsApp chat, WhatsApp API, WhatsApp automation, WhatsApp protocol, rich messages, AIRich, A2UI, Gen4 menus, albums, video grids, Node.js, and TypeScript.
 
 ## Compatibility additions
 
