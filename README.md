@@ -43,6 +43,7 @@ The package is maintained by **X4R1S3** under the **X4R1S3 INNOVATIONS** organiz
 - [Disclaimer](#disclaimer)
 - [Privacy policy](#privacy-policy)
 - [License and maintenance](#license-and-maintenance)
+- [Acknowledgement](#acknowledgement)
 - [Compatibility additions](#compatibility-additions)
 - [Comparison references](#comparison-references)
 - [Additional functional compatibility helpers](#additional-functional-compatibility-helpers)
