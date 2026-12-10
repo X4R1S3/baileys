@@ -1320,6 +1320,72 @@ export interface GroupRootKeyRequestContent {
     keyId: string;
 }
 
+/** Serialize a payment reminder message; this does not execute a payment. */
+export interface PaymentReminderContent {
+    reminderId: string;
+    instanceId?: string;
+    description?: string;
+    frequency?: 0 | 1 | 2 | 3 | 4 | 'unknown' | 'weekly' | 'bi_weekly' | 'biweekly' | 'monthly' | 'quarterly';
+    status?: 0 | 1 | 2 | 3 | 4 | 5 | 'unknown' | 'active' | 'cancelled_by_creator' | 'stopped_by_receiver' | 'expired' | 'paid';
+    payeeVpa?: string;
+    payeeJid?: string;
+    payerJid?: string;
+    amount?: Record<string, unknown>;
+}
+
+export interface ScheduledCallCreationContent {
+    scheduledTimestampMs: number;
+    callType?: 0 | 1 | 2 | 'unknown' | 'voice' | 'video';
+    title?: string;
+}
+export interface NewsletterFollowerInviteContent {
+    newsletterJid: string;
+    newsletterName?: string;
+    jpegThumbnail?: Uint8Array;
+    caption?: string;
+    contextInfo?: Record<string, unknown>;
+    version?: 1 | 2;
+    v2?: boolean;
+}
+export interface SplitPaymentMoney {
+    value: number | bigint | string;
+    offset: number;
+    currencyCode: string;
+}
+export interface SplitPaymentParticipant {
+    jid: string;
+    amount: SplitPaymentMoney;
+    status?: 0 | 1 | 'PENDING' | 'PAID';
+}
+export interface SplitPaymentContent {
+    splitId: string;
+    totalAmount: SplitPaymentMoney;
+    description?: string;
+    requesterJid: string;
+    participants: SplitPaymentParticipant[];
+    createdAtMs?: number;
+    contextInfo?: Record<string, unknown>;
+}
+export interface SplitPaymentUpdateContent {
+    splitId: string;
+    participantJid: string;
+}
+
+/** Ask a chat to share its current location. */
+export interface RequestLocationContent {
+    requestLocation: true;
+    contextInfo?: Record<string, unknown>;
+}
+
+/** Request a live-location update or cancel an existing request. */
+export interface RequestLocationUpdateContent {
+    key: WAMessageKey & { remoteJid: string; id: string };
+    cancel?: boolean;
+    /** RequestLocationUpdateMessage.UpdateType: UNKNOWN (0) or CANCEL (1). */
+    updateType?: 0 | 1;
+    senderTimestampMs?: number | bigint;
+}
+
 /** Add one option to an existing poll using its original message key. */
 export type PollAddOptionContent = ({
     key: WAMessageKey;
@@ -1369,10 +1435,27 @@ export interface SendMessageContent extends Record<string, unknown> {
     groupRootKeyRequest?: GroupRootKeyRequestContent;
     /** Alias for groupRootKeyRequest. */
     groupRootKeyRequestMessage?: GroupRootKeyRequestContent;
+    /** Serialize a payment reminder; does not execute a payment. */
+    paymentReminder?: PaymentReminderContent;
+    /** Alias for paymentReminder. */
+    paymentReminderMessage?: PaymentReminderContent;
+    /** Ask the recipient to share their current location. */
+    requestLocation?: true;
+    /** Request a live-location update or cancel an existing request. */
+    requestLocationUpdate?: RequestLocationUpdateContent;
     /** Experimental additional option for an existing poll. */
     pollAddOption?: PollAddOptionContent;
     /** Alias for pollAddOption. */
     pollAddOptionMessage?: PollAddOptionContent;
+    scheduledCallCreation?: ScheduledCallCreationContent;
+    scheduledCallCreationMessage?: ScheduledCallCreationContent;
+    newsletterFollowerInvite?: NewsletterFollowerInviteContent;
+    newsletterFollowerInviteMessage?: NewsletterFollowerInviteContent;
+    newsletterFollowerInviteMessageV2?: NewsletterFollowerInviteContent;
+    splitPayment?: SplitPaymentContent;
+    splitPaymentMessage?: SplitPaymentContent;
+    splitPaymentUpdate?: SplitPaymentUpdateContent;
+    splitPaymentUpdateMessage?: SplitPaymentUpdateContent;
 }
 
 export type ScheduleMessageContent = Record<string, unknown> & {
@@ -1455,6 +1538,14 @@ export interface WASocket {
     sendInstantImage(jid: string, image: unknown, options?: { caption?: string; mimetype?: string; quoted?: unknown } & Record<string, unknown>): Promise<unknown>;
     /** Send native WhatsApp Instant Video media; availability is receiver-capability gated. */
     sendInstantVideo(jid: string, video: unknown, options?: { caption?: string; mimetype?: string; quoted?: unknown } & Record<string, unknown>): Promise<unknown>;
+    /** Send a native scheduled voice/video call message through the encrypted message pipeline. */
+    sendScheduledCall(jid: string, content: ScheduledCallCreationContent, options?: Record<string, unknown>): Promise<unknown>;
+    /** Send a newsletter follower invite; set version: 2 for the V2 schema field. */
+    sendNewsletterFollowerInvite(jid: string, content: NewsletterFollowerInviteContent, options?: Record<string, unknown>): Promise<unknown>;
+    /** Send a native split-payment request. */
+    sendSplitPayment(jid: string, content: SplitPaymentContent, options?: Record<string, unknown>): Promise<unknown>;
+    /** Send a split-payment participant update. */
+    updateSplitPayment(jid: string, content: SplitPaymentUpdateContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send an experimental VPC capability request. */
     sendVpcRequest(jid: string, content: VpcRequestMessageContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send experimental payment-details metadata; this does not initiate or settle a payment. */
@@ -1595,8 +1686,42 @@ export interface WASocket {
     sendMetaAI(text: string, options?: MetaAISendOptions): Promise<string>;
     /** Backward-compatible destination-first signature. */
     sendMetaAI(jid: string, text: string, options?: Omit<MetaAISendOptions, 'jid'>): Promise<string>;
+    /** Experimental private GraphQL operation; returns the raw business-pill response for a business JID. */
+    businessInteractionPills(bizJid: string): Promise<unknown>;
+    /** Fetch WhatsApp's business-pill payload and attach it unchanged under contextInfo.businessInteractionPills before sending. */
+    sendBusinessActionPills(
+        jid: string,
+        bizJid: string,
+        content: string | Record<string, unknown>,
+        options?: Record<string, unknown>
+    ): Promise<unknown>;
+    /**
+     * Experimental private Meta AI Imagine operation. Context fields and response data are undocumented
+     * and may vary by WhatsApp version, account, language, and region; the raw GraphQL data is returned.
+     */
+    genAiImagineSuggestions(context: unknown): Promise<unknown>;
+    /** Generate an image from a prompt. Options are passed through to Meta's private operation. */
+    genAiImagineGenerate(prompt: string, options?: Record<string, unknown>): Promise<unknown>;
+    /** Flash variant of image generation; operation-specific options and response remain opaque. */
+    genAiImagineGenerateFlash(prompt: string, options?: Record<string, unknown>): Promise<unknown>;
+    /** The persisted operation is named Streaming, but this client transport returns one JSON response, not an async stream. */
+    genAiImagineGenerateStreaming(prompt: string, options?: Record<string, unknown>): Promise<unknown>;
+    /** Generate from an existing Imagine image identifier. */
+    genAiImagineGenerateFromImage(imageId: string, prompt: string, options?: Record<string, unknown>): Promise<unknown>;
+    /** Regenerate from an existing Imagine image identifier. */
+    genAiImagineRegenerate(imageId: string, options?: Record<string, unknown>): Promise<unknown>;
+    /** Edit an existing Imagine image with a prompt. */
+    genAiImagineEdit(imageId: string, prompt: string, options?: Record<string, unknown>): Promise<unknown>;
+    /** Request Meta's Imagine media-download operation; this returns raw GraphQL data, not guaranteed image bytes. */
+    genAiImagineDownloadMedia(mediaId: string): Promise<unknown>;
+    /** Ask Meta's Imagine operation to send a generated-media identifier to a chat; inspect the raw result for acceptance. */
+    genAiImagineSendMediaToChat(chatJid: string, mediaId: string): Promise<unknown>;
+    /** Bulk variant of the Imagine send operation; availability and server-side limits are account-dependent. */
+    genAiImagineBulkSendMediaToChat(chatJids: string[], mediaId: string): Promise<unknown>;
     /** Resolve a WhatsApp Channel invite code or invite URL to channel metadata. */
     newsletterGetInviteInfo(inviteCodeOrUrl: string): Promise<Record<string, unknown> | null>;
+    /** Update a channel picture; hd preserves aspect ratio instead of applying the standard square crop. */
+    newsletterUpdatePicture(jid: string, content: unknown, dimensions?: { hd?: boolean; width?: number; height?: number }): Promise<unknown>;
     /** Read the channel's admin capabilities, including whether Channel Status publishing is enabled. */
     newsletterAdminCapabilities(jid: string): Promise<string[]>;
     /** Check whether the account has the channel capability required to publish Channel Status. */
@@ -1748,11 +1873,20 @@ export interface WASocket {
 
     // ---- GraphQL layer ----
     setAccessToken(token: string): Promise<void>;
-    setWamoAuth(token: string): Promise<void>;
+    /** Configure the separate WAMO GraphQL credentials; `host` is a hostname without the `https://` prefix. */
+    setWamoAuth(auth: { accessToken: string; credential: string; userId: string | number }, host?: string): void;
     acquireAccessToken(): Promise<unknown>;
     executeWWWGraphQL(query: string, variables?: Record<string, unknown>): Promise<unknown>;
     executeFacebookGraphQL(query: string, variables?: Record<string, unknown>): Promise<unknown>;
-    executeWamoGraphQL(query: string, variables?: Record<string, unknown>): Promise<unknown>;
+    executeWamoGraphQL(
+        docId: string | number,
+        variables?: Record<string, unknown>,
+        auth?: { accessToken: string; credential: string; userId: string | number },
+        dataPath?: string | null,
+        host?: string
+    ): Promise<unknown>;
+    /** Fetch an opaque server-described WAMO Bloks layout; its output is not known to be a chat widget payload. */
+    wamoBloksGetLayout(layoutId: string, context?: Record<string, unknown>): Promise<unknown>;
 
     [key: string]: unknown;
 }
