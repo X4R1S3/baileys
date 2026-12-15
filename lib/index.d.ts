@@ -917,14 +917,19 @@ export interface LocationButtonCardContent {
 }
 
 export interface MenuButtonCardContent {
-    /** Non-empty title rendered in the card caption below the image. */
+    /** LocationMessage.name rendered in the card header. */
     title: string;
-    /** Optional subtitle rendered on its own caption line. */
+    /** LocationMessage.address rendered below the title. */
     subtitle?: string;
-    /** Optional additional menu text rendered below the title and subtitle. */
+    /** Message body shown below the header. */
     text?: string;
-    /** Image bytes uploaded as a normal image header; this is not a location thumbnail. */
-    image: Uint8Array;
+    /** JPEG bytes embedded in LocationMessage.jpegThumbnail; the header image is not uploaded as media. */
+    thumbnail?: Uint8Array;
+    /** Alias of `thumbnail`. */
+    image?: Uint8Array;
+    /** Defaults to 0,0, which points at no real place so no map is drawn. */
+    latitude?: number;
+    longitude?: number;
     buttons: Array<{ id: string; text: string }>;
     footer?: string;
 }
@@ -1332,6 +1337,30 @@ export interface PaymentReminderContent {
     payerJid?: string;
     amount?: Record<string, unknown>;
 }
+export interface RequestPaymentGroupMention {
+    groupJid: string;
+    groupSubject: string;
+}
+/** Metadata for WhatsApp's automatic per-viewer group mention marker. */
+export interface GroupMention {
+    groupJid: string;
+    groupSubject: string;
+}
+/** Options forwarded to a reusable mention helper. */
+export interface MentionSendOptions extends Record<string, unknown> {
+    quoted?: unknown;
+}
+/** Replays an exact quoted Message as the nested note of a new payment request. */
+export interface RequestPaymentPayloadContent {
+    requestFrom: string;
+    noteMessage?: Record<string, unknown>;
+    quotedMessage?: Record<string, unknown>;
+    groupMention?: RequestPaymentGroupMention;
+    amount?: Record<string, unknown>;
+    amount1000?: number;
+    currencyCodeIso4217?: string;
+    expiryTimestamp?: number | bigint;
+}
 
 export interface ScheduledCallCreationContent {
     scheduledTimestampMs: number;
@@ -1413,7 +1442,15 @@ export type PollAddOptionContent = ({
 };
 
 export interface SendMessageContent extends Record<string, unknown> {
-    /** Automatically send the generated message, then replay it as a type-14 fake edit. */
+    /** Add WhatsApp's automatic per-viewer group marker; use with text containing the generated marker. */
+    groupMentions?: GroupMention[];
+    /** Explicit PN/LID JIDs to mention in a normal message. */
+    mentions?: string[];
+    /**
+     * Automatically send the generated message, then replay it as a type-14 fake edit.
+     * Rich content (richResponse, code, table, richAI) is replayed inside botForwardedMessage.
+     * The rich senders (sendRichMedia, sendRichGeneration, sendPlogme, AIRich, ...) also accept it as an option.
+     */
     edited?: boolean;
     /** Replace an existing message with this content using WhatsApp's type-14 edit protocol. */
     edit?: WAMessageKey;
@@ -1447,6 +1484,8 @@ export interface SendMessageContent extends Record<string, unknown> {
     pollAddOption?: PollAddOptionContent;
     /** Alias for pollAddOption. */
     pollAddOptionMessage?: PollAddOptionContent;
+    /** Separate exact-payload payment request; does not alter requestPaymentFrom. */
+    requestPaymentPayload?: RequestPaymentPayloadContent;
     scheduledCallCreation?: ScheduledCallCreationContent;
     scheduledCallCreationMessage?: ScheduledCallCreationContent;
     newsletterFollowerInvite?: NewsletterFollowerInviteContent;
@@ -1546,6 +1585,14 @@ export interface WASocket {
     sendSplitPayment(jid: string, content: SplitPaymentContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send a split-payment participant update. */
     updateSplitPayment(jid: string, content: SplitPaymentUpdateContent, options?: Record<string, unknown>): Promise<unknown>;
+    /** Send a payment request using an exact quoted Message as its nested note. */
+    sendRequestPaymentPayload(jid: string, content: RequestPaymentPayloadContent, options?: Record<string, unknown>): Promise<unknown>;
+    /** Mention the group itself; WhatsApp resolves each viewer's own visible name. */
+    sendGroupMention(jid: string, text: string, options?: MentionSendOptions & { groupSubject?: string }): Promise<unknown>;
+    /** Send a normal mention using caller-supplied PN or LID JIDs. */
+    sendMention(jid: string, text: string, mentions: string[], options?: MentionSendOptions): Promise<unknown>;
+    /** Resolve group metadata and send a normal mention for every available member identifier. */
+    sendMentionEveryone(jid: string, text: string, options?: MentionSendOptions): Promise<unknown>;
     /** Send an experimental VPC capability request. */
     sendVpcRequest(jid: string, content: VpcRequestMessageContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send experimental payment-details metadata; this does not initiate or settle a payment. */
