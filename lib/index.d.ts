@@ -2077,3 +2077,87 @@ export declare function createAstralenaV3VoipClient(config: AstralenaV3VoipConfi
 declare function makeWASocket(config: SocketConfig): WASocket;
 export { makeWASocket };
 export default makeWASocket;
+
+
+/** X4R1S3 Meta A2UI protocol constants and component catalog. */
+export declare const META_A2UI_FORMAT: string;
+export declare const META_A2UI_CATALOG_BASE: string;
+export declare const META_A2UI_DEFAULT_CATALOG: number;
+export declare const META_A2UI_BOT_NAME: string;
+export declare const META_A2UI_BOT_JID: string;
+export declare const META_A2UI_COMPONENT_CATALOGS: Readonly<Record<string, number>>;
+export declare const META_A2UI_COMPONENTS: readonly string[];
+export declare const A2UI_BASIC_COMPONENTS: readonly string[];
+export declare const A2UI_BASIC_EXTRA_COMPONENTS: readonly string[];
+export declare function buildMetaA2UICatalogId(version?: number): string;
+export declare function metaA2UIPath(path: unknown): Record<string, unknown>;
+export declare function metaA2UICall(name: string, args?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIFormatString(value: unknown, args?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIFormatNumber(value: unknown, args?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIFormatCurrency(value: unknown, currency: string, args?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIPluralize(value: unknown, one: unknown, other: unknown): Record<string, unknown>;
+export declare function metaA2UICalc(expression: unknown): Record<string, unknown>;
+export declare function metaA2UIAnd(...values: unknown[]): Record<string, unknown>;
+export declare function metaA2UIOr(...values: unknown[]): Record<string, unknown>;
+export declare function metaA2UINot(value: unknown): Record<string, unknown>;
+export declare function metaA2UIFormatDate(value: unknown, format: unknown, args?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIOpenUrl(url: unknown): Record<string, unknown>;
+export declare function metaA2UIRequired(value: unknown): Record<string, unknown>;
+export declare function metaA2UIRegex(value: unknown, pattern: unknown): Record<string, unknown>;
+export declare function metaA2UILength(value: unknown, constraints?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UINumeric(value: unknown, constraints?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIEmail(value: unknown): Record<string, unknown>;
+export declare function metaA2UICheck(condition: unknown, message?: unknown, extra?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIChecks(...rules: unknown[]): unknown[];
+export declare function metaA2UIComponent(component: string, props?: Record<string, unknown>, options?: Record<string, unknown>): Record<string, unknown>;
+export declare function metaA2UIActionEvent(name: string, context?: Record<string, unknown>, userMessage?: string): Record<string, unknown>;
+export declare function metaA2UIUpdateDataModel(surfaceId: string, path: string, value: unknown): Record<string, unknown>;
+export declare function metaA2UIUpdateComponents(surfaceId: string, components: unknown[]): Record<string, unknown>;
+export declare function metaA2UIDeleteSurface(surfaceId: string): Record<string, unknown>;
+export declare function normalizeMetaA2UISurface(input?: Record<string, unknown>, index?: number): Record<string, unknown>;
+export declare function createMetaA2UISections(input: unknown): Record<string, unknown>[];
+export declare function prepareMetaA2UIMessage(content?: unknown, options?: Record<string, unknown>): Record<string, unknown>;
+export declare const buildMetaA2UIMessage: typeof prepareMetaA2UIMessage;
+
+export interface MetaA2UISectionOptions {
+    catalog?: number;
+    palette?: string;
+    model?: Record<string, unknown>;
+    fallbackText?: string;
+    surfaceId?: string;
+    [key: string]: unknown;
+}
+export declare class MetaA2UI {
+    constructor(clientOrOptions?: { relayMessage?: Function; [key: string]: unknown }, options?: Record<string, unknown>);
+    raw(section: Record<string, unknown>): this;
+    section(name: string | Record<string, unknown>, content?: unknown, options?: MetaA2UISectionOptions): this;
+    component(name: string, props?: Record<string, unknown>, options?: MetaA2UISectionOptions): this;
+    text(text: string, options?: MetaA2UISectionOptions & Record<string, unknown>): this;
+    image(url: string, options?: MetaA2UISectionOptions & Record<string, unknown>): this;
+    toSections(): Record<string, unknown>[];
+    build(options?: Record<string, unknown>): Record<string, unknown>;
+    send(jid: string, options?: Record<string, unknown>): Promise<{ key: WAMessageKey; message: unknown }>;
+}
+
+export interface CodyV2VoipConfig {
+    sock: WASocket;
+    client?: VoipClient;
+    autoAnswer?: boolean;
+    answerVideo?: boolean;
+    answerOptions?: VoipCallOptions;
+}
+export declare class CodyV2VoipClient {
+    constructor(config: CodyV2VoipConfig);
+    readonly client: VoipClient;
+    readonly activeCalls: ActiveCall[];
+    connect(): Promise<this>;
+    disconnect(): Promise<void>;
+    disconnectListeners(): void;
+    answerIncomingCall(callId: string, options?: VoipCallOptions): Promise<ActiveCall>;
+    rejectIncomingCall(callId: string): void;
+    on(event: string, listener: (...args: any[]) => void): this;
+    once(event: string, listener: (...args: any[]) => void): this;
+    off(event: string, listener: (...args: any[]) => void): this;
+}
+export declare function createCodyV2VoipClient(config: CodyV2VoipConfig): CodyV2VoipClient;
+export declare function codyV2Boolean(value: unknown, fallback?: boolean): boolean;
