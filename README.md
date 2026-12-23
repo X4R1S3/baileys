@@ -376,6 +376,7 @@ This package is built and maintained by **X4R1S3**. X4R1S3 is a developer popula
 | Tech stack | JavaScript, HTML, TypeScript, Node.js, GitHub, Baileys, APIs, key-value stores |
 | Project types | Application development, websites, WhatsApp bots, Telegram bots, API endpoints, games |
 [![Developer X4R1S3 | x4r1s3@gmail.com](https://img.shields.io/badge/Developer-X4R1S3%20%7C%20x4r1s3%40gmail.com-B88CFF?style=for-the-badge&labelColor=07111F)](mailto:x4r1s3@gmail.com)
+[![Portfolio](https://img.shields.io/badge/Portfolio-Visit-00FFF0?style=for-the-badge&labelColor=07111F)](https://x4r1s3-system.pxxlspace.cv/)
 
 The developer's work is driven by a commitment to learning, experimentation, clear documentation, and useful software that developers can understand and extend. This package reflects that commitment through its readable source, public declarations, practical examples, and emphasis on responsible automation.
 
