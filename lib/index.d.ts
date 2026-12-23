@@ -1060,16 +1060,16 @@ export interface MetaCompositedOptions {
 export declare function editMetaMessage(sock: WASocket, jid: string, key: WAMessageKey, content: Record<string, unknown>, sendOptions?: Record<string, unknown>, streamContext?: Record<string, unknown>): Promise<unknown>;
 export declare function sendMetaComposited(sock: WASocket, jid: string, content: Record<string, unknown>, options?: MetaCompositedOptions): Promise<unknown>;
 
-export type PlogmeSimpleTable = unknown[][];
-export interface PlogmeRichTable {
+export type X4R1S3SimpleTable = unknown[][];
+export interface X4R1S3RichTable {
     title?: string;
     headers: unknown[];
     rows: unknown[][];
     headerText?: string;
     footer?: string;
 }
-export type PlogmeTableInput = PlogmeSimpleTable | PlogmeRichTable;
-export interface PlogmeCalendarWidgetAction {
+export type X4R1S3TableInput = X4R1S3SimpleTable | X4R1S3RichTable;
+export interface X4R1S3CalendarWidgetAction {
     label: string;
     state?: string;
     kind?: string;
@@ -1078,13 +1078,13 @@ export interface PlogmeCalendarWidgetAction {
     tool_call_id?: string;
     toast?: string | { label?: string };
 }
-export interface PlogmeCalendarWidget {
+export interface X4R1S3CalendarWidget {
     title?: string;
     /** Pass-through GenAI calendar event-list section objects; the exact event schema is not yet documented. */
     sections?: Array<Record<string, unknown>>;
-    actions?: PlogmeCalendarWidgetAction[];
+    actions?: X4R1S3CalendarWidgetAction[];
 }
-export interface PlogmeEmbeddedScreenTab {
+export interface X4R1S3EmbeddedScreenTab {
     id?: string;
     tab_header?: string;
     title?: string;
@@ -1093,11 +1093,11 @@ export interface PlogmeEmbeddedScreenTab {
     media?: RichMediaItem | string | Array<RichMediaItem | string>;
     step_entries?: unknown[];
 }
-export interface PlogmeEmbeddedScreen extends Record<string, unknown> {
+export interface X4R1S3EmbeddedScreen extends Record<string, unknown> {
     title?: string;
     /** Pass a complete embedded-screen content array, or use tabs for a FOAIDNixelButtonSheets wrapper. */
     content?: Array<Record<string, unknown>>;
-    tabs?: PlogmeEmbeddedScreenTab[];
+    tabs?: X4R1S3EmbeddedScreenTab[];
 }
 export interface RichMediaItem extends Record<string, unknown> {
     type?: 'image' | 'photo' | 'video' | string;
@@ -1133,15 +1133,15 @@ export interface RichMediaMessageContent extends Record<string, unknown> {
     trustedSources?: string[];
     verificationMetadata?: Record<string, unknown>;
 }
-export type PlogmeReminderAction = 'NOTIFY' | 'CREATE' | 'DELETE' | 'UPDATE' | 1 | 2 | 3 | 4;
-export type PlogmeReminderFrequency = 'ONCE' | 'DAILY' | 'WEEKLY' | 'BIWEEKLY' | 'MONTHLY' | 1 | 2 | 3 | 4 | 5;
-export interface PlogmeReminderMetadata {
+export type X4R1S3ReminderAction = 'NOTIFY' | 'CREATE' | 'DELETE' | 'UPDATE' | 1 | 2 | 3 | 4;
+export type X4R1S3ReminderFrequency = 'ONCE' | 'DAILY' | 'WEEKLY' | 'BIWEEKLY' | 'MONTHLY' | 1 | 2 | 3 | 4 | 5;
+export interface X4R1S3ReminderMetadata {
     requestMessageKey?: Record<string, unknown>;
-    action?: PlogmeReminderAction;
+    action?: X4R1S3ReminderAction;
     name?: string;
     /** Raw non-negative protobuf uint64; timestamp units are not inferred by this library. */
     nextTriggerTimestamp?: number | string;
-    frequency?: PlogmeReminderFrequency;
+    frequency?: X4R1S3ReminderFrequency;
 }
 export type RichAIImageURL = string | {
     imagePreviewUrl?: string;
@@ -1177,19 +1177,19 @@ export interface RichAIResponseContent extends Record<string, unknown> {
     map?: { centerLatitude: number; centerLongitude: number; latitudeDelta?: number; longitudeDelta?: number; annotations?: Array<Record<string, unknown>>; showInfoList?: boolean; text?: string };
     contentItems?: { items?: Array<Record<string, unknown>>; itemsMetadata?: Array<Record<string, unknown>>; contentType?: number | string } | Array<Record<string, unknown>>;
 }
-export interface PlogmeMessageContent extends Record<string, unknown> {
+export interface X4R1S3MessageContent extends Record<string, unknown> {
     /** Exclusive A2UI mode routed to sendA2UIMessage; do not combine with AIRich sections. */
     a2ui?: A2UIMessageContent;
-    table?: PlogmeTableInput;
-    richTable?: PlogmeRichTable;
-    tables?: PlogmeTableInput[];
+    table?: X4R1S3TableInput;
+    richTable?: X4R1S3RichTable;
+    tables?: X4R1S3TableInput[];
     /** Experimental calendar-event-list widget, composable with other AIRich sections. */
-    calendarWidget?: PlogmeCalendarWidget;
+    calendarWidget?: X4R1S3CalendarWidget;
     /** Add one or more embedded screens alongside ordinary AIRich sections. */
-    embeddedScreen?: PlogmeEmbeddedScreen;
-    embeddedScreens?: PlogmeEmbeddedScreen[];
+    embeddedScreen?: X4R1S3EmbeddedScreen;
+    embeddedScreens?: X4R1S3EmbeddedScreen[];
     /** Experimental BotReminderMetadata attached to the AIRich bot envelope. */
-    reminderMetadata?: PlogmeReminderMetadata;
+    reminderMetadata?: X4R1S3ReminderMetadata;
     /** Compose one or more colored GenAI label primitives into the same unified AIRich response as other sections. */
     richLabel?: {
         text?: string;
@@ -1217,7 +1217,7 @@ export interface PlogmeMessageContent extends Record<string, unknown> {
     /** Legacy alias; object form is rendered as real prompt metadata, while true is ignored rather than shown as a sentinel. */
     suggested?: boolean | BotPromptSuggestionsContent | BotPromptSuggestionsContent[];
 }
-export interface SendPlogmeContent extends PlogmeMessageContent {
+export interface SendX4R1S3Content extends X4R1S3MessageContent {
     /** RichAI blocks use sendRichAIResponse's submessage composer and preserve this order. */
     sections?: Array<RichAIResponseSection | Record<string, unknown>>;
     list?: { title?: string; items?: unknown[]; headerText?: string; footer?: string };
@@ -1249,7 +1249,7 @@ export declare class Button {
     toCard(): Promise<Record<string, unknown>>;
     send(jid: string, options?: Record<string, unknown>): Promise<unknown>;
 }
-export interface UnifiedThemedMessageContent extends PlogmeMessageContent {
+export interface UnifiedThemedMessageContent extends X4R1S3MessageContent {
     /** Title displayed at the top of the themed unified-response card. */
     title?: string;
     /** Optional secondary line displayed below the title. */
@@ -1449,7 +1449,7 @@ export interface SendMessageContent extends Record<string, unknown> {
     /**
      * Automatically send the generated message, then replay it as a type-14 fake edit.
      * Rich content (richResponse, code, table, richAI) is replayed inside botForwardedMessage.
-     * The rich senders (sendRichMedia, sendRichGeneration, sendPlogme, AIRich, ...) also accept it as an option.
+     * The rich senders (sendRichMedia, sendRichGeneration, sendX4R1S3, AIRich, ...) also accept it as an option.
      */
     edited?: boolean;
     /** Replace an existing message with this content using WhatsApp's type-14 edit protocol. */
@@ -1639,7 +1639,7 @@ export interface WASocket {
     relayMessage(jid: string, message: Record<string, unknown>, options?: RelayMessageOptions): Promise<unknown>;
     /** Send an experimental Meta AI-style rich menu with image, card buttons, and an optional URL footer. */
     richMenu(jid: string, content?: RichMenuContent, options?: Record<string, unknown>): Promise<unknown>;
-    /** vanSnowi-compatible image poll helper; images are matched by value index. */
+    /** X4R1S3 image-poll helper; images are matched by value index. */
     pollImage(jid: string, poll: { name?: string; values: Array<string | { name: string; image?: unknown }> }, options?: { images?: unknown[]; [key: string]: unknown }): Promise<unknown>;
 
     /** Send a provider-neutral AIRich social/entity result card. */
@@ -1716,17 +1716,17 @@ export interface WASocket {
     sendBotToolResult(jid: string, content?: { text?: string; toolCallId?: string; resolutionData?: unknown; resolutionDataSerialized?: string; botJid?: string }, options?: Record<string, unknown>): Promise<unknown>;
     /** Send one rich AI response containing one or more ordered table, list, code-block, or LaTeX sections. */
     sendRichAIResponse(jid: string, content: RichAIResponseContent, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
-    /** Send RichAI blocks plus the newer unified PLOGME/AIRich fields in one generated rich-response envelope. */
-    sendPlogme(jid: string, content?: SendPlogmeContent, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
+    /** Send RichAI blocks plus the newer unified X4R1S3/AIRich fields in one generated rich-response envelope. */
+    sendX4R1S3(jid: string, content?: SendX4R1S3Content, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
     /** Send one tolerant AIRich response, including simple or rich-preview tables in caller order. */
-    sendPlogmeMessage(jid: string, content?: PlogmeMessageContent, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
+    sendX4R1S3Message(jid: string, content?: X4R1S3MessageContent, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
     /** Send a tabbed AIRich mini-app with native image/video media and optional HTML sections. */
     sendRichMediaMessage(jid: string, content?: RichMediaMessageContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send a non-menu themed title/text card, optionally combined with supported AIRich media sections in one unified response. */
     sendUnifiedThemedMessage(jid: string, content?: UnifiedThemedMessageContent, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
     /** Send a table as an inline GenATableUXPrimitive instead of a legacy table preview card. */
     sendUnifiedTable(jid: string, title: string, headers: unknown[], rows: unknown[][], quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
-    /** Send rich media using both native Plogme primitives and the additive New compatibility-compatible shape. */
+    /** Send rich media using both native X4R1S3 primitives and the additive New compatibility-compatible shape. */
     sendNewRichMedia(jid: string, content?: Record<string, unknown>, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
     /** Send a native group status with optional private named-audience metadata. */
     sendGroupStatus(jid: string, content: Record<string, unknown>, options?: { private?: { name?: string; emoji?: string }; [key: string]: unknown }): Promise<unknown>;
@@ -2138,26 +2138,3 @@ export declare class MetaA2UI {
     build(options?: Record<string, unknown>): Record<string, unknown>;
     send(jid: string, options?: Record<string, unknown>): Promise<{ key: WAMessageKey; message: unknown }>;
 }
-
-export interface CodyV2VoipConfig {
-    sock: WASocket;
-    client?: VoipClient;
-    autoAnswer?: boolean;
-    answerVideo?: boolean;
-    answerOptions?: VoipCallOptions;
-}
-export declare class CodyV2VoipClient {
-    constructor(config: CodyV2VoipConfig);
-    readonly client: VoipClient;
-    readonly activeCalls: ActiveCall[];
-    connect(): Promise<this>;
-    disconnect(): Promise<void>;
-    disconnectListeners(): void;
-    answerIncomingCall(callId: string, options?: VoipCallOptions): Promise<ActiveCall>;
-    rejectIncomingCall(callId: string): void;
-    on(event: string, listener: (...args: any[]) => void): this;
-    once(event: string, listener: (...args: any[]) => void): this;
-    off(event: string, listener: (...args: any[]) => void): this;
-}
-export declare function createCodyV2VoipClient(config: CodyV2VoipConfig): CodyV2VoipClient;
-export declare function codyV2Boolean(value: unknown, fallback?: boolean): boolean;

@@ -43,7 +43,6 @@ The package is maintained by **X4R1S3** under the **X4R1S3 INNOVATIONS** organiz
 - [Disclaimer](#disclaimer)
 - [Privacy policy](#privacy-policy)
 - [License and maintenance](#license-and-maintenance)
-- [Acknowledgement](#acknowledgement)
 - [Compatibility additions](#compatibility-additions)
 - [Comparison references](#comparison-references)
 - [Additional functional compatibility helpers](#additional-functional-compatibility-helpers)
@@ -448,12 +447,6 @@ This section describes what the package itself does and does not do with data. I
 This distribution is provided under the license declared in `package.json` and the accompanying license file. Review those terms before redistributing or combining this package with third-party code.
 
 **@x4r1s3/baileys is developed and maintained by X4R1S3 under the X4R1S3 INNOVATIONS organization.** Contributions, bug reports, and carefully documented improvements are welcome through the project repository.
-
-### Acknowledgement
-
-This X4R1S3 distribution is a downstream fork and enhancement built within the [plogme](https://www.npmjs.com/package/plogme) source, authored by **crysnovax**. The plogme/CODY lineage supplies the underlying Baileys protocol structure and foundational APIs used here. X4R1S3 remains the developer and maintainer of this fork, with its own branding, documentation, and distribution under X4R1S3 INNOVATIONS.
-
-**Reference keywords:** X4R1S3, X4R1S3 INNOVATIONS, X4R1S3 TECHNOLOGY, Baileys, WhatsApp, WhatsApp Web, WhatsApp chat, WhatsApp API, WhatsApp automation, WhatsApp protocol, rich messages, AIRich, A2UI, Gen4 menus, albums, video grids, Node.js, and TypeScript.
 
 ## Compatibility additions
 

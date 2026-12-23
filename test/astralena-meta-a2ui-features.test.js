@@ -8,7 +8,7 @@ import {
   metaA2UIComponent,
   prepareMetaA2UIMessage,
 } from '../lib/index.js';
-import { CodyV2VoipClient, codyV2Boolean } from '../lib/Call/cody-v2.mjs';
+import { AstralenaV3VoipClient, astralenaV3Boolean } from '../lib/Call/astralena-v3.mjs';
 
 test('X4R1S3 Meta A2UI helpers build a validated rich response', () => {
   assert.equal(META_A2UI_DEFAULT_CATALOG, 5);
@@ -44,8 +44,8 @@ test('MetaA2UI builder sends through an existing relay client', async () => {
   assert.equal(relayed[0].jid, '456@s.whatsapp.net');
 });
 
-test('Cody V2 compatibility wrapper validates config and boolean parsing', () => {
-  assert.equal(codyV2Boolean('yes'), true);
-  assert.equal(codyV2Boolean('off', true), false);
-  assert.throws(() => new CodyV2VoipClient({}), /existing CODY socket/i);
+test('Astralena V3 wrapper validates config and boolean parsing', () => {
+  assert.equal(astralenaV3Boolean('yes'), true);
+  assert.equal(astralenaV3Boolean('off', true), false);
+  assert.throws(() => new AstralenaV3VoipClient({}), /existing Astralena socket/i);
 });
