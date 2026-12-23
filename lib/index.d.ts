@@ -1639,6 +1639,9 @@ export interface WASocket {
     relayMessage(jid: string, message: Record<string, unknown>, options?: RelayMessageOptions): Promise<unknown>;
     /** Send an experimental Meta AI-style rich menu with image, card buttons, and an optional URL footer. */
     richMenu(jid: string, content?: RichMenuContent, options?: Record<string, unknown>): Promise<unknown>;
+    /** vanSnowi-compatible image poll helper; images are matched by value index. */
+    pollImage(jid: string, poll: { name?: string; values: Array<string | { name: string; image?: unknown }> }, options?: { images?: unknown[]; [key: string]: unknown }): Promise<unknown>;
+
     /** Send a provider-neutral AIRich social/entity result card. */
     sendSocialEntity(jid: string, content?: SocialEntityContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send a protocol-backed AIRich map with optional numbered annotations. */
