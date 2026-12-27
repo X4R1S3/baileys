@@ -35,6 +35,7 @@ The package is maintained by **X4R1S3** under the **X4R1S3 INNOVATIONS** organiz
 - [Status, grids, tables, and flows](#status-grids-tables-and-flows)
 - [Authentication and deployment guidance](#authentication-and-deployment-guidance)
 - [Development workflow](#development-workflow)
+- [Group member labels and Admin badge](#group-member-labels-and-admin-badge)
 - [Recent compatibility updates](#recent-compatibility-updates)
 - [About X4R1S3](#about-X4R1S3)
 - [Community and contact](#community-and-contact)
@@ -380,6 +381,18 @@ This package is built and maintained by **X4R1S3**. X4R1S3 is a developer popula
 [![Portfolio](https://img.shields.io/badge/Portfolio-Visit-00FFF0?style=for-the-badge&labelColor=07111F)](https://x4r1s3-system.pxxlspace.cv/)
 
 The developer's work is driven by a commitment to learning, experimentation, clear documentation, and useful software that developers can understand and extend. This package reflects that commitment through its readable source, public declarations, practical examples, and emphasis on responsible automation.
+
+## Group member labels and Admin badge
+
+Set the connected account's group member label and optionally display WhatsApp's native **Admin** badge beside the sender:
+
+```javascript
+await sock.updateMemberLabel(groupJid, '', {
+  showAdminBadge: true
+})
+```
+
+The helper sends protocol message type `30` with `memberLabel.labelTimestamp` and `memberLabel.showAdminBadge`. Labels are limited to WhatsApp's 30-character member-label limit.
 
 ## Package layout
 

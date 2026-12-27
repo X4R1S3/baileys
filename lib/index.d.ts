@@ -1633,8 +1633,8 @@ export interface WASocket {
     updateProfileStatus(status: string): Promise<void>;
     /** Update the connected account's profile name. */
     updateProfileName(name: string): Promise<void>;
-    /** Set or clear the connected account's own custom label in a group. */
-    updateMemberLabel(groupJid: string, memberLabel: string): Promise<unknown>;
+    /** Set or clear the connected account's group label and optionally display the Admin badge. */
+    updateMemberLabel(groupJid: string, memberLabel?: string, options?: { showAdminBadge?: boolean }): Promise<unknown>;
     /** Relay a prepared message with optional recipient/device-scoping compatibility controls. */
     relayMessage(jid: string, message: Record<string, unknown>, options?: RelayMessageOptions): Promise<unknown>;
     /** Send an experimental Meta AI-style rich menu with image, card buttons, and an optional URL footer. */
