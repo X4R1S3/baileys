@@ -1635,6 +1635,7 @@ export interface WASocket {
     updateProfileName(name: string): Promise<void>;
     /** Set or clear the connected account's group label and optionally display the Admin badge. */
     updateMemberLabel(groupJid: string, memberLabel?: string, options?: { showAdminBadge?: boolean }): Promise<unknown>;
+    sendRichQuiz(jid: string, content?: Record<string, unknown>, quoted?: unknown, options?: Record<string, unknown>): Promise<unknown>;
     /** Relay a prepared message with optional recipient/device-scoping compatibility controls. */
     relayMessage(jid: string, message: Record<string, unknown>, options?: RelayMessageOptions): Promise<unknown>;
     /** Send an experimental Meta AI-style rich menu with image, card buttons, and an optional URL footer. */

@@ -392,7 +392,18 @@ await sock.updateMemberLabel(groupJid, '', {
 })
 ```
 
-The helper sends protocol message type `30` with `memberLabel.labelTimestamp` and `memberLabel.showAdminBadge`. Labels are limited to WhatsApp's 30-character member-label limit.
+The helper sends protocol message type `30`
+Receivers also get a `group.member-tag.update` event with `{ groupId, label, showAdminBadge, participant, participantAlt, messageTimestamp }`. An empty `label` means the member removed their tag; `showAdminBadge` is present when the sender set the Admin badge (it may be set together with an empty label, exactly as in the example above).
+
+### Astralena / X4R1S3 additions
+
+- **Rich quiz** — `prepareRichQuizMessage({ title, subject, questions })` and `sock.sendRichQuiz(jid, content, quoted?, options?)`.
+- **Rich link previews** — `prepareLinkPreviewImage(buffer)` normalizes preview images (JPEG + thumbnail), and `prepareRichPreviewContent(content, { sock, upload, logger })` builds full preview payloads. `sock.sendMessage(jid, { richPreview: true, text: url, previewTitle, previewDescription, previewImage })` uses them automatically.
+- **Contact birthdays** — `normalizeContactBirthday(value)` and `buildContactBirthdayAction(birthday, contact)`.
+- **Opt-in media annotation** — `med({ med: true, id })` / `sock.sendMessage(jid, { image }, { med: true, id: 'default' })`. Strictly opt-in, disabled by default; `id: 'default'` resolves from `NEWSLETTER_ID` / `X4R1S3_NEWSLETTER_ID`.
+- **Reliability utilities** — `makeLockManager()`, `httpFetch()` with redirect/proxy guards, `headersForRedirect` / `toHeaderRecord`, `validateUsername` / `normalizeUsername` / `isUsernameKey`, `deviceCacheKey` / `matchesDeviceRoster`, media-poll builders (`buildMediaPollMessages`, `buildMediaPollRefreshMessage`, `getMediaPollOptionHash`), group-status helpers, group-history toggle helpers, proto-wire helpers, and message-secret crypto (`nodeMessageSecretCrypto` / `messageSecretCrypto`).
+
+ with `memberLabel.labelTimestamp` and `memberLabel.showAdminBadge`. Labels are limited to WhatsApp's 30-character member-label limit.
 
 ## Package layout
 
