@@ -102,3 +102,12 @@ test('proto-wire varint and fields round-trip', () => {
   assert.deepEqual([...fields[2].value], [1, 2]);
   assert.ok(encodeVarint(0).length === 1);
 });
+
+test('pollImage is assigned after socket creation (ordering regression guard)', async () => {
+  const fs = await import('node:fs');
+  const src = fs.readFileSync(new URL('../lib/Socket/messages-send.js', import.meta.url), 'utf8');
+  const assignIdx = src.indexOf('socket = {');
+  const pollIdx = src.indexOf('socket.pollImage =');
+  assert.ok(assignIdx > 0, 'socket assignment not found');
+  assert.ok(pollIdx > assignIdx, 'socket.pollImage must be assigned AFTER `socket = { ... }` or makeWASocket() throws on undefined');
+});
