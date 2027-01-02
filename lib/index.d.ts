@@ -1658,6 +1658,9 @@ export interface WASocket {
     /** Send the primary Instagram profile result using the universal social/entity format. */
     sendInstagramProfile(jid: string, content: SocialEntityContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send arbitrary A2UI/interactive payloads with immediate relay/edit rendering. */
+    sendMetaA2UI(jid: string, content?: Record<string, unknown>, options?: Record<string, unknown>): Promise<unknown>;
+    /** Set or update a contact's birthday in the app-state contact record. */
+    setContactBirthday(jid: string, birthday: string, contact?: Record<string, unknown>): Promise<void>;
     sendA2UIMessage(jid: string, content?: A2UIMessageContent, options?: Record<string, unknown>): Promise<unknown>;
     /** Send the large A2UI card/menu with an image header, command table, URL buttons, and native-flow selector. */
     sendA2UICommandMenu(jid: string, content?: A2UICommandMenuContent, options?: Record<string, unknown>): Promise<unknown>;

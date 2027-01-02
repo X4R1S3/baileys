@@ -10,7 +10,7 @@ The intelligent interactive and productivity layer for WhatsApp protocols.
 
 <a href="https://github.com/X4R1S3/ASTRALENA/blob/main/assets/rolling-circle.svg"><img src="./assets/rolling-circle.svg" width="110" alt="ASTRALENA rolling circle by X4R1S3" /></a>
 
-[![Version](https://img.shields.io/badge/version-1.0.7-00FFF0?style=for-the-badge&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
+[![Version](https://img.shields.io/badge/version-1.0.8-00FFF0?style=for-the-badge&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D20-7CFFB2?style=for-the-badge&logo=node.js&logoColor=white&labelColor=07111F)](https://nodejs.org/)
 [![Powered by X4R1S3 INNOVATIONS](https://img.shields.io/badge/powered%20by-X4R1S3%20INNOVATIONS-25D366?style=for-the-badge&logo=whatsapp&logoColor=white&labelColor=07111F)](https://www.npmjs.com/package/@x4r1s3/baileys)
 [![License](https://img.shields.io/badge/license-MIT-B88CFF?style=for-the-badge&labelColor=07111F)](#license-and-maintenance)
@@ -55,7 +55,7 @@ The package is maintained by **X4R1S3** under the **X4R1S3 INNOVATIONS** organiz
 | Property | Value |
 | --- | --- |
 | Package | `@x4r1s3/baileys` |
-| Version | `1.0.7` |
+| Version | `1.0.8` |
 | Runtime | Node.js 20 or newer |
 | Module format | ESM, with CommonJS compatibility where supported |
 | Type declarations | Included at `lib/index.d.ts` |
@@ -70,7 +70,7 @@ The package is maintained by **X4R1S3** under the **X4R1S3 INNOVATIONS** organiz
 | Method | Command | Notes |
 | --- | --- | --- |
 | From npm | `npm install @x4r1s3/baileys` | Standard install when published under your organization |
-| From local archive | `npm install ./X4R1S3-baileys-1.0.7.tgz` | Place the `.tgz` beside your application |
+| From local archive | `npm install ./X4R1S3-baileys-1.0.8.tgz` | Place the `.tgz` beside your application |
 | Source audit (no scripts) | `npm install --ignore-scripts` | Skips install hooks for local review |
 
 Both npm and archive installs use the same import name:
@@ -364,9 +364,17 @@ Before submitting changes, validate ESM syntax, CommonJS compatibility where app
 
 | Update | Detail |
 | --- | --- |
+| **v1.0.8 — Status reactions (pairwise fanout)** | `relayMessage` now delivers `status@broadcast` reactions (`reactionMessage` / `encReactionMessage`) pairwise to the status author's devices and your own companion devices with LID resolution, accompanied by an empty `skmsg` marker element instead of group sender-key encryption. `Utils/messages.js` also normalizes group/status reaction keys (`remoteJid` fallback and bare `participant` JID). |
+| **v1.0.8 — Status & group-status rich previews** | Added `statusLinkPreviewMetadata` styling (`AUTO`, `COMPACT`, `FULL`, `IMMERSIVE`, default `FULL`, opt-out with `false`) and `richPreview: true` support on personal status (`status@broadcast`), group status (`groupStatus: true`), and newsletter status messages. Also populates `canonicalUrl` on generated link previews. |
+| **v1.0.8 — Instant media fix** | Implemented `sendInstantMedia` for `sock.sendInstantImage` and `sock.sendInstantVideo` in direct chats and groups, with `instant_image` / `instant_video` media types. |
+| **v1.0.8 — Wallpaper & theme helpers wired** | Attached `setGroupWallpaper`, `resetGroupWallpaper`, `setGroupColorScheme`, `setDirectChatWallpaper`, `resetDirectChatWallpaper`, and `setDirectChatColorScheme` directly to the socket, and tagged `CHAT_THEME_SETTING` protocol messages with `mediatype: 'chat_theme'`. |
+| **v1.0.8 — Socket helpers & protocol updates** | Added `sock.sendMetaA2UI`, `sock.sendStatusTemplate`, `sock.setContactBirthday`, `edit: '7'` on empty reaction removal (`react.text === ''`), primary-device guard + `initiatedByMe: true` on `updateRestrictedChat`, and `vpcRequest` / `paymentDetails` message builders in `Utils/messages.js`. |
+| **v1.0.8 — Extended Flow response decoding** | `parseNativeFlowResponse` now decodes `wa_flow_response_params`, `response_message`, `screens`, `formData`, `flowTokenPayload`, `flowName`, `flowTitle`, and `flowCreationSource`. `parseWhatsAppFeedbackResponse` reads `formData` first with fallback to `data`. |
 | Album association fix | Album child messages use association type `1`, the compatible child-association wire value, rather than treating the `MEDIA_ALBUM` message category as the association value |
 | View-once preserved | Explicit view-once implementations remain unchanged |
 | `mediaSpoilerMode` | New opt-in path for a view-once envelope or native spoiler flag, without altering existing defaults |
+
+*Maintained by **X4R1S3 INNOVATIONS** / **X4R1S3 TECHNOLOGY**.*
 
 ## About X4R1S3
 
